@@ -207,7 +207,7 @@ interface RequestBody {
  *                                 type: string
  *                               jenis:
  *                                 type: string
- *                                 enum: [faraidh, asabah]
+ *                                 enum: ["Ashabul Furudh (أصحاب الفروض)", "Asabah (العصبة)"]
  *                               jumlahOrang:
  *                                 type: integer
  *                               totalBagian:
@@ -280,7 +280,7 @@ interface RequestBody {
  *                 distribusi:
  *                   penerima:
  *                     - nama: "Anak Laki-laki (1 orang)"
- *                       jenis: "asabah"
+ *                       jenis: "Asabah (العصبة)"
  *                       jumlahOrang: 1
  *                       totalBagian: 33333333
  *                       totalBagianTerformat: "Rp 33.333.333"
@@ -288,7 +288,7 @@ interface RequestBody {
  *                       bagianPerOrangTerformat: "Rp 33.333.333"
  *                       keterangan: "Asabah bi nafsihi (2:1 dengan anak perempuan)"
  *                     - nama: "Anak Perempuan (1 orang)"
- *                       jenis: "asabah"
+ *                       jenis: "Asabah (العصبة)"
  *                       jumlahOrang: 1
  *                       totalBagian: 16666667
  *                       totalBagianTerformat: "Rp 16.666.667"
@@ -296,7 +296,7 @@ interface RequestBody {
  *                       bagianPerOrangTerformat: "Rp 16.666.667"
  *                       keterangan: "Asabah ma'a ghairihi (bersama anak laki-laki)"
  *                     - nama: "Ibu"
- *                       jenis: "faraidh"
+ *                       jenis: "Ashabul Furudh (أصحاب الفروض)"
  *                       jumlahOrang: 1
  *                       totalBagian: 10000000
  *                       totalBagianTerformat: "Rp 10.000.000"

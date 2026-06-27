@@ -62,7 +62,7 @@ export interface BagianFaraidh {
     jumlahOrang: number;
     stringPecahan: string;
     pecahan: number;
-    jenis: 'faraidh';
+    jenis: 'Ashabul Furudh (أصحاب الفروض)';
     pecahanDisesuaikan?: number;
     catatan?: string;
 }
@@ -73,7 +73,7 @@ export interface BagianAshobah {
     jumlahOrang: number;
     prioritas: number;
     deskripsi: string;
-    jenis: 'asabah';
+    jenis: 'Asabah (العصبة)';
     _unitPerOrang?: number;
 }
 
@@ -94,7 +94,7 @@ export interface HasilDistribusi {
 
 export interface PenerimaWarisan {
     nama: string;
-    jenis: 'faraidh' | 'asabah';
+    jenis: 'Ashabul Furudh (أصحاب الفروض)' | 'Asabah (العصبة)';
     jumlahOrang: number;
     totalBagian: number;
     totalBagianTerformat: string;
@@ -681,7 +681,7 @@ export class KalkulatorFaraidh {
             jumlahOrang: jumlah,
             stringPecahan,
             pecahan,
-            jenis: 'faraidh',
+            jenis: 'Ashabul Furudh (أصحاب الفروض)',
         });
     }
 
@@ -691,7 +691,7 @@ export class KalkulatorFaraidh {
             jumlahOrang: jumlah,
             prioritas,
             deskripsi,
-            jenis: 'asabah',
+            jenis: 'Asabah (العصبة)',
         });
     }
 
@@ -800,7 +800,7 @@ export class KalkulatorFaraidh {
         const penerima: PenerimaWarisan[] = [
             ...faraidhEnhanced.map(f => ({
                 nama: f.nama,
-                jenis: 'faraidh' as const,
+                jenis: 'Ashabul Furudh (أصحاب الفروض)' as const,
                 jumlahOrang: f.jumlahOrang,
                 totalBagian: f.jumlah,
                 totalBagianTerformat: f.jumlahTerformat,
@@ -811,7 +811,7 @@ export class KalkulatorFaraidh {
             })),
             ...asabahEnhanced.map(a => ({
                 nama: a.nama,
-                jenis: 'asabah' as const,
+                jenis: 'Asabah (العصبة)' as const,
                 jumlahOrang: a.jumlahOrang,
                 totalBagian: a.jumlah ?? 0,
                 totalBagianTerformat: a.jumlahTerformat,
