@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WarisanQ — Kalkulator Faraidh
 
-## Getting Started
+WarisanQ adalah sebuah Kalkulator Faraidh (Hukum Waris Islam) yang dibangun menggunakan **Next.js 14+ (App Router)** dan **TypeScript**. Aplikasi ini dirancang secara khusus untuk menangani kompleksitas perhitungan warisan berdasarkan pandangan **Mazhab Syafi'i (Zaid bin Tsabit)**.
 
-First, run the development server:
+## 🚀 Instalasi & Menjalankan (Local Development)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Clone repository ini** (atau *download* kode sumbernya).
+2. **Instal dependensi** menggunakan Node.js (versi 20 atau 24 direkomendasikan):
+   ```bash
+   npm install
+   ```
+3. **Jalankan *Development Server*:**
+   ```bash
+   npm run dev
+   ```
+4. Buka di browser:
+   - **Aplikasi**: `http://localhost:3000`
+   - **Dokumentasi API (Swagger)**: `http://localhost:3000/api-docs`
+
+## 📚 Endpoint API Utama
+
+### `POST /api/faraidh`
+
+Endpoint ini menerima *payload* JSON yang berisi informasi `harta` dan `ahliWaris`, lalu mengembalikan hasil perhitungan distribusi harta.
+
+#### Contoh Request Body
+```json
+{
+  "harta": {
+    "totalHarta": 60000000,
+    "hutang": 0,
+    "biayaPemakaman": 0,
+    "wasiat": 0
+  },
+  "ahliWaris": {
+    "ibu": 1,
+    "anakLaki": 1,
+    "anakPerempuan": 1
+  }
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+*Catatan: Anda tidak perlu mengirim semua parameter ahli waris. Cukup kirimkan ahli waris yang ada (nilainya > 0).*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+#### Contoh Response
+```json
+{
+  "success": true,
+  "data": {
+    "harta": { ... },
+    "ahliWaris": { ... },
+    "distribusi": {
+      "penerima": [
+        {
+          "nama": "Anak Laki-laki (1 orang)",
+          "jenis": "asabah",
+          "jumlahOrang": 1,
+          "totalBagian": 33333333,
+          "totalBagianTerformat": "Rp 33.333.333",
+          "bagianPerOrang": 33333333,
+          "bagianPerOrangTerformat": "Rp 33.333.333",
+          "keterangan": "Asabah bi nafsihi (2:1 dengan anak perempuan)"
+        },
+        {
+          "nama": "Anak Perempuan (1 orang)",
+          "jenis": "asabah",
+          ...
+        },
+        {
+          "nama": "Ibu",
+          "jenis": "faraidh",
+          "jumlahOrang": 1,
+          "totalBagian": 10000000,
+          "totalBagianTerformat": "Rp 10.000.000",
+          ...
+          "stringPecahan": "1/6"
+        }
+      ],
+      "kasusKhusus": null,
+      "nilaiAul": 0,
+      "nilaiRadd": 0
+    },
+    "ringkasan": {
+      "totalFaraidh": 10000000,
+      "totalAshobah": 50000000,
+      "totalTerdistribusi": 60000000,
+      "tersisa": 0,
+      "totalAhliWaris": 3,
+      ...
+    }
+  }
+}
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧪 Pengujian (Testing)
 
-## Learn More
+Proyek ini dilengkapi dengan *script* pengujian (18 Test Cases) untuk memastikan algoritma Faraidh berjalan sesuai Fiqih.
+Untuk menjalankan pengujian tanpa harus menyalakan server, gunakan *tsx*:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx tsx app/lib/test_faraidh.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Stack Teknologi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Framework: **Next.js (App Router)**
+- Bahasa: **TypeScript**
+- Dokumentasi: **swagger-ui-react**, **next-swagger-doc**
