@@ -1,0 +1,78 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+
+interface InputRupiahProps {
+  label: string;
+  value: number;
+  onChange: (val: number) => void;
+  error?: string;
+  placeholder?: string;
+  helperText?: string;
+  disabled?: boolean;
+}
+
+export const InputRupiah: React.FC<InputRupiahProps> = ({
+  label,
+  value,
+  onChange,
+  error,
+  placeholder = '0',
+  helperText,
+  disabled = false,
+}) => {
+  // Local state to manage the formatted string display
+  const [inputValue, setInputValue] = useState('');
+
+  // Helper to format number to IDR string without Rp prefix
+  const formatNumber = (num: number): string => {
+    if (!num) return '';
+    return num.toLocaleString('id-ID');
+  };
+
+  // Sync internal display value when prop value changes
+  useEffect(() => {
+    const formatted = formatNumber(value);
+    setInputValue(formatted);
+  }, [value]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawVal = e.target.value;
+    
+    // Remove all non-digits
+    const cleanVal = rawVal.replace(/\D/g, '');
+    const numVal = cleanVal ? parseInt(cleanVal, 10) : 0;
+
+    // Trigger state change in parent with raw number
+    onChange(numVal);
+
+    // Update local string display
+    setInputValue(cleanVal ? numVal.toLocaleString('id-ID') : '');
+  };
+
+  return (
+    <div className="flex flex-col w-full gap-2">
+      <label className="text-sm font-semibold text-[#212529]">{label}</label>
+      <div className="relative flex items-center">
+        <span className="absolute left-4 text-[#212529]/50 font-semibold select-none">
+          Rp
+        </span>
+        <input
+          type="text"
+          inputMode="numeric"
+          disabled={disabled}
+          value={inputValue}
+          onChange={handleChange}
+          placeholder={placeholder}
+          className={`w-full pl-12 pr-4 py-3 rounded-xl border font-semibold text-[#212529] placeholder-zinc-300 transition-all duration-200 focus:outline-none focus:ring-2 ${
+            error
+              ? 'border-red-500 focus:ring-red-500/20 bg-red-50/10'
+              : 'border-[#212529]/15 focus:border-[#66E13A] focus:ring-[#66E13A]/20 bg-white'
+          } ${disabled ? 'bg-zinc-100 border-zinc-200 text-zinc-400 cursor-not-allowed' : ''}`}
+        />
+      </div>
+      {error && <span className="text-sm font-medium text-red-500">{error}</span>}
+      {!error && helperText && <span className="text-xs text-zinc-500 font-medium">{helperText}</span>}
+    </div>
+  );
+};
