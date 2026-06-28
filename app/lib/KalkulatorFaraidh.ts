@@ -300,7 +300,7 @@ export class KalkulatorFaraidh {
                 : 'Asabah bi nafsihi';
             this.tambahAshobah(`Anak Laki-laki (${w.anakLaki} orang)`, w.anakLaki, 1, deskripsi);
             if (adaAnakPerempuan) {
-                this.tambahAshobah(`Anak Perempuan (${w.anakPerempuan} orang)`, w.anakPerempuan, 1, "Asabah ma'a ghairihi (bersama anak laki-laki)");
+                this.tambahAshobah(`Anak Perempuan (${w.anakPerempuan} orang)`, w.anakPerempuan, 1, "Asabah bil ghair (bersama anak laki-laki)");
             }
             return;
         }
@@ -325,7 +325,7 @@ export class KalkulatorFaraidh {
                 : 'Asabah bi nafsihi';
             this.tambahAshobah(`Cucu Laki-laki (${w.cucuLakiDariAnakLaki} orang)`, w.cucuLakiDariAnakLaki, 1, deskripsi);
             if (adaCucuPerempuan) {
-                this.tambahAshobah(`Cucu Perempuan (${w.cucuPerempuanDariAnakLaki} orang)`, w.cucuPerempuanDariAnakLaki, 1, "Asabah ma'a ghairihi");
+                this.tambahAshobah(`Cucu Perempuan (${w.cucuPerempuanDariAnakLaki} orang)`, w.cucuPerempuanDariAnakLaki, 1, "Asabah bil ghair");
             }
             return;
         }
@@ -477,7 +477,7 @@ export class KalkulatorFaraidh {
             this.tambahAshobah(`Saudara Laki-laki ${prefix} (${numBrothers} orang)`, numBrothers, 1, 'Asabah bi nafsihi');
         }
         if (numSisters > 0) {
-            const deskripsi = numBrothers > 0 ? "Asabah ma'a ghairihi" : "Asabah ma'al jadd";
+            const deskripsi = numBrothers > 0 ? "Asabah bil ghair" : "Asabah ma'al jadd";
             this.tambahAshobah(`Saudara Perempuan ${prefix} (${numSisters} orang)`, numSisters, 1, deskripsi);
         }
     }
@@ -504,7 +504,7 @@ export class KalkulatorFaraidh {
         if (adaSaudaraLakiKandung) {
             this.tambahAshobah(`Saudara Laki-laki Kandung (${w.saudaraLakiKandung} orang)`, w.saudaraLakiKandung, 1, 'Asabah bi nafsihi');
             if (adaSaudaraPerempuanKandung) {
-                this.tambahAshobah(`Saudara Perempuan Kandung (${w.saudaraPerempuanKandung} orang)`, w.saudaraPerempuanKandung, 1, "Asabah ma'a ghairihi");
+                this.tambahAshobah(`Saudara Perempuan Kandung (${w.saudaraPerempuanKandung} orang)`, w.saudaraPerempuanKandung, 1, "Asabah bil ghair");
             }
             return;
         }
@@ -533,7 +533,7 @@ export class KalkulatorFaraidh {
                 // Ada saudara laki se-ayah → asabah mengambil sisa
                 this.tambahAshobah(`Saudara Laki-laki Se-Ayah (${w.saudaraLakiSeAyah} orang)`, w.saudaraLakiSeAyah, 2, 'Asabah bi nafsihi');
                 if (adaSaudaraPerempuanSeAyah) {
-                    this.tambahAshobah(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, 2, "Asabah ma'a ghairihi");
+                    this.tambahAshobah(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, 2, "Asabah bil ghair");
                 }
             }
         }
@@ -546,7 +546,7 @@ export class KalkulatorFaraidh {
         if (adaSaudaraLakiSeAyah) {
             this.tambahAshobah(`Saudara Laki-laki Se-Ayah (${w.saudaraLakiSeAyah} orang)`, w.saudaraLakiSeAyah, 1, 'Asabah bi nafsihi');
             if (adaSaudaraPerempuanSeAyah) {
-                this.tambahAshobah(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, 1, "Asabah ma'a ghairihi");
+                this.tambahAshobah(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, 1, "Asabah bil ghair");
             }
             return;
         }

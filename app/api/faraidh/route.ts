@@ -336,7 +336,9 @@ interface RequestBody {
  *                 message:
  *                   type: string
  *                   example: "Total harta harus lebih besar dari 0"
- * 
+ */
+
+/**
  * Memproses permintaan POST untuk menghitung pembagian harta warisan.
  * 
  * @async

@@ -11,10 +11,10 @@ export async function GET(): Promise<NextResponse> {
     const spec = createSwaggerSpec({
         apiFolder: 'app/api',
         definition: {
-            openapi: '2.0.0',
+            openapi: '3.0.0',
             info: {
                 title: 'Warisanq — Kalkulator Faraidh',
-                version: '2.0.0',
+                version: '3.0.0',
                 description:
                     'API untuk menghitung warisan Islam (Faraidh) berdasarkan Mazhab Syafi\'i. ' +
                     'Mendukung perhitungan Aul, Radd, Umariyatain, Akdariyah, dan Muqasamah untuk Kakek–Saudara.',
