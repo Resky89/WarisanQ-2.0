@@ -52,9 +52,9 @@ export const InputRupiah: React.FC<InputRupiahProps> = ({
 
   return (
     <div className="flex flex-col w-full gap-2">
-      <label className="text-sm font-semibold text-[#212529]">{label}</label>
+      <label className="text-sm font-semibold text-[#1E4632]">{label}</label>
       <div className="relative flex items-center">
-        <span className="absolute left-4 text-[#212529]/50 font-semibold select-none">
+        <span className="absolute left-4 text-[#1E4632]/50 font-semibold select-none">
           Rp
         </span>
         <input
@@ -64,10 +64,10 @@ export const InputRupiah: React.FC<InputRupiahProps> = ({
           value={inputValue}
           onChange={handleChange}
           placeholder={placeholder}
-          className={`w-full pl-12 pr-4 py-3 rounded-xl border font-semibold text-[#212529] placeholder-zinc-300 transition-all duration-200 focus:outline-none focus:ring-2 ${
+          className={`w-full pl-12 pr-4 py-3 rounded-xl border font-semibold text-[#1B2921] placeholder-zinc-300 transition-all duration-200 focus:outline-none focus:ring-2 ${
             error
               ? 'border-red-500 focus:ring-red-500/20 bg-red-50/10'
-              : 'border-[#212529]/15 focus:border-[#66E13A] focus:ring-[#66E13A]/20 bg-white'
+              : 'border-[#1E4632]/15 focus:border-[#1E4632] focus:ring-[#1E4632]/10 bg-white'
           } ${disabled ? 'bg-zinc-100 border-zinc-200 text-zinc-400 cursor-not-allowed' : ''}`}
         />
       </div>

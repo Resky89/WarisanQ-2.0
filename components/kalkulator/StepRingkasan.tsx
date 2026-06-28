@@ -98,7 +98,7 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
   return (
     <div className="flex flex-col gap-6 w-full max-w-xl mx-auto py-4">
       <div className="text-center flex flex-col gap-2">
-        <h2 className="text-2xl font-bold text-[#212529]">Ringkasan Data Waris</h2>
+        <h2 className="text-2xl font-bold text-[#1E4632]">Ringkasan Data Waris</h2>
         <p className="text-zinc-500 text-sm font-medium">
           Tinjau kembali seluruh informasi sebelum melakukan perhitungan
         </p>
@@ -107,18 +107,18 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
       <div className="flex flex-col gap-5">
         {/* Section 1: Info Umum */}
         <div className="border border-zinc-100 rounded-2xl p-5 bg-white">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#212529] mb-3 uppercase tracking-wider">
-            <User className="h-4 w-4 text-[#66E13A]" />
+          <div className="flex items-center gap-2 font-bold text-sm text-[#1E4632] mb-3 uppercase tracking-wider">
+            <User className="h-4 w-4 text-[#C5A059]" />
             <span>Informasi Pewaris</span>
           </div>
           <div className="grid grid-cols-2 gap-4 text-sm mt-1">
             <div className="flex flex-col gap-1">
               <span className="text-zinc-400 font-medium">Jenis Kelamin</span>
-              <span className="font-semibold text-[#212529] capitalize">{gender}</span>
+              <span className="font-semibold text-[#1E4632] capitalize">{gender}</span>
             </div>
             <div className="flex flex-col gap-1">
               <span className="text-zinc-400 font-medium">Status Pernikahan</span>
-              <span className="font-semibold text-[#212529]">
+              <span className="font-semibold text-[#1E4632]">
                 {married ? 'Menikah' : 'Belum Menikah'}
               </span>
             </div>
@@ -127,14 +127,14 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
 
         {/* Section 2: Info Harta */}
         <div className="border border-zinc-100 rounded-2xl p-5 bg-white">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#212529] mb-4 uppercase tracking-wider">
-            <Wallet className="h-4 w-4 text-[#66E13A]" />
+          <div className="flex items-center gap-2 font-bold text-sm text-[#1E4632] mb-4 uppercase tracking-wider">
+            <Wallet className="h-4 w-4 text-[#C5A059]" />
             <span>Harta & Potongan</span>
           </div>
           <div className="flex flex-col gap-2.5 text-sm">
             <div className="flex justify-between">
               <span className="text-zinc-500 font-medium">Total Harta Kotor</span>
-              <span className="font-semibold text-[#212529]">
+              <span className="font-semibold text-[#1E4632]">
                 Rp {harta.totalHarta.toLocaleString('id-ID')}
               </span>
             </div>
@@ -158,8 +158,8 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
             </div>
             <div className="h-px bg-zinc-100 my-1"></div>
             <div className="flex justify-between text-base">
-              <span className="font-bold text-[#212529]">Harta Bersih (Al-Irst)</span>
-              <span className="font-bold text-[#66E13A]">
+              <span className="font-bold text-[#1E4632]">Harta Bersih (Al-Irst)</span>
+              <span className="font-bold text-[#C5A059]">
                 Rp {hartaBersih.toLocaleString('id-ID')}
               </span>
             </div>
@@ -168,8 +168,8 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
 
         {/* Section 3: Ahli Waris Terdaftar */}
         <div className="border border-zinc-100 rounded-2xl p-5 bg-white">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#212529] mb-3 uppercase tracking-wider">
-            <Users className="h-4 w-4 text-[#66E13A]" />
+          <div className="flex items-center gap-2 font-bold text-sm text-[#1E4632] mb-3 uppercase tracking-wider">
+            <Users className="h-4 w-4 text-[#C5A059]" />
             <span>Daftar Ahli Waris</span>
           </div>
           {registeredHeirs.length === 0 ? (
@@ -181,9 +181,9 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
               {registeredHeirs.map((heir, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-100 text-xs font-semibold text-[#212529]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-100 text-xs font-semibold text-[#1E4632]"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#66E13A]"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
                   {heir.label} ({heir.count} orang)
                 </span>
               ))}

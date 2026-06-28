@@ -28,7 +28,7 @@ export const Stepper: React.FC<StepperProps> = ({ currentStep }) => {
         {/* Progress connecting lines */}
         <div className="absolute top-[22px] left-[50px] right-[50px] h-[3px] bg-zinc-200 z-0">
           <div
-            className="h-full bg-[#66E13A] transition-all duration-300"
+            className="h-full bg-[#C5A059] transition-all duration-300"
             style={{ width: `${((Math.min(currentStep, 4) - 1) / (steps.length - 1)) * 100}%` }}
           ></div>
         </div>
@@ -52,10 +52,10 @@ export const Stepper: React.FC<StepperProps> = ({ currentStep }) => {
               <span
                 className={`text-sm font-semibold select-none transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#212529]'
+                    ? 'text-[#1E4632]'
                     : isCompleted
-                    ? 'text-[#212529]/80'
-                    : 'text-[#212529]/40'
+                    ? 'text-[#1E4632]/80'
+                    : 'text-[#1E4632]/40'
                 }`}
               >
                 {step.label}

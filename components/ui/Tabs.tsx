@@ -22,7 +22,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, defaultTabId, className = '' }
   return (
     <div className={`flex flex-col w-full ${className}`}>
       {/* Tab Navigation */}
-      <div className="flex border-b border-[#212529]/10 bg-white rounded-t-2xl p-1 gap-1">
+      <div className="flex border-b border-[#1E4632]/10 bg-white rounded-t-2xl p-1 gap-1">
         {tabs.map((tab) => {
           const isActive = tab.id === activeTabId;
           return (
@@ -31,8 +31,8 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, defaultTabId, className = '' }
               type="button"
               className={`flex-1 py-3 text-center text-base font-semibold rounded-xl transition-all duration-200 focus:outline-none ${
                 isActive
-                  ? 'bg-[#212529] text-white shadow-sm'
-                  : 'text-[#212529]/75 hover:bg-[#212529]/5'
+                  ? 'bg-[#1E4632] text-white shadow-sm'
+                  : 'text-[#1E4632]/75 hover:bg-[#1E4632]/5'
               }`}
               onClick={() => setActiveTabId(tab.id)}
             >
@@ -43,7 +43,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, defaultTabId, className = '' }
       </div>
 
       {/* Tab Panel Content */}
-      <div className="bg-white border-x border-b border-[#212529]/10 rounded-b-2xl p-6 min-h-[300px]">
+      <div className="bg-white border-x border-b border-[#1E4632]/10 rounded-b-2xl p-6 min-h-[300px]">
         {activeTab?.content}
       </div>
     </div>

@@ -6,12 +6,12 @@ import { HelpCircle } from 'lucide-react';
 
 export default function MawarisPage() {
   return (
-    <div className="flex-1 w-full max-w-4xl mx-auto py-12 px-6">
+    <div className="flex-1 w-full max-w-4xl mx-auto pt-28 pb-12 px-6">
       <div className="flex flex-col gap-3 mb-10 text-center md:text-left">
-        <span className="text-[#66E13A] text-sm font-extrabold uppercase tracking-wider">
+        <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">
           Panduan Keilmuan
         </span>
-        <h1 className="text-4xl font-extrabold text-[#212529] tracking-tight">
+        <h1 className="text-4xl font-extrabold text-[#1E4632] tracking-tight">
           Penjelasan Mawaris (Fiqh)
         </h1>
         <p className="text-zinc-500 text-base font-medium max-w-2xl">
@@ -22,12 +22,12 @@ export default function MawarisPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Left Side: Summary box */}
         <div className="md:col-span-1 flex flex-col gap-6">
-          <div className="bg-[#212529] text-white p-6 rounded-2xl flex flex-col gap-4 shadow-sm">
-            <div className="p-3 bg-[#66E13A]/10 text-[#66E13A] rounded-xl w-fit">
+          <div className="bg-[#1E4632] text-[#F7F6F0] p-6 rounded-2xl flex flex-col gap-4 shadow-sm">
+            <div className="p-3 bg-[#C5A059]/15 text-[#C5A059] rounded-xl w-fit">
               <HelpCircle className="h-6 w-6" />
             </div>
             <h3 className="text-lg font-bold">Mengapa Belajar Faraidh?</h3>
-            <p className="text-white/70 text-sm leading-relaxed font-medium">
+            <p className="text-[#F7F6F0]/80 text-sm leading-relaxed font-medium">
               Ilmu waris sering disebut setengah dari ilmu Islam karena erat kaitannya dengan kemaslahatan hidup manusia setelah kematian kerabatnya.
             </p>
           </div>

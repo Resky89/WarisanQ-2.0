@@ -27,7 +27,7 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
   return (
     <div className="flex flex-col gap-6 w-full max-w-xl mx-auto py-4">
       <div className="text-center flex flex-col gap-2">
-        <h2 className="text-2xl font-bold text-[#212529]">Informasi Harta Pewaris</h2>
+        <h2 className="text-2xl font-bold text-[#1E4632]">Informasi Harta Pewaris</h2>
         <p className="text-zinc-500 text-sm font-medium">
           Isi nominal harta peninggalan serta pengurangan kewajiban pewaris
         </p>
@@ -76,12 +76,12 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
       </div>
 
       {/* Al-Irst / Net Estate Summary */}
-      <div className="bg-[#212529] text-white rounded-2xl p-6 flex flex-col gap-3 mt-2 shadow-sm">
+      <div className="bg-[#1E4632] text-[#F7F6F0] rounded-2xl p-6 flex flex-col gap-3 mt-2 shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-white/70">Total Harta Kotor</span>
-          <span className="font-semibold">Rp {harta.totalHarta.toLocaleString('id-ID')}</span>
+          <span className="text-sm font-medium text-[#F7F6F0]/70">Total Harta Kotor</span>
+          <span className="font-semibold text-white">Rp {harta.totalHarta.toLocaleString('id-ID')}</span>
         </div>
-        <div className="flex items-center justify-between text-white/80 text-sm">
+        <div className="flex items-center justify-between text-[#F7F6F0]/80 text-sm">
           <span>Hutang + Pemakaman + Wasiat</span>
           <span>
             - Rp {(harta.hutang + harta.biayaPemakaman + harta.wasiat).toLocaleString('id-ID')}
@@ -89,8 +89,8 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div className="flex items-center justify-between">
-          <span className="text-base font-bold text-[#66E13A]">Al-Irst (Harta Siap Dibagi)</span>
-          <span className="text-xl font-bold text-[#66E13A]">
+          <span className="text-base font-bold text-[#C5A059]">Al-Irst (Harta Siap Dibagi)</span>
+          <span className="text-xl font-bold text-[#C5A059]">
             Rp {hartaBersih.toLocaleString('id-ID')}
           </span>
         </div>

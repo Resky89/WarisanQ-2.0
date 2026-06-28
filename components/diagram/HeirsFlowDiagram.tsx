@@ -30,7 +30,7 @@ export const HeirsFlowDiagram: React.FC<HeirsFlowDiagramProps> = ({
   }, [ahliWarisInput, penerimaList]);
 
   return (
-    <div className="w-full h-[550px] bg-zinc-50 border border-zinc-200/80 rounded-2xl overflow-hidden relative shadow-inner">
+    <div className="w-full h-[550px] bg-[#F7F6F0]/50 border border-[#1E4632]/10 rounded-2xl overflow-hidden relative shadow-inner">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -41,7 +41,7 @@ export const HeirsFlowDiagram: React.FC<HeirsFlowDiagramProps> = ({
         maxZoom={1.5}
         nodesConnectable={false}
         nodesDraggable={true}
-        className="text-[#212529]"
+        className="text-[#1E4632]"
       >
         <Background gap={16} size={1} color="#e4e4e7" />
         <Controls showInteractive={false} className="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm" />

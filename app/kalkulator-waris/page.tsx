@@ -53,12 +53,12 @@ export default function KalkulatorWarisPage() {
   };
 
   return (
-    <div className="flex-1 w-full bg-[#FAF9F6] py-12 px-6">
+    <div className="flex-1 w-full bg-[#F7F6F0] pt-28 pb-12 px-6">
       <div className="max-w-3xl mx-auto flex flex-col gap-6">
         
         {/* Typographic Bismillah Header */}
         <div className="text-center select-none flex flex-col gap-1 mb-2">
-          <span className="font-serif text-xl md:text-2xl text-[#212529]/65 italic">
+          <span className="font-serif text-xl md:text-2xl text-[#1E4632]/65 italic">
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </span>
           <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">
@@ -67,7 +67,7 @@ export default function KalkulatorWarisPage() {
         </div>
 
         {/* Form Container Card */}
-        <div className="bg-white border border-[#212529]/10 rounded-3xl p-6 md:p-10 shadow-sm flex flex-col gap-6">
+        <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-6 md:p-10 shadow-sm flex flex-col gap-6">
           {/* Progress Indicator */}
           <Stepper currentStep={state.currentStep} />
           

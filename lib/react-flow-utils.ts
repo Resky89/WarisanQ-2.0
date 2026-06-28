@@ -189,7 +189,7 @@ export function buildFlowData(
       animated: !isBlocked,
       style: isBlocked
         ? { stroke: '#dc2626', strokeDasharray: '4 4', opacity: 0.4 } // Merah putus-putus
-        : { stroke: '#66E13A', strokeWidth: 2 }, // Hijau solid tebal
+        : { stroke: '#C5A059', strokeWidth: 2 }, // Emas solid tebal
     });
   });
 

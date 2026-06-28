@@ -20,12 +20,12 @@ export const RubElHizbBadge: React.FC<RubElHizbBadgeProps> = ({
   // Styles based on active and completed states
   const getBadgeColors = () => {
     if (active) {
-      return 'bg-[#66E13A] text-[#212529] font-bold';
+      return 'bg-[#C5A059] text-[#1E4632] font-black shadow-[0_0_15px_rgba(197,160,89,0.3)]';
     }
     if (completed) {
-      return 'bg-[#212529] text-white';
+      return 'bg-[#1E4632] text-white';
     }
-    return 'bg-zinc-200 text-[#212529]/60';
+    return 'bg-zinc-200 text-[#1B2921]/60';
   };
 
   const sizeClasses = {
@@ -36,9 +36,11 @@ export const RubElHizbBadge: React.FC<RubElHizbBadgeProps> = ({
 
   return (
     <div className={`relative flex items-center justify-center select-none ${sizeClasses[size]} ${className}`}>
-      {/* Overlapping rotated squares creating the 8-pointed star */}
-      <div className={`absolute inset-0 transition-all duration-300 rotate-0 ${getBadgeColors()}`}></div>
-      <div className={`absolute inset-0 transition-all duration-300 rotate-45 ${getBadgeColors()}`}></div>
+      {/* Overlapping rotated squares creating the 8-pointed star inside a container */}
+      <div className={`absolute inset-0 transition-transform duration-300 ${active ? 'animate-[spin_30s_linear_infinite]' : ''}`}>
+        <div className={`absolute inset-0 transition-all duration-300 rotate-0 ${getBadgeColors()}`}></div>
+        <div className={`absolute inset-0 transition-all duration-300 rotate-45 ${getBadgeColors()}`}></div>
+      </div>
 
       {/* Actual content centered */}
       <span className="relative z-10 flex items-center justify-center font-bold">

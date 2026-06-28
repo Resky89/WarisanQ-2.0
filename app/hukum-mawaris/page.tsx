@@ -9,8 +9,8 @@ export default function HukumMawarisPage() {
   const KHIContent = (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 mb-2">
-        <Landmark className="h-5 w-5 text-[#66E13A]" />
-        <h3 className="text-xl font-bold text-[#212529]">Kompilasi Hukum Islam (KHI)</h3>
+        <Landmark className="h-5 w-5 text-[#C5A059]" />
+        <h3 className="text-xl font-bold text-[#1E4632]">Kompilasi Hukum Islam (KHI)</h3>
       </div>
       <p className="text-zinc-600 text-sm leading-relaxed font-medium">
         Kompilasi Hukum Islam (KHI) di Indonesia mengatur hukum waris nasional bagi umat Islam pada Buku II Bab I-VI Pasal 171 - 193. Berikut adalah ringkasan pasal-pasal kunci:
@@ -18,7 +18,7 @@ export default function HukumMawarisPage() {
 
       <Accordion>
         <AccordionItem title="Pasal 171 - Pengertian & Istilah">
-          <p className="font-semibold text-[#212529] mb-2">Beberapa definisi penting menurut hukum nasional:</p>
+          <p className="font-semibold text-[#1E4632] mb-2">Beberapa definisi penting menurut hukum nasional:</p>
           <ul className="list-disc pl-5 flex flex-col gap-2 text-zinc-600 text-sm font-medium">
             <li><strong>Hukum Waris:</strong> Hukum yang mengatur pemindahan hak pemilikan harta peninggalan (tirkah) pewaris, menentukan siapa saja yang berhak menjadi ahli waris dan berapa bagian masing-masing.</li>
             <li><strong>Pewaris:</strong> Orang yang pada saat wafatnya meninggalkan harta warisan.</li>
@@ -57,8 +57,8 @@ export default function HukumMawarisPage() {
   const DalilContent = (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 mb-2">
-        <BookOpen className="h-5 w-5 text-[#66E13A]" />
-        <h3 className="text-xl font-bold text-[#212529]">Dalil Al-Qur'an Al-Karim</h3>
+        <BookOpen className="h-5 w-5 text-[#C5A059]" />
+        <h3 className="text-xl font-bold text-[#1E4632]">Dalil Al-Qur'an Al-Karim</h3>
       </div>
       <p className="text-zinc-600 text-sm leading-relaxed font-medium">
         Aturan pembagian warisan dalam Islam bersifat *Tauqifi* (telah ditetapkan secara pasti oleh Allah SWT dalam ayat-ayat Al-Qur'an). Berikut adalah rujukan utamanya:
@@ -67,8 +67,8 @@ export default function HukumMawarisPage() {
       <Accordion>
         <AccordionItem title="Q.S. An-Nisa Ayat 7 - Kewajiban Waris Laki-laki & Perempuan">
           <div className="flex flex-col gap-4 text-right">
-            <span className="text-2xl font-serif text-[#212529] leading-loose">
-              لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ mِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَّفْرُوضًا
+            <span className="text-2xl font-serif text-[#1E4632] leading-loose">
+              لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَّفْرُوضًا
             </span>
             <div className="text-left text-sm text-zinc-600 leading-relaxed font-medium mt-1">
               <strong>Artinya:</strong> "Bagi laki-laki ada hak bagian dari harta peninggalan kedua orang tua dan kerabatnya, dan bagi perempuan ada hak bagian (pula) dari harta peninggalan kedua orang tua dan kerabatnya, baik sedikit atau banyak menurut bahagian yang telah ditetapkan."
@@ -77,7 +77,7 @@ export default function HukumMawarisPage() {
         </AccordionItem>
         <AccordionItem title="Q.S. An-Nisa Ayat 11 - Bagian Anak & Orang Tua">
           <div className="flex flex-col gap-4 text-right">
-            <span className="text-xl font-serif text-[#212529] leading-loose">
+            <span className="text-xl font-serif text-[#1E4632] leading-loose">
               يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۚ وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ...
             </span>
             <div className="text-left text-sm text-zinc-600 leading-relaxed font-medium mt-1">
@@ -87,11 +87,11 @@ export default function HukumMawarisPage() {
         </AccordionItem>
         <AccordionItem title="Q.S. An-Nisa Ayat 12 - Bagian Pasangan & Saudara Seibu">
           <div className="flex flex-col gap-4 text-right">
-            <span className="text-xl font-serif text-[#212529] leading-loose">
-              * وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ... وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّم. يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم...
+            <span className="text-xl font-serif text-[#1E4632] leading-loose">
+              وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ... وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُمْ...
             </span>
             <div className="text-left text-sm text-zinc-600 leading-relaxed font-medium mt-1">
-              <strong>Artinya:</strong> "Dan bagianmu (suami-suami) adalah seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka mempunyai anak, maka kamu mendapat seperempat dari harta yang ditinggalkannya... Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh seperdelapan dari harta yang kamu tinggalkan..."
+              <strong>Artinya:</strong> "Dan bagianmu (suami-suami) adalah seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka mempunyai anak, maka kamu mendapat seperempat dari harta yang ditinggalkannya... Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh seperelapan dari harta yang kamu tinggalkan..."
             </div>
           </div>
         </AccordionItem>
@@ -102,8 +102,8 @@ export default function HukumMawarisPage() {
   const HaditsContent = (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 mb-2">
-        <Scale className="h-5 w-5 text-[#66E13A]" />
-        <h3 className="text-xl font-bold text-[#212529]">Hadits Rasulullah SAW</h3>
+        <Scale className="h-5 w-5 text-[#C5A059]" />
+        <h3 className="text-xl font-bold text-[#1E4632]">Hadits Rasulullah SAW</h3>
       </div>
       <p className="text-zinc-600 text-sm leading-relaxed font-medium">
         Hadits Rasulullah SAW memperjelas hukum pembagian waris dan memotivasi umat Islam untuk mempelajari ilmu Faraidh. Rujukan utamanya meliputi:
@@ -111,8 +111,8 @@ export default function HukumMawarisPage() {
 
       <Accordion>
         <AccordionItem title="Hadits Riwayat Bukhari - Membagikan kepada Ahli Waris Utama">
-          <p className="font-semibold text-[#212529] mb-1">Sabda Rasulullah SAW:</p>
-          <blockquote className="border-l-4 border-[#66E13A] pl-4 py-1 italic text-[#212529] my-3 text-sm font-medium">
+          <p className="font-semibold text-[#1E4632] mb-1">Sabda Rasulullah SAW:</p>
+          <blockquote className="border-l-4 border-[#C5A059] pl-4 py-1 italic text-[#1B2921] my-3 text-sm font-medium">
             "Berikanlah bagian-bagian warisan yang telah ditetapkan itu kepada yang berhak. Sisanya menjadi hak laki-laki yang paling utama (paling dekat hubungan kekerabatannya)."
           </blockquote>
           <p className="text-xs text-zinc-500 font-medium">
@@ -120,8 +120,8 @@ export default function HukumMawarisPage() {
           </p>
         </AccordionItem>
         <AccordionItem title="Hadits Ibnu Majah - Pentingnya Belajar Ilmu Faraidh">
-          <p className="font-semibold text-[#212529] mb-1">Anjuran Nabi Muhammad SAW:</p>
-          <blockquote className="border-l-4 border-[#66E13A] pl-4 py-1 italic text-[#212529] my-3 text-sm font-medium">
+          <p className="font-semibold text-[#1E4632] mb-1">Anjuran Nabi Muhammad SAW:</p>
+          <blockquote className="border-l-4 border-[#C5A059] pl-4 py-1 italic text-[#1B2921] my-3 text-sm font-medium">
             "Pelajarilah ilmu faraidh (kewarisan) dan ajarkanlah, karena ia merupakan setengah dari ilmu dan ia adalah ilmu yang pertama kali akan dicabut dari umatku."
           </blockquote>
           <p className="text-xs text-zinc-500 font-medium">
@@ -139,12 +139,12 @@ export default function HukumMawarisPage() {
   ];
 
   return (
-    <div className="flex-1 w-full max-w-4xl mx-auto py-12 px-6">
+    <div className="flex-1 w-full max-w-4xl mx-auto pt-28 pb-12 px-6">
       <div className="flex flex-col gap-3 mb-10 text-center md:text-left">
-        <span className="text-[#66E13A] text-sm font-extrabold uppercase tracking-wider">
+        <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">
           Sumber Rujukan
         </span>
-        <h1 className="text-4xl font-extrabold text-[#212529] tracking-tight">
+        <h1 className="text-4xl font-extrabold text-[#1E4632] tracking-tight">
           Dasar Hukum Mawaris
         </h1>
         <p className="text-zinc-500 text-base font-medium max-w-2xl">
