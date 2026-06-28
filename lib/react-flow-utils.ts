@@ -19,50 +19,51 @@ interface FlowEdge {
   id: string;
   source: string;
   target: string;
+  type?: string;
   animated?: boolean;
   style?: React.CSSProperties;
 }
 
 // Pre-defined layout grid coordinates relative to Pewaris (300, 150)
 const POSITION_MAP: Record<string, { x: number; y: number }> = {
-  pewaris: { x: 300, y: 150 },
+  pewaris: { x: 480, y: 300 },
   
   // Spouse
-  suami: { x: 50, y: 150 },
-  istri: { x: 50, y: 150 },
+  suami: { x: 240, y: 300 },
+  istri: { x: 0, y: 300 },
   
   // Parents
-  ayah: { x: 150, y: 0 },
-  ibu: { x: 450, y: 0 },
+  ayah: { x: 600, y: 150 },
+  ibu: { x: 240, y: 150 },
   
   // Grandparents
-  kakekDariAyah: { x: 50, y: -130 },
-  nenekDariAyah: { x: 220, y: -130 },
-  nenekDariIbu: { x: 550, y: -130 },
+  kakekDariAyah: { x: 720, y: 0 },
+  nenekDariAyah: { x: 480, y: 0 },
+  nenekDariIbu: { x: 240, y: 0 },
   
   // Children
-  anakLaki: { x: 180, y: 280 },
-  anakPerempuan: { x: 420, y: 280 },
+  anakLaki: { x: 600, y: 450 },
+  anakPerempuan: { x: 360, y: 450 },
   
   // Grandchildren
-  cucuLakiDariAnakLaki: { x: 180, y: 410 },
-  cucuPerempuanDariAnakLaki: { x: 420, y: 410 },
+  cucuLakiDariAnakLaki: { x: 720, y: 600 },
+  cucuPerempuanDariAnakLaki: { x: 480, y: 600 },
   
   // Siblings
-  saudaraLakiKandung: { x: -180, y: 0 },
-  saudaraPerempuanKandung: { x: -180, y: 110 },
-  saudaraLakiSeAyah: { x: -180, y: 220 },
-  saudaraPerempuanSeAyah: { x: -180, y: 330 },
-  saudaraLakiSeIbu: { x: 750, y: 0 },
-  saudaraPerempuanSeIbu: { x: 750, y: 110 },
+  saudaraLakiKandung: { x: 960, y: 300 },
+  saudaraPerempuanKandung: { x: 720, y: 300 },
+  saudaraLakiSeAyah: { x: 1200, y: 300 },
+  saudaraPerempuanSeAyah: { x: 1440, y: 300 },
+  saudaraLakiSeIbu: { x: -240, y: 300 },
+  saudaraPerempuanSeIbu: { x: -480, y: 300 },
 
   // Asabah Jauh
-  anakLakiSaudaraKandung: { x: 750, y: 220 },
-  anakLakiSaudaraSeAyah: { x: 750, y: 310 },
-  pamanKandungAyah: { x: -180, y: 440 },
-  pamanSeAyah: { x: -180, y: 530 },
-  anakLakiPamanKandung: { x: 750, y: 400 },
-  anakLakiPamanSeAyah: { x: 750, y: 490 },
+  anakLakiSaudaraKandung: { x: 960, y: 450 },
+  anakLakiSaudaraSeAyah: { x: 1200, y: 450 },
+  pamanKandungAyah: { x: 960, y: 150 },
+  pamanSeAyah: { x: 1200, y: 150 },
+  anakLakiPamanKandung: { x: 1440, y: 150 },
+  anakLakiPamanSeAyah: { x: 1680, y: 150 },
 };
 
 // Map input field key to human readable names & parent node for edge connection
@@ -184,6 +185,7 @@ export function buildFlowData(
       id: `edge-${parentId}-${key}`,
       source: isParentActive ? parentId : 'pewaris',
       target: key,
+      type: 'smoothstep',
       animated: !isBlocked,
       style: isBlocked
         ? { stroke: '#dc2626', strokeDasharray: '4 4', opacity: 0.4 } // Merah putus-putus

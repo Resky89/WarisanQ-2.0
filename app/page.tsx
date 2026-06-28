@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Scale, BookOpen, Calculator, History, CheckCircle, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { ReferenceFlowDiagram } from '@/components/diagram/ReferenceFlowDiagram';
 
 export default function Home() {
   const [timelineTab, setTimelineTab] = useState<'pra' | 'awal'>('pra');
@@ -183,34 +184,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Quick Silsilah Reference Section */}
-      <section className="py-20 px-6 max-w-4xl mx-auto">
-        <div className="border border-[#212529]/15 rounded-3xl p-8 bg-white flex flex-col md:flex-row items-center gap-8 shadow-sm">
-          <div className="flex-1 flex flex-col gap-4">
-            <span className="px-3 py-1 rounded-xl bg-[#66E13A]/10 text-[#66E13A] text-xs font-extrabold w-fit uppercase">
-              Rekomendasi Utama
-            </span>
-            <h3 className="text-2xl font-extrabold text-[#212529]">Visualisasikan Hasil dengan Cepat</h3>
-            <p className="text-zinc-500 text-sm leading-relaxed font-medium">
-              Kalkulator waris kami terintegrasi dengan diagram silsilah interaktif menggunakan **React Flow**. Heirs/ahli waris dikelompokkan bertingkat dan dihubungkan secara otomatis berdasarkan hubungan darah, sehingga silsilah keluarga terlihat jelas.
-            </p>
-            <div className="flex items-center gap-2 text-xs font-bold text-zinc-500 mt-1">
-              <ShieldCheck className="h-4 w-4 text-[#66E13A]" />
-              <span>Dikonfigurasi otomatis sesuai Mazhab Syafi'i</span>
-            </div>
-          </div>
-          <div className="w-full md:w-[280px] h-[180px] bg-zinc-50 rounded-2xl border border-zinc-200/60 p-4 flex flex-col items-center justify-center text-center gap-3 shrink-0 relative overflow-hidden">
-            {/* Minimalist illustrative block representing flow */}
-            <div className="flex gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#212529] text-white text-xs font-bold">Pewaris</div>
-            </div>
-            <div className="w-px h-6 bg-zinc-300"></div>
-            <div className="flex gap-3">
-              <div className="px-3 py-1.5 rounded-lg bg-[#66E13A]/10 border border-[#66E13A]/30 text-[#66E13A] text-xs font-bold">Anak Laki (2/3)</div>
-              <div className="px-3 py-1.5 rounded-lg bg-[#66E13A]/10 border border-[#66E13A]/30 text-[#66E13A] text-xs font-bold">Anak Pr (1/3)</div>
-            </div>
-          </div>
+      {/* 4. Interactive Silsilah Reference Section */}
+      <section className="py-20 px-6 max-w-5xl mx-auto">
+        <div className="flex flex-col gap-4 text-center md:text-left mb-8">
+          <span className="px-3 py-1 rounded-xl bg-[#66E13A]/10 text-[#66E13A] text-xs font-extrabold w-fit uppercase mx-auto md:mx-0">
+            Panduan Visual
+          </span>
+          <h3 className="text-3xl font-extrabold text-[#212529]">Diagram Silsilah Ahli Waris (22 Golongan)</h3>
+          <p className="text-zinc-500 text-sm leading-relaxed font-medium max-w-2xl">
+            Berikut adalah bagan struktur dan hierarki prioritas ahli waris sedarah dalam syariat Islam beserta urutan nomor prioritas penerimaan hak warisnya. Gunakan kontrol zoom dan seret (drag) untuk mempelajari relasi silsilah dengan mudah.
+          </p>
         </div>
+        
+        <ReferenceFlowDiagram />
       </section>
     </div>
   );
