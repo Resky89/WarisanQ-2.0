@@ -1,15 +1,23 @@
 /**
- * AhliWarisContext — Kalkulasi flag kontekstual sekali pakai (DRY)
+ * @fileoverview AhliWarisContext — Kalkulasi flag kontekstual sekali pakai (DRY)
  *
  * Menghitung semua boolean flag dan agregat yang sebelumnya
  * diulang-ulang di 5+ method berbeda di KalkulatorFaraidh.
  * Dengan class ini, setiap flag hanya dikalkulasi SATU KALI.
  *
  * @module faraidh/AhliWarisContext
+ * @version 2.0.0
+ * @author Warisanq
  */
 
 import type { AhliWarisInternal } from './types';
 
+/**
+ * Konteks yang menyimpan status flag dan agregat terkait ahli waris.
+ * Digunakan untuk menghindari kalkulasi berulang.
+ *
+ * @class AhliWarisContext
+ */
 export class AhliWarisContext {
     /** Data ahli waris mentah */
     readonly w: AhliWarisInternal;
@@ -37,6 +45,11 @@ export class AhliWarisContext {
     readonly totalSemuaSaudara: number;
     readonly totalSaudaraSeIbu: number;
 
+    /**
+     * Membuat instance konteks ahli waris baru dan mengkalkulasi semua flag.
+     *
+     * @param {AhliWarisInternal} w - Data ahli waris internal
+     */
     constructor(w: AhliWarisInternal) {
         this.w = w;
 

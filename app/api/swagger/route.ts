@@ -1,14 +1,20 @@
 import { NextResponse } from 'next/server';
 import { createSwaggerSpec } from 'next-swagger-doc';
 
+/**
+ * Menghasilkan dan menyajikan spesifikasi Swagger/OpenAPI.
+ *
+ * @async
+ * @returns {Promise<NextResponse>} JSON response berisi spesifikasi Swagger
+ */
 export async function GET(): Promise<NextResponse> {
     const spec = createSwaggerSpec({
         apiFolder: 'app/api',
         definition: {
-            openapi: '3.0.0',
+            openapi: '2.0.0',
             info: {
-                title: 'Warisanq API — Kalkulator Faraidh',
-                version: '3.0.0',
+                title: 'Warisanq — Kalkulator Faraidh',
+                version: '2.0.0',
                 description:
                     'API untuk menghitung warisan Islam (Faraidh) berdasarkan Mazhab Syafi\'i. ' +
                     'Mendukung perhitungan Aul, Radd, Umariyatain, Akdariyah, dan Muqasamah untuk Kakek–Saudara.',

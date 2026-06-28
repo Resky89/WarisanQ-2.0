@@ -1,9 +1,14 @@
 /**
- * Faraidh Constants — Konstanta bernama untuk menggantikan magic numbers
+ * @fileoverview Faraidh Constants — Konstanta bernama untuk menggantikan magic numbers
  * @module faraidh/constants
+ * @version 2.0.0
+ * @author Warisanq
  */
 
-/** Toleransi perbandingan floating-point */
+/** 
+ * Toleransi perbandingan floating-point 
+ * @constant {number} EPSILON
+ */
 export const EPSILON = 0.0001;
 
 // =============================================================
@@ -19,7 +24,18 @@ export const AKDARIYAH_SAUDARI  = 4 / 27;
 // NILAI PECAHAN STANDAR
 // =============================================================
 
-/** Nilai numerik pecahan faraidh yang umum digunakan */
+/** 
+ * Nilai numerik pecahan faraidh yang umum digunakan 
+ * 
+ * @constant {Object} PECAHAN
+ * @property {number} SETENGAH - 1/2
+ * @property {number} SEPEREMPAT - 1/4
+ * @property {number} SEPERDELAPAN - 1/8
+ * @property {number} SEPERTIGA - 1/3
+ * @property {number} SEPERENAM - 1/6
+ * @property {number} DUA_PERTIGA - 2/3
+ * @property {number} TIGA_PEREMPAT - 3/4
+ */
 export const PECAHAN = {
     SETENGAH:     1 / 2,
     SEPEREMPAT:   1 / 4,
@@ -30,7 +46,11 @@ export const PECAHAN = {
     TIGA_PEREMPAT: 3 / 4,
 } as const;
 
-/** Label string untuk setiap nilai pecahan — digunakan di output */
+/** 
+ * Label string untuk setiap nilai pecahan — digunakan di output 
+ * 
+ * @constant {Object} LABEL_PECAHAN
+ */
 export const LABEL_PECAHAN: Record<number, string> = {
     [PECAHAN.SETENGAH]:     '1/2',
     [PECAHAN.SEPEREMPAT]:   '1/4',
@@ -45,7 +65,11 @@ export const LABEL_PECAHAN: Record<number, string> = {
 // PETA FORMAT PECAHAN (digunakan FaraidhFormatter untuk desimal arbitrer)
 // =============================================================
 
-/** Peta desimal → string pecahan untuk pembulatan tampilan */
+/** 
+ * Peta desimal → string pecahan untuk pembulatan tampilan 
+ * 
+ * @constant {Object} PECAHAN_MAP
+ */
 export const PECAHAN_MAP: Record<string, string> = {
     '0.5':        LABEL_PECAHAN[PECAHAN.SETENGAH],
     '0.25':       LABEL_PECAHAN[PECAHAN.SEPEREMPAT],

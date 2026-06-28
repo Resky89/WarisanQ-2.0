@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { KalkulatorFaraidh, HartaData, AhliWarisData } from '../../lib/KalkulatorFaraidh';
 
+/**
+ * Data payload untuk request kalkulator faraidh.
+ * 
+ * @typedef {Object} RequestBody
+ * @property {HartaData} [harta] - Data harta peninggalan
+ * @property {AhliWarisData} [ahliWaris] - Data jumlah ahli waris
+ */
 interface RequestBody {
     harta?: HartaData;
     ahliWaris?: AhliWarisData;
@@ -329,6 +336,13 @@ interface RequestBody {
  *                 message:
  *                   type: string
  *                   example: "Total harta harus lebih besar dari 0"
+ * 
+ * Memproses permintaan POST untuk menghitung pembagian harta warisan.
+ * 
+ * @async
+ * @param {NextRequest} req - Object request Next.js yang berisi JSON payload
+ * @returns {Promise<NextResponse>} JSON response berisi hasil perhitungan atau pesan error
+ * @throws {Error} Saat request body tidak valid
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
     try {

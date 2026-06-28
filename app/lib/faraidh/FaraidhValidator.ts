@@ -1,27 +1,44 @@
 /**
- * FaraidhValidator — Validasi input sebelum perhitungan (SRP)
+ * @fileoverview FaraidhValidator — Validasi input sebelum perhitungan (SRP)
  *
  * Memisahkan semua logika validasi dari KalkulatorFaraidh
  * sesuai prinsip Single Responsibility.
  *
  * @module faraidh/FaraidhValidator
+ * @version 2.0.0
+ * @author Warisanq
  */
 
 import type { AhliWarisInternal, HasilHarta } from './types';
 
+/**
+ * Validator untuk data harta dan ahli waris.
+ *
+ * @class FaraidhValidator
+ */
 export class FaraidhValidator {
     /**
      * Validasi data harta dan ahli waris sebelum perhitungan dimulai.
      * Melempar Error dengan pesan deskriptif jika ada aturan yang dilanggar.
      *
-     * @param harta   - Ringkasan harta (termasuk hartaBersih yang sudah dihitung)
-     * @param ahliWaris - Data ahli waris internal
+     * @param {HasilHarta} harta - Ringkasan harta (termasuk hartaBersih yang sudah dihitung)
+     * @param {AhliWarisInternal} ahliWaris - Data ahli waris internal
+     * @returns {void}
+     * @throws {Error} Saat validasi harta atau ahli waris gagal
      */
     static validasi(harta: HasilHarta, ahliWaris: AhliWarisInternal): void {
         FaraidhValidator.validasiHarta(harta);
         FaraidhValidator.validasiAhliWaris(ahliWaris);
     }
 
+    /**
+     * Validasi aturan yang berkaitan dengan harta.
+     *
+     * @private
+     * @param {HasilHarta} harta - Ringkasan harta
+     * @returns {void}
+     * @throws {Error} Saat harta tidak valid atau kurang
+     */
     private static validasiHarta(harta: HasilHarta): void {
         const { totalHarta, hutang, biayaPemakaman, wasiat, hartaBersih } = harta;
 
@@ -49,6 +66,14 @@ export class FaraidhValidator {
         }
     }
 
+    /**
+     * Validasi aturan yang berkaitan dengan jumlah ahli waris.
+     *
+     * @private
+     * @param {AhliWarisInternal} ahliWaris - Data ahli waris internal
+     * @returns {void}
+     * @throws {Error} Saat kombinasi ahli waris tidak valid
+     */
     private static validasiAhliWaris(ahliWaris: AhliWarisInternal): void {
         if (ahliWaris.suami > 0 && ahliWaris.istri > 0) {
             throw new Error('Tidak boleh ada suami dan istri sekaligus sebagai ahli waris');

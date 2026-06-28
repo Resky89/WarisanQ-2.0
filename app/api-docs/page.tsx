@@ -7,6 +7,11 @@ import 'swagger-ui-react/swagger-ui.css';
 // Dynamic import agar tidak SSR (swagger-ui-react hanya berjalan di browser)
 const SwaggerUI = dynamic(() => import('swagger-ui-react'), { ssr: false });
 
+/**
+ * Halaman Dokumentasi API menggunakan Swagger UI.
+ *
+ * @returns {JSX.Element} Komponen React untuk halaman API Docs
+ */
 export default function ApiDocsPage() {
     const [spec, setSpec] = useState<object | null>(null);
 

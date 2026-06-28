@@ -1,7 +1,8 @@
 /**
- * Kalkulator Faraidh - Implementasi Hukum Waris Islam
- * @version 4.0.0 - Refactored: Clean Code + DRY + OOP
- * @description Mazhab Syafi'i (Zaid bin Tsabit) untuk Kakek-Saudara
+ * @fileoverview Kalkulator Faraidh - Implementasi Hukum Waris Islam
+ * @version 2.0.0
+ * @author Warisanq
+ * @description Mazhab Syafi'i
  *
  * Arsitektur:
  *  - KalkulatorFaraidh  → Orkestrator (pohon keputusan & kasus khusus)
@@ -10,6 +11,8 @@
  *  - FaraidhValidator   → Validasi input
  *  - FaraidhFormatter   → Format angka & pecahan
  *  - AshobahDistributor → Distribusi harta sisa ke asabah
+ *
+ * @module KalkulatorFaraidh
  */
 
 // Re-export semua types agar konsumen lama tidak perlu mengubah import
@@ -31,6 +34,16 @@ import { AshobahDistributor } from './faraidh/AshobahDistributor';
 // KALKULATOR ORKESTRATOR
 // =============================================================
 
+/**
+ * Kelas utama pengorkestrasi perhitungan pembagian harta warisan.
+ *
+ * @class KalkulatorFaraidh
+ * @example
+ * const kalkulator = new KalkulatorFaraidh();
+ * kalkulator.setHarta({ totalHarta: 100000000 });
+ * kalkulator.setAhliWaris({ suami: 1, anakLaki: 1 });
+ * const hasil = kalkulator.hitung();
+ */
 export class KalkulatorFaraidh {
     private readonly hartaService = new HartaService();
     private ahliWaris: AhliWarisInternal;
@@ -41,22 +54,40 @@ export class KalkulatorFaraidh {
     private nilaiAul  = 0;
     private nilaiRadd = 0;
 
+    /**
+     * Membuat instance kalkulator baru dengan ahli waris default.
+     */
     constructor() {
         this.ahliWaris = this.buatDefaultAhliWaris();
     }
 
 
-    /** Set nilai harta peninggalan */
+    /** 
+     * Set nilai harta peninggalan.
+     * 
+     * @param {HartaData} data - Data harta yang diinputkan pengguna
+     * @returns {void}
+     */
     setHarta(data: HartaData): void {
         this.hartaService.set(data);
     }
 
-    /** Set jumlah masing-masing ahli waris */
+    /** 
+     * Set jumlah masing-masing ahli waris.
+     * 
+     * @param {AhliWarisData} data - Data ahli waris yang diinputkan pengguna
+     * @returns {void}
+     */
     setAhliWaris(data: AhliWarisData): void {
         Object.assign(this.ahliWaris, data);
     }
 
-    /** Jalankan perhitungan dan kembalikan hasil lengkap */
+    /** 
+     * Jalankan perhitungan dan kembalikan hasil lengkap.
+     * 
+     * @returns {HasilPerhitungan} Object hasil perhitungan lengkap
+     * @throws {Error} Saat validasi input gagal
+     */
     hitung(): HasilPerhitungan {
         FaraidhValidator.validasi(this.hartaService.toResult(), this.ahliWaris);
         this.resetHasil();

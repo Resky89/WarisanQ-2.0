@@ -1,21 +1,29 @@
 /**
- * AshobahDistributor — Distribusi harta sisa ke ahli waris asabah (SRP)
+ * @fileoverview AshobahDistributor — Distribusi harta sisa ke ahli waris asabah (SRP)
  *
  * Memisahkan logika prioritas & pembagian unit (laki:perempuan = 2:1)
  * dari KalkulatorFaraidh sesuai prinsip Single Responsibility.
  *
  * @module faraidh/AshobahDistributor
+ * @version 2.0.0
+ * @author Warisanq
  */
 
 import type { BagianAshobah } from './types';
 
+/**
+ * Mendistribusikan sisa harta ke ahli waris asabah berdasarkan prioritas.
+ *
+ * @class AshobahDistributor
+ */
 export class AshobahDistributor {
     /**
      * Hitung pembagian harta sisa ke grup asabah prioritas tertinggi.
      * Mengembalikan hanya grup yang berhak menerima (prioritas tertinggi).
      *
-     * @param bagianAshobah - Seluruh daftar asabah yang terdaftar
-     * @param hartaTersisa  - Nominal harta yang tersisa setelah faraidh
+     * @param {Array<BagianAshobah>} bagianAshobah - Seluruh daftar asabah yang terdaftar
+     * @param {number} hartaTersisa  - Nominal harta yang tersisa setelah faraidh
+     * @returns {Array<BagianAshobah>} Grup asabah yang menerima harta sisa
      */
     static hitung(bagianAshobah: BagianAshobah[], hartaTersisa: number): BagianAshobah[] {
         if (bagianAshobah.length === 0 || hartaTersisa <= 0) {
@@ -38,6 +46,11 @@ export class AshobahDistributor {
     /**
      * Distribusikan harta dalam satu grup asabah dengan rasio 2:1
      * untuk ahli waris laki-laki vs perempuan.
+     *
+     * @private
+     * @param {Array<BagianAshobah>} grup - Grup asabah yang akan menerima harta
+     * @param {number} jumlah - Jumlah harta yang akan dibagikan
+     * @returns {void}
      */
     private static distribusikanDalamGrup(grup: BagianAshobah[], jumlah: number): void {
         let totalUnit = 0;
@@ -58,6 +71,10 @@ export class AshobahDistributor {
     /**
      * Tentukan unit per orang berdasarkan nama ahli waris.
      * Laki-laki = 2 unit, Perempuan = 1 unit (asas 'aul).
+     *
+     * @private
+     * @param {string} nama - Nama ahli waris
+     * @returns {number} Jumlah unit (1 atau 2)
      */
     private static getUnitPerOrang(nama: string): number {
         const namaLower = nama.toLowerCase();

@@ -1,12 +1,23 @@
 /**
- * Faraidh Types — Semua interface & type untuk Kalkulator Faraidh
+ * @fileoverview Faraidh Types — Semua interface & type untuk Kalkulator Faraidh
  * @module faraidh/types
+ * @version 2.0.0
+ * @author Warisanq
  */
 
 // =============================================================
 // INPUT TYPES
 // =============================================================
 
+/**
+ * Data harta peninggalan yang menjadi input.
+ *
+ * @typedef {Object} HartaData
+ * @property {number} [totalHarta] - Total harta
+ * @property {number} [hutang] - Total hutang
+ * @property {number} [biayaPemakaman] - Biaya pemakaman
+ * @property {number} [wasiat] - Nilai wasiat
+ */
 export interface HartaData {
     totalHarta?: number;
     hutang?: number;
@@ -14,6 +25,11 @@ export interface HartaData {
     wasiat?: number;
 }
 
+/**
+ * Data jumlah masing-masing ahli waris yang menjadi input.
+ *
+ * @typedef {Object} AhliWarisData
+ */
 export interface AhliWarisData {
     // Pasangan
     suami?: number;
@@ -53,21 +69,43 @@ export interface AhliWarisData {
     anakLakiPamanSeAyah?: number;
 }
 
-/** Data ahli waris dengan semua nilai default 0 (untuk dipakai internal) */
+/** 
+ * Data ahli waris dengan semua nilai default 0 (untuk dipakai internal) 
+ * 
+ * @typedef {Required<AhliWarisData>} AhliWarisInternal
+ */
 export type AhliWarisInternal = Required<AhliWarisData>;
 
+/**
+ * Status keberadaan dan jumlah saudara.
+ *
+ * @typedef {Object} StatusSaudara
+ * @property {('kandung'|'seayah'|null)} jenis - Jenis saudara
+ * @property {number} jumlahLaki - Jumlah saudara laki-laki
+ * @property {number} jumlahPerempuan - Jumlah saudara perempuan
+ */
 export interface StatusSaudara {
     jenis: 'kandung' | 'seayah' | null;
     jumlahLaki: number;
     jumlahPerempuan: number;
 }
 
+/**
+ * Jenis kasus khusus faraidh (Aul atau Radd).
+ *
+ * @typedef {('aul'|'radd'|null)} JenisKasusKhusus
+ */
 export type JenisKasusKhusus = 'aul' | 'radd' | null;
 
 // =============================================================
 // OUTPUT TYPES
 // =============================================================
 
+/**
+ * Bagian harta warisan untuk ashabul furudh.
+ *
+ * @typedef {Object} BagianFaraidh
+ */
 export interface BagianFaraidh {
     nama: string;
     jumlah: number;
@@ -79,6 +117,11 @@ export interface BagianFaraidh {
     catatan?: string;
 }
 
+/**
+ * Bagian harta warisan untuk asabah.
+ *
+ * @typedef {Object} BagianAshobah
+ */
 export interface BagianAshobah {
     nama: string;
     jumlah?: number;
@@ -89,6 +132,11 @@ export interface BagianAshobah {
     _unitPerOrang?: number;
 }
 
+/**
+ * Hasil perhitungan nilai harta.
+ *
+ * @typedef {Object} HasilHarta
+ */
 export interface HasilHarta {
     totalHarta: number;
     hutang: number;
@@ -97,6 +145,11 @@ export interface HasilHarta {
     hartaBersih: number;
 }
 
+/**
+ * Data lengkap penerima warisan.
+ *
+ * @typedef {Object} PenerimaWarisan
+ */
 export interface PenerimaWarisan {
     nama: string;
     jenis: 'Ashabul Furudh (أصحاب الفروض)' | 'Asabah (العصبة)';
@@ -109,6 +162,11 @@ export interface PenerimaWarisan {
     keterangan?: string;
 }
 
+/**
+ * Hasil distribusi warisan.
+ *
+ * @typedef {Object} HasilDistribusi
+ */
 export interface HasilDistribusi {
     penerima: PenerimaWarisan[];
     kasusKhusus: JenisKasusKhusus;
@@ -116,6 +174,11 @@ export interface HasilDistribusi {
     nilaiRadd: number;
 }
 
+/**
+ * Ringkasan total perhitungan faraidh.
+ *
+ * @typedef {Object} HasilRingkasan
+ */
 export interface HasilRingkasan {
     totalFaraidh: number;
     totalAshobah: number;
@@ -128,6 +191,11 @@ export interface HasilRingkasan {
     tersisaTerformat: string;
 }
 
+/**
+ * Hasil akhir perhitungan kalkulator faraidh.
+ *
+ * @typedef {Object} HasilPerhitungan
+ */
 export interface HasilPerhitungan {
     harta: HasilHarta;
     ahliWaris: AhliWarisInternal;
