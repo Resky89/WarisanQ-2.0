@@ -127,20 +127,38 @@ export default function HasilKalkulatorPage() {
         </div>
 
         {/* 1. Harta Bersih Box */}
-        <div className="bg-[#1E4632] text-[#F7F6F0] rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm border border-[#C5A059]/20 relative overflow-hidden">
-          {/* Subtle gradient background inside dark green card */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.1),transparent_50%)] pointer-events-none"></div>
-          
-          <div className="flex flex-col gap-2 relative z-10">
-            <span className="text-[#C5A059] text-xs font-black uppercase tracking-widest">
-              HARTA SIAP DIBAGI (AL-IRST)
-            </span>
-            <h2 className="text-3xl md:text-4xl font-black text-[#C5A059]">
-              Rp {harta.hartaBersih.toLocaleString('id-ID')}
-            </h2>
-            <p className="text-[#F7F6F0]/70 text-xs font-medium">
-              Nilai bersih setelah pelunasan Hutang (Rp {harta.hutang.toLocaleString('id-ID')}), Pengurusan Jenazah (Rp {harta.biayaPemakaman.toLocaleString('id-ID')}), dan Wasiat (Rp {harta.wasiat.toLocaleString('id-ID')}).
-            </p>
+        <div className="flex flex-col gap-4">
+          <div className="bg-[#1E4632] text-[#F7F6F0] rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm border border-[#C5A059]/20 relative overflow-hidden">
+            {/* Subtle gradient background inside dark green card */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.1),transparent_50%)] pointer-events-none"></div>
+            
+            <div className="flex flex-col gap-2 relative z-10 w-full">
+              <span className="text-[#C5A059] text-xs font-black uppercase tracking-widest">
+                HARTA SIAP DIBAGI (AL-IRST)
+              </span>
+              <h2 className="text-3xl md:text-4xl font-black text-[#C5A059]">
+                Rp {harta.hartaBersih.toLocaleString('id-ID')}
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
+              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Total Harta</span>
+              <span className="text-[#1E4632] text-base font-bold">Rp {(harta.totalHarta ?? (harta.hartaBersih + harta.hutang + harta.biayaPemakaman + harta.wasiat)).toLocaleString('id-ID')}</span>
+            </div>
+            <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
+              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Hutang</span>
+              <span className="text-[#1E4632] text-base font-bold">Rp {harta.hutang.toLocaleString('id-ID')}</span>
+            </div>
+            <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
+              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Biaya Pemakaman</span>
+              <span className="text-[#1E4632] text-base font-bold">Rp {harta.biayaPemakaman.toLocaleString('id-ID')}</span>
+            </div>
+            <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
+              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Wasiat</span>
+              <span className="text-[#1E4632] text-base font-bold">Rp {harta.wasiat.toLocaleString('id-ID')}</span>
+            </div>
           </div>
         </div>
 
@@ -175,6 +193,11 @@ export default function HasilKalkulatorPage() {
                             <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider">
                               {waris.jenis}
                             </span>
+                            {waris.keterangan && (
+                              <span className="text-[11px] text-[#C5A059] font-medium leading-tight mt-1">
+                                {waris.keterangan}
+                              </span>
+                            )}
                           </div>
                         </td>
                         <td className="py-4 px-4 text-center font-bold text-[#1E4632]">

@@ -69,9 +69,12 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
           onChange={(val) => onChange('wasiat', val)}
           placeholder="0"
           error={errors.wasiat}
-          helperText={`Wasiat hukumnya opsional dan dibatasi maksimal 1/3 dari sisa harta bersih (Maks: Rp ${Math.floor(
-            maxWasiat
-          ).toLocaleString('id-ID')}).`}
+          helperText={
+            <>
+              Wasiat hukumnya opsional dan dibatasi maksimal 1/3 dari sisa harta bersih (Maks:{' '}
+              <span className="font-bold">Rp {Math.floor(maxWasiat).toLocaleString('id-ID')}</span>).
+            </>
+          }
         />
       </div>
 

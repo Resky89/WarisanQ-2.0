@@ -107,8 +107,15 @@ test.describe('Halaman Hasil — dengan data mock', () => {
     await expect(page.locator('h1')).toContainText('Hasil Pembagian Faraidh');
   });
 
-  test('menampilkan nilai harta bersih yang benar', async ({ page }) => {
+  test('menampilkan rincian harta dan nilai harta bersih yang benar', async ({ page }) => {
+    // Harta Siap Dibagi
     await expect(page.getByText(/Rp 120\.000\.000/i).first()).toBeVisible();
+    
+    // Card Rincian Harta
+    await expect(page.getByText('Total Harta', { exact: true })).toBeVisible();
+    await expect(page.getByText('Hutang', { exact: true })).toBeVisible();
+    await expect(page.getByText('Biaya Pemakaman', { exact: true })).toBeVisible();
+    await expect(page.getByText('Wasiat', { exact: true })).toBeVisible();
   });
 
   test('menampilkan tabel pembagian ahli waris dengan 3 baris', async ({ page }) => {

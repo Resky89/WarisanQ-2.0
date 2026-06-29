@@ -8,7 +8,7 @@ interface InputRupiahProps {
   onChange: (val: number) => void;
   error?: string;
   placeholder?: string;
-  helperText?: string;
+  helperText?: React.ReactNode;
   disabled?: boolean;
 }
 
