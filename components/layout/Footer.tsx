@@ -4,7 +4,7 @@ import { Book, Scale, Calculator, Info } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#1E4632] text-[#F7F6F0]/80 relative overflow-hidden">
+    <footer className="w-full bg-[#1E4632] text-[#F7F6F0]/80 relative overflow-hidden rounded-t-[2.5rem] md:rounded-t-[3.5rem]">
       {/* Premium Gold Gradient Divider at top */}
       <div className="w-full bg-gradient-to-r from-transparent via-[#C5A059]/50 to-transparent h-[1px]"></div>
 
@@ -67,6 +67,15 @@ export default function Footer() {
         <div className="border-t border-[#F7F6F0]/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase font-bold tracking-wider text-[#F7F6F0]/40">
           <span>&copy; {new Date().getFullYear()} WarisanQ. All Rights Reserved.</span>
         </div>
+      </div>
+
+      {/* Giant Logo SVG (Cropped at the bottom) */}
+      <div className="w-full select-none pointer-events-none flex justify-center items-end relative z-0 overflow-hidden leading-none h-[12vw] min-h-[90px]">
+        <img
+          src="/Logo-teks.svg"
+          alt="WarisanQ Logo"
+          className="w-[95%] max-w-[1400px] h-auto object-contain translate-y-[25%] brightness-0 invert opacity-95"
+        />
       </div>
     </footer>
   );

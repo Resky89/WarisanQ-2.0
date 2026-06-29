@@ -167,8 +167,10 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
     );
   };
 
+  const isUnmarried = !married;
+
   return (
-    <div className="flex flex-col gap-6 w-full max-w-xl mx-auto py-4">
+    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto py-4">
       <div className="text-center flex flex-col gap-2">
         <h2 className="text-2xl font-bold text-[#1E4632]">Informasi Keluarga Pewaris</h2>
         <p className="text-zinc-500 text-sm font-medium">
@@ -216,7 +218,7 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
       <div className="flex flex-col gap-4 min-h-[320px]">
         {/* Tab 1: Keluarga Inti */}
         {activeSubTab === 'inti' && (
-          <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Spouse (Conditional) */}
             {married && gender === 'laki-laki' && (
               <CounterField
@@ -235,27 +237,37 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
               />
             )}
 
-            <CounterField label="Jumlah Anak Laki-laki" field="anakLaki" />
-            <CounterField label="Jumlah Anak Perempuan" field="anakPerempuan" />
+            <CounterField
+              label="Jumlah Anak Laki-laki"
+              field="anakLaki"
+              disabled={isUnmarried}
+              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : undefined}
+            />
+            <CounterField
+              label="Jumlah Anak Perempuan"
+              field="anakPerempuan"
+              disabled={isUnmarried}
+              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : undefined}
+            />
 
             <CounterField
               label="Cucu Laki-laki dari Anak Laki-laki"
               field="cucuLakiDariAnakLaki"
-              disabled={cucuBlocked}
-              warning="Terhalang (Mahjub) oleh Anak Laki-laki"
+              disabled={isUnmarried || cucuBlocked}
+              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : (cucuBlocked ? "Terhalang (Mahjub) oleh Anak Laki-laki" : undefined)}
             />
             <CounterField
               label="Cucu Perempuan dari Anak Laki-laki"
               field="cucuPerempuanDariAnakLaki"
-              disabled={cucuBlocked}
-              warning="Terhalang (Mahjub) oleh Anak Laki-laki"
+              disabled={isUnmarried || cucuBlocked}
+              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : (cucuBlocked ? "Terhalang (Mahjub) oleh Anak Laki-laki" : undefined)}
             />
           </div>
         )}
 
         {/* Tab 2: Orang Tua & Kakek Nenek */}
         {activeSubTab === 'ortu' && (
-          <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <CheckboxField label="Ayah Kandung (Masih Hidup)" field="ayah" />
             <CheckboxField label="Ibu Kandung (Masih Hidup)" field="ibu" />
 
@@ -282,50 +294,52 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
 
         {/* Tab 3: Saudara & Kerabat */}
         {activeSubTab === 'saudara' && (
-          <div className="flex flex-col gap-4 max-h-[450px] overflow-y-auto pr-1">
-            <div className="bg-[#C5A059]/5 border border-[#C5A059]/20 rounded-2xl p-4 flex gap-3 text-xs text-[#1B2921] font-medium leading-relaxed mb-1">
+          <div className="flex flex-col gap-4">
+            <div className="bg-[#C5A059]/5 border border-[#C5A059]/20 rounded-2xl p-4 flex gap-3 text-xs text-[#1B2921] font-medium leading-relaxed">
               <Info className="h-4 w-4 shrink-0 text-[#C5A059] mt-0.5" />
               <span>Saudara dan paman/keponakan hanya menerima waris jika pewaris tidak memiliki keturunan laki-laki atau ayah kandung.</span>
             </div>
 
-            <CounterField
-              label="Saudara Laki-laki Kandung"
-              field="saudaraLakiKandung"
-              disabled={saudaraKandungBlocked}
-              warning="Terhalang oleh Keturunan Laki atau Ayah"
-            />
-            <CounterField
-              label="Saudara Perempuan Kandung"
-              field="saudaraPerempuanKandung"
-              disabled={saudaraKandungBlocked}
-              warning="Terhalang oleh Keturunan Laki atau Ayah"
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <CounterField
+                label="Saudara Laki-laki Kandung"
+                field="saudaraLakiKandung"
+                disabled={saudaraKandungBlocked}
+                warning="Terhalang oleh Keturunan Laki atau Ayah"
+              />
+              <CounterField
+                label="Saudara Perempuan Kandung"
+                field="saudaraPerempuanKandung"
+                disabled={saudaraKandungBlocked}
+                warning="Terhalang oleh Keturunan Laki atau Ayah"
+              />
 
-            <CounterField
-              label="Saudara Laki-laki Se-Ayah"
-              field="saudaraLakiSeAyah"
-              disabled={saudaraSeayahBlocked}
-              warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
-            />
-            <CounterField
-              label="Saudara Perempuan Se-Ayah"
-              field="saudaraPerempuanSeAyah"
-              disabled={saudaraSeayahBlocked}
-              warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
-            />
+              <CounterField
+                label="Saudara Laki-laki Se-Ayah"
+                field="saudaraLakiSeAyah"
+                disabled={saudaraSeayahBlocked}
+                warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
+              />
+              <CounterField
+                label="Saudara Perempuan Se-Ayah"
+                field="saudaraPerempuanSeAyah"
+                disabled={saudaraSeayahBlocked}
+                warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
+              />
 
-            <CounterField
-              label="Saudara Laki-laki Se-Ibu"
-              field="saudaraLakiSeIbu"
-              disabled={saudaraSeibuBlocked}
-              warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
-            />
-            <CounterField
-              label="Saudara Perempuan Se-Ibu"
-              field="saudaraPerempuanSeIbu"
-              disabled={saudaraSeibuBlocked}
-              warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
-            />
+              <CounterField
+                label="Saudara Laki-laki Se-Ibu"
+                field="saudaraLakiSeIbu"
+                disabled={saudaraSeibuBlocked}
+                warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
+              />
+              <CounterField
+                label="Saudara Perempuan Se-Ibu"
+                field="saudaraPerempuanSeIbu"
+                disabled={saudaraSeibuBlocked}
+                warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
+              />
+            </div>
           </div>
         )}
       </div>

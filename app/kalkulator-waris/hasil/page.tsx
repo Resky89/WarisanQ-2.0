@@ -177,11 +177,11 @@ export default function HasilKalkulatorPage() {
               </h4>
               {distribusi.kasusKhusus === 'aul' ? (
                 <p>
-                  Total bagian ahli waris melebihi harta peninggalan kotor (nilai porsi pecahan &gt; 1). Pembagian disesuaikan menggunakan metode **Aul**, di mana pembilang porsi disatukan dan disesuaikan secara proporsional agar semua ahli waris mendapatkan haknya secara adil tanpa ada yang terhalangi penuh.
+                  Total bagian ahli waris melebihi harta peninggalan kotor (nilai porsi pecahan &gt; 1). Pembagian disesuaikan menggunakan metode <strong>Aul</strong>, di mana pembilang porsi disatukan dan disesuaikan secara proporsional agar semua ahli waris mendapatkan haknya secara adil tanpa ada yang terhalangi penuh.
                 </p>
               ) : (
                 <p>
-                  Sisa harta waris masih tersedia karena tidak ada ahli waris asabah (penerima sisa). Sisa tersebut disesuaikan menggunakan metode **Radd**, yaitu mengembalikan sisa harta proporsional kepada ahli waris yang berhak selain suami dan istri (sesuai syariat Syafi'iyah).
+                  Sisa harta waris masih tersedia karena tidak ada ahli waris asabah (penerima sisa). Sisa tersebut disesuaikan menggunakan metode <strong>Radd</strong>, yaitu mengembalikan sisa harta proporsional kepada ahli waris yang berhak selain suami dan istri (sesuai syariat Syafi'iyah).
                 </p>
               )}
             </div>

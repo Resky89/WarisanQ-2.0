@@ -96,7 +96,7 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-xl mx-auto py-4">
+    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto py-4">
       <div className="text-center flex flex-col gap-2">
         <h2 className="text-2xl font-bold text-[#1E4632]">Ringkasan Data Waris</h2>
         <p className="text-zinc-500 text-sm font-medium">

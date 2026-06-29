@@ -1,23 +1,116 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Scale, BookOpen, Calculator, History, CheckCircle, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { ReferenceFlowDiagram } from '@/components/diagram/ReferenceFlowDiagram';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default function Home() {
   const [timelineTab, setTimelineTab] = useState<'pra' | 'awal'>('pra');
+  const heroRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const diagramRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Hero Stagger Entry Animation (on mount)
+    if (heroRef.current) {
+      const elements = heroRef.current.children;
+      gsap.set(elements, { y: 24, opacity: 0 });
+      gsap.to(elements, {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'power2.out',
+        delay: 0.1,
+      });
+    }
+
+    // 2. Section Headers entry animation on scroll (Layanan, Sejarah, Diagram)
+    gsap.utils.toArray('.animate-scroll-header').forEach((header: any) => {
+      gsap.fromTo(header,
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 88%',
+          }
+        }
+      );
+    });
+
+    // 3. Layanan Bento Grid Cards stagger entry on scroll
+    if (cardsRef.current) {
+      const cards = cardsRef.current.children;
+      gsap.fromTo(cards,
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: 'top 85%',
+          }
+        }
+      );
+    }
+
+    // 4. Sejarah Timeline items stagger slide up on scroll
+    gsap.fromTo('.animate-scroll-timeline-content',
+      { y: 40, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.animate-scroll-timeline-content',
+          start: 'top 85%',
+        }
+      }
+    );
+
+    // 5. Diagram section canvas slide up on scroll
+    gsap.fromTo('.animate-scroll-diagram-content',
+      { y: 40, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.animate-scroll-diagram-content',
+          start: 'top 85%',
+        }
+      }
+    );
+  }, []);
 
   return (
     <div className="flex-1 w-full bg-[#F7F6F0] text-[#1B2921]">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-[#1E4632] text-white min-h-screen flex flex-col justify-center pt-24 pb-16 px-6">
+      <section id="hero" className="relative overflow-hidden bg-[#1E4632] text-white min-h-screen flex flex-col justify-center pt-24 pb-16 px-6">
         {/* Subtle geometric gold grid ornament and radial glow in background */}
         <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#C5A059_1.5px,transparent_1.5px)] [background-size:32px_32px]"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.15),transparent_75%)] pointer-events-none"></div>
         
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center gap-6 relative z-10">
+        <div ref={heroRef} className="max-w-4xl mx-auto text-center flex flex-col items-center gap-6 relative z-10">
           <span className="px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/25 text-[#C5A059] text-xs font-black uppercase tracking-widest select-none shadow-[0_0_15px_rgba(197,160,89,0.1)]">
             ۞ KALKULATOR WARIS SYARIAH ۞
           </span>
@@ -46,15 +139,15 @@ export default function Home() {
       </section>
 
       {/* 2. Feature Bento Grid Section */}
-      <section className="py-16 md:py-24 px-6 max-w-6xl mx-auto">
-        <div className="text-center flex flex-col gap-3 mb-16">
+      <section id="layanan" className="py-16 md:py-24 px-6 max-w-6xl mx-auto">
+        <div className="text-center flex flex-col gap-3 mb-16 animate-scroll-header">
           <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Layanan Utama</span>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Pelajari & Hitung Warisan Anda</h2>
           <p className="text-[#1B2921]/60 text-sm font-medium">Satu platform terintegrasi untuk segala kebutuhan edukasi hukum waris Islam</p>
         </div>
 
         {/* Premium Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Dasar Hukum */}
           <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#C5A059]/40 transition-all duration-300 hover:shadow-lg group">
             <div className="flex flex-col gap-5">
@@ -109,9 +202,9 @@ export default function Home() {
       </section>
 
       {/* 3. Sejarah Mawaris (Interactive Timeline) */}
-      <section className="bg-[#F7F6F0]/60 border-y border-[#1E4632]/10 py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-col items-center gap-3 text-center mb-12">
+      <section id="sejarah" className="bg-[#F7F6F0]/60 border-y border-[#1E4632]/10 py-20 px-6">
+        <div ref={timelineRef} className="max-w-4xl mx-auto">
+          <div className="flex flex-col items-center gap-3 text-center mb-12 animate-scroll-header">
             <div className="p-3 bg-[#C5A059]/10 text-[#C5A059] rounded-xl w-fit">
               <History className="h-6 w-6" />
             </div>
@@ -122,7 +215,7 @@ export default function Home() {
           </div>
 
           {/* Tab Selector */}
-          <div className="flex bg-white border border-[#1E4632]/10 p-1.5 rounded-2xl mb-8 max-w-md mx-auto shadow-sm">
+          <div className="flex bg-white border border-[#1E4632]/10 p-1.5 rounded-2xl mb-8 max-w-md mx-auto shadow-sm animate-scroll-timeline-content">
             <button
               onClick={() => setTimelineTab('pra')}
               className={`flex-1 py-3 text-center text-sm font-bold rounded-xl transition-all duration-200 cursor-pointer ${
@@ -146,12 +239,12 @@ export default function Home() {
           </div>
 
           {/* Timeline Content */}
-          <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-8 md:p-12 shadow-sm min-h-[220px]">
+          <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-8 md:p-12 shadow-sm min-h-[220px] animate-scroll-timeline-content">
             {timelineTab === 'pra' ? (
               <div className="flex flex-col gap-4">
                 <h4 className="text-xl font-bold text-red-700">Sistem Jahiliah Diskriminatif</h4>
                 <p className="text-[#1B2921]/80 text-base leading-relaxed font-medium">
-                  Pada masa sebelum datangnya Islam, sistem kewarisan bangsa Arab kuno sangat patriarkal dan diskriminatif. Warisan **hanya diberikan kepada laki-laki dewasa** yang sanggup menunggang kuda dan memikul senjata untuk berperang. 
+                  Pada masa sebelum datangnya Islam, sistem kewarisan bangsa Arab kuno sangat patriarkal dan diskriminatif. Warisan <strong>hanya diberikan kepada laki-laki dewasa</strong> yang sanggup menunggang kuda dan memikul senjata untuk berperang. 
                 </p>
                 <p className="text-[#1B2921]/80 text-base leading-relaxed font-medium">
                   Kaum perempuan (termasuk istri/janda) dan anak-anak tidak berhak mendapatkan warisan sepeser pun. Bahkan, dalam beberapa kondisi, janda dianggap sebagai barang bawaan yang ikut diwariskan kepada anak laki-laki tertua.
@@ -161,7 +254,7 @@ export default function Home() {
               <div className="flex flex-col gap-4">
                 <h4 className="text-xl font-bold text-[#1E4632]">Syariat Islam yang Adil dan Inklusif</h4>
                 <p className="text-[#1B2921]/80 text-base leading-relaxed font-medium">
-                  Dengan datangnya syariat Islam, Allah menetapkan hukum waris secara tegas di Al-Qur'an. Islam **memberikan hak waris kepada seluruh anggota keluarga** tanpa memandang gender maupun usia, termasuk perempuan dan anak kecil (Q.S. An-Nisa: 7).
+                  Dengan datangnya syariat Islam, Allah menetapkan hukum waris secara tegas di Al-Qur'an. Islam <strong>memberikan hak waris kepada seluruh anggota keluarga</strong> tanpa memandang gender maupun usia, termasuk perempuan dan anak kecil (Q.S. An-Nisa: 7).
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 text-sm text-[#1B2921]/80 font-bold">
                   <div className="flex items-center gap-2">
@@ -188,8 +281,8 @@ export default function Home() {
       </section>
 
       {/* 4. Interactive Silsilah Reference Section */}
-      <section className="py-20 px-6 max-w-[1620px] mx-auto w-full">
-        <div className="max-w-5xl mx-auto flex flex-col gap-4 text-center md:text-left mb-8">
+      <section id="diagram" ref={diagramRef} className="py-20 px-6 max-w-[1620px] mx-auto w-full">
+        <div className="max-w-5xl mx-auto flex flex-col gap-4 text-center md:text-left mb-8 animate-scroll-header">
           <span className="px-3 py-1 rounded-xl bg-[#C5A059]/15 text-[#C5A059] text-xs font-black w-fit uppercase mx-auto md:mx-0 shadow-[0_0_15px_rgba(197,160,89,0.1)]">
             Panduan Visual
           </span>
@@ -199,7 +292,9 @@ export default function Home() {
           </p>
         </div>
         
-        <ReferenceFlowDiagram />
+        <div className="animate-scroll-diagram-content">
+          <ReferenceFlowDiagram />
+        </div>
       </section>
     </div>
   );

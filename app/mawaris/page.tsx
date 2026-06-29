@@ -41,7 +41,7 @@ export default function MawarisPage() {
                 <strong>Mawaris</strong> (atau Faraidh) adalah ilmu keislaman yang membahas tentang cara pembagian harta warisan kepada orang-orang yang berhak menerimanya (Ahli Waris).
               </p>
               <p>
-                Hukum menerapkannya secara syar'i adalah <strong>Fardhu Kifayah</strong> bagi masyarakat umum, dan menjadi **Fardhu 'Ain** bagi pihak keluarga yang sedang melaksanakan pembagian warisan demi keadilan dan keabsahan muamalah harta.
+                Hukum menerapkannya secara syar'i adalah <strong>Fardhu Kifayah</strong> bagi masyarakat umum, dan menjadi <strong>Fardhu 'Ain</strong> bagi pihak keluarga yang sedang melaksanakan pembagian warisan demi keadilan dan keabsahan muamalah harta.
               </p>
             </AccordionItem>
             <AccordionItem title="Harta Warisan (Tirkah)">
