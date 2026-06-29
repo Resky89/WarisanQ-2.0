@@ -13,42 +13,97 @@ export default function HukumMawarisPage() {
         <h3 className="text-xl font-bold text-[#1E4632]">Kompilasi Hukum Islam (KHI)</h3>
       </div>
       <p className="text-zinc-600 text-sm leading-relaxed font-medium">
-        Kompilasi Hukum Islam (KHI) di Indonesia mengatur hukum waris nasional bagi umat Islam pada Buku II Bab I-VI Pasal 171 - 193. Berikut adalah ringkasan pasal-pasal kunci:
+        Kompilasi Hukum Islam (KHI) di Indonesia mengatur hukum waris nasional bagi umat Islam pada Buku II Bab I-VI. Berikut adalah rincian pasal dasar hukum mawaris di Indonesia:
       </p>
 
       <Accordion>
-        <AccordionItem title="Pasal 171 - Pengertian & Istilah">
-          <p className="font-semibold text-[#1E4632] mb-2">Beberapa definisi penting menurut hukum nasional:</p>
-          <ul className="list-disc pl-5 flex flex-col gap-2 text-zinc-600 text-sm font-medium">
-            <li><strong>Hukum Waris:</strong> Hukum yang mengatur pemindahan hak pemilikan harta peninggalan (tirkah) pewaris, menentukan siapa saja yang berhak menjadi ahli waris dan berapa bagian masing-masing.</li>
-            <li><strong>Pewaris:</strong> Orang yang pada saat wafatnya meninggalkan harta warisan.</li>
-            <li><strong>Ahli Waris:</strong> Orang yang mempunyai hubungan darah atau hubungan pernikahan dengan pewaris, beragama Islam dan tidak terhalang oleh hukum untuk mewarisi harta.</li>
-            <li><strong>Harta Warisan:</strong> Harta bawaan ditambah bagian dari harta bersama setelah dikurangi biaya-biaya hutang dan pengurusan jenazah.</li>
-          </ul>
+        <AccordionItem title="Pasangan Pewaris (Pasal 179 & 180)">
+          <div className="flex flex-col gap-4 text-sm font-medium leading-relaxed text-[#1B2921]">
+            <div>
+              <p className="font-bold text-[#1E4632] mb-1.5">Menurut KHI Pasal 179:</p>
+              <ul className="list-disc pl-5 flex flex-col gap-1 text-zinc-600">
+                <li>(1) Duda mendapat separuh bagian bila pewaris tidak meninggalkan anak.</li>
+                <li>(2) Bila pewaris meninggalkan anak, maka duda mendapat seperempat bagian.</li>
+              </ul>
+            </div>
+            <div className="border-t border-zinc-100 pt-3">
+              <p className="font-bold text-[#1E4632] mb-1.5">Menurut KHI Pasal 180:</p>
+              <ul className="list-disc pl-5 flex flex-col gap-1 text-zinc-600">
+                <li>(1) Janda mendapat seperempat bagian bila pewaris tidak meninggalkan anak.</li>
+                <li>(2) Bila pewaris meninggalkan anak, maka janda mendapat sepertiga bagian.</li>
+              </ul>
+            </div>
+          </div>
         </AccordionItem>
-        <AccordionItem title="Pasal 176 - Porsi Pembagian Anak">
-          <p className="text-sm font-medium leading-relaxed">
-            Anak perempuan bila hanya satu orang mendapat <strong>separuh (1/2)</strong> bagian, bila dua orang atau lebih mereka bersama-sama mendapat <strong>dua pertiga (2/3)</strong> bagian, dan apabila anak perempuan bersama-sama dengan anak laki-laki, maka bagian anak laki-laki adalah <strong>dua berbanding satu (2:1)</strong> dengan anak perempuan.
-          </p>
+
+        <AccordionItem title="Anak Pewaris (Pasal 176)">
+          <div className="flex flex-col gap-2 text-sm font-medium leading-relaxed text-zinc-600">
+            <p className="font-bold text-[#1E4632] mb-1">Menurut KHI Pasal 176:</p>
+            <ul className="list-disc pl-5 flex flex-col gap-1.5">
+              <li>(1) Anak perempuan bila hanya seorang ia mendapat separoh bagian.</li>
+              <li>(2) Bila dua orang atau lebih, mereka bersama-sama mendapat dua pertiga bagian.</li>
+              <li>(3) Apabila anak perempuan bersama-sama dengan anak laki-laki, maka bagian anak laki-laki adalah dua berbanding satu dengan anak perempuan.</li>
+            </ul>
+          </div>
         </AccordionItem>
-        <AccordionItem title="Pasal 177 & 178 - Porsi Orang Tua & Pasangan">
-          <p className="text-sm font-medium leading-relaxed mb-3">
-            <strong>Ayah:</strong> Mendapat sepertiga (1/3) bagian bila pewaris tidak meninggalkan anak, bila ada anak ia mendapat seperenam (1/6).
-          </p>
-          <p className="text-sm font-medium leading-relaxed mb-3">
-            <strong>Ibu:</strong> Mendapat sepertiga (1/3) bagian bila tidak ada anak atau dua orang saudara/lebih, dan mendapat seperenam (1/6) jika ada anak atau dua orang saudara/lebih.
-          </p>
-          <p className="text-sm font-medium leading-relaxed mb-3">
-            <strong>Duda (Suami):</strong> Mendapat separuh (1/2) bagian bila tidak ada anak, dan seperempat (1/4) bagian jika ada anak.
-          </p>
-          <p className="text-sm font-medium leading-relaxed">
-            <strong>Janda (Istri):</strong> Mendapat seperempat (1/4) bagian jika tidak ada anak, dan seperdelapan (1/8) bagian jika ada anak.
-          </p>
+
+        <AccordionItem title="Orang Tua Pewaris (Pasal 177 & 178)">
+          <div className="flex flex-col gap-4 text-sm font-medium leading-relaxed text-[#1B2921]">
+            <div>
+              <p className="font-bold text-[#1E4632] mb-1.5">Menurut KHI Pasal 177:</p>
+              <ul className="list-disc pl-5 flex flex-col gap-1 text-zinc-600">
+                <li>(1) Ayah mendapat sepertiga bagian bila pewaris tidak meninggalkan anak.</li>
+                <li>(2) Jika ada anak, ayah mendapat seperenam bagian.</li>
+              </ul>
+            </div>
+            <div className="border-t border-zinc-100 pt-3">
+              <p className="font-bold text-[#1E4632] mb-1.5">Menurut KHI Pasal 178:</p>
+              <ul className="list-disc pl-5 flex flex-col gap-1.5 text-zinc-600">
+                <li>(1) Ibu mendapat seperenam bagian bila ada anak atau dua saudara atau lebih.</li>
+                <li>(2) Jika tidak ada anak atau dua orang saudara atau lebih, maka ia mendapat sepertiga bagian.</li>
+                <li>(3) Ibu mendapat sepertiga bagian dari sisa sesudah diambil oleh janda atau duda bila bersama-sama dengan ayah.</li>
+              </ul>
+            </div>
+          </div>
         </AccordionItem>
-        <AccordionItem title="Pasal 191 - Baitul Mal (Harta Tidak Terbagi)">
-          <p className="text-sm font-medium leading-relaxed">
-            Bila pewaris tidak meninggalkan ahli waris sama sekali, atau ahli warisnya tidak diketahui, maka harta peninggalannya diserahkan sepenuhnya kepada <strong>Baitul Mal</strong> untuk kepentingan agama Islam dan kesejahteraan umum.
-          </p>
+
+        <AccordionItem title="Saudara Kandung Pewaris (Pasal 182)">
+          <div className="flex flex-col gap-2 text-sm font-medium leading-relaxed text-zinc-600">
+            <p className="font-bold text-[#1E4632] mb-1">Menurut KHI Pasal 182:</p>
+            <ul className="list-disc pl-5 flex flex-col gap-1.5">
+              <li>(1) Bila seorang meninggal tanpa meninggalkan anak dan ayah, sedang ia mempunyai satu saudara perempuan kandung atau seayah, maka ia mendapat separuh bagian.</li>
+              <li>(2) Bila saudara perempuan tersebut bersama-sama dengan saudara perempuan kandung atau seayah dua orang atau lebih, maka mereka bersama-sama mendapat dua pertiga bagian.</li>
+              <li>(3) Bila saudara perempuan tersebut bersama-sama dengan saudara laki-laki kandung atau seayah, maka bagian saudara laki-laki dua berbanding satu dengan saudara perempuan.</li>
+            </ul>
+          </div>
+        </AccordionItem>
+
+        <AccordionItem title="Ahli Waris Pengganti & Penggolongan (Pasal 185 & 174)">
+          <div className="flex flex-col gap-4 text-sm font-medium leading-relaxed text-[#1B2921]">
+            <div>
+              <p className="font-bold text-[#1E4632] mb-1.5">Menurut KHI Pasal 185:</p>
+              <ul className="list-disc pl-5 flex flex-col gap-1 text-zinc-600">
+                <li>(1) Ahli waris yang meninggal lebih dahulu dari pada si pewaris dapat digantikan oleh anaknya, kecuali mereka yang tersebut dalam Pasal 173.</li>
+                <li>(2) Bagian ahli waris pengganti tidak boleh melebihi dari bagian ahli waris yang sederajat dengan yang diganti.</li>
+              </ul>
+            </div>
+            <div className="border-t border-zinc-100 pt-3">
+              <p className="font-bold text-[#1E4632] mb-1.5">Menurut KHI Pasal 174:</p>
+              <ul className="list-disc pl-5 flex flex-col gap-2 text-zinc-600">
+                <li>(1) Kelompok-kelompok ahli waris terdiri dari:</li>
+                <ul className="list-none pl-4 flex flex-col gap-1">
+                  <li>a. Hubungan darah:
+                    <ul className="list-disc pl-5 mt-1 text-zinc-500">
+                      <li>Golongan laki-laki: ayah, anak laki-laki, saudara laki-laki, paman, dan kakek.</li>
+                      <li>Golongan perempuan: ibu, anak perempuan, saudara perempuan, dan nenek.</li>
+                    </ul>
+                  </li>
+                  <li className="mt-1">b. Hubungan perkawinan: duda atau janda.</li>
+                </ul>
+                <li>(2) Apabila semua ahli waris ada, maka yang berhak mendapat warisan hanya: anak, ayah, ibu, janda/duda.</li>
+              </ul>
+            </div>
+          </div>
         </AccordionItem>
       </Accordion>
     </div>
@@ -61,38 +116,98 @@ export default function HukumMawarisPage() {
         <h3 className="text-xl font-bold text-[#1E4632]">Dalil Al-Qur'an Al-Karim</h3>
       </div>
       <p className="text-zinc-600 text-sm leading-relaxed font-medium">
-        Aturan pembagian warisan dalam Islam bersifat *Tauqifi* (telah ditetapkan secara pasti oleh Allah SWT dalam ayat-ayat Al-Qur'an). Berikut adalah rujukan utamanya:
+        Aturan pembagian warisan dalam Islam bersifat *Tauqifi* (telah ditetapkan secara pasti oleh Allah SWT dalam ayat-ayat Al-Qur'an). Berikut adalah dalil-dalil lengkap dari Al-Qur'an:
       </p>
 
       <Accordion>
-        <AccordionItem title="Q.S. An-Nisa Ayat 7 - Kewajiban Waris Laki-laki & Perempuan">
-          <div className="flex flex-col gap-4 text-right">
-            <span className="text-2xl font-serif text-[#1E4632] leading-loose">
-              لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَّفْرُوضًا
-            </span>
-            <div className="text-left text-sm text-zinc-600 leading-relaxed font-medium mt-1">
-              <strong>Artinya:</strong> "Bagi laki-laki ada hak bagian dari harta peninggalan kedua orang tua dan kerabatnya, dan bagi perempuan ada hak bagian (pula) dari harta peninggalan kedua orang tua dan kerabatnya, baik sedikit atau banyak menurut bahagian yang telah ditetapkan."
+        <AccordionItem title="Q.S. An-Nisa Ayat 7 - Hak Waris Laki-laki & Perempuan">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-2xl font-serif text-[#1E4632] leading-loose block font-medium">
+                لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَّفْرُوضًا
+              </span>
             </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Bagi laki-laki ada hak bagian dari harta peninggalan kedua orang tua dan kerabatnya dan bagi perempuan ada hak bagian (pula) dari harta peninggalan kedua orang tua dan kerabatnya, baik sedikit maupun banyak, menurut bagian yang telah ditetapkan."
+            </p>
           </div>
         </AccordionItem>
+
+        <AccordionItem title="Q.S. An-Nisa Ayat 8 - Kehadiran Kerabat Lain">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-2xl font-serif text-[#1E4632] leading-loose block font-medium">
+                وَإِذَا حَضَرَ الْقِسْمَةَ أُولُو الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينُ فَارْزُقُوهُم مِّنْهُ وَقُولُوا لَهُمْ قَوْلًا مَّعْرُوفًا
+              </span>
+            </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Apabila (saat) pembagian itu hadir beberapa kerabat, anak-anak yatim, dan orang-orang miskin, berilah mereka sebagian dari harta itu dan ucapkanlah kepada mereka perkataan yang baik."
+            </p>
+          </div>
+        </AccordionItem>
+
         <AccordionItem title="Q.S. An-Nisa Ayat 11 - Bagian Anak & Orang Tua">
-          <div className="flex flex-col gap-4 text-right">
-            <span className="text-xl font-serif text-[#1E4632] leading-loose">
-              يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۚ وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ...
-            </span>
-            <div className="text-left text-sm text-zinc-600 leading-relaxed font-medium mt-1">
-              <strong>Artinya:</strong> "Allah mensyariatkan (mewajibkan) kepadamu tentang (pembagian warisan untuk) anak-anakmu, (yaitu) bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan. Dan jika anak itu semuanya perempuan yang lebih dari dua, maka bagian mereka dua pertiga dari harta yang ditinggalkan. Jika anak perempuan itu seorang saja, maka dia memperoleh setengah (harta). Dan untuk kedua ibu-bapak, bagian masing-masing seperenam dari harta yang ditinggalkan, jika yang meninggal itu mempunyai anak..."
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-xl font-serif text-[#1E4632] leading-loose block font-medium">
+                يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۚ وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ ۚ فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ ۚ فَإِن كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِي بِهَا أَوْ دَيْنٍ ۗ آبَاؤُكُمْ وَأَبْنَاؤُكُمْ لَا تَدْرُونَ أَيُّهُمْ أَقْرَبُ لَكُمْ نَفْعًا ۚ فَرِيضَةً مِّنَ اللَّهِ ۗ إِنَّ اللَّهَ كَانَ عَلِيمًا حَكِيمًا
+              </span>
             </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Allah mensyariatkan (mewajibkan) kepadamu tentang (pembagian warisan untuk) anak-anakmu, (yaitu) bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan. Jika anak itu semuanya perempuan yang jumlahnya lebih dari dua, bagian mereka dua pertiga dari harta yang ditinggalkan. Jika dia (anak perempuan) itu seorang saja, dia memperoleh setengah (harta yang ditinggalkan). Untuk kedua orang tua, bagian masing-masing seperenam dari harta yang ditinggalkan, jika dia (yang meninggal) mempunyai anak. Jika dia (yang meninggal) tidak mempunyai anak dan dia diwarisi oleh kedua orang tuanya (saja), ibunya mendapat sepertiga. Jika dia (yang meninggal) mempunyai beberapa saudara, ibunya mendapat seperenam. (Warisan tersebut dibagi) setelah (dipenuhi) wasiat yang dibuatnya atau (dan dilunasi) utangnya. (Tentang) orang tuamu dan anak-anakmu, kamu tidak mengetahui siapa di antara mereka yang lebih banyak manfaatnya bagimu. Ini adalah ketetapan Allah. Sesungguhnya Allah adalah Maha Mengetahui lagi Maha bijaksana."
+            </p>
           </div>
         </AccordionItem>
+
         <AccordionItem title="Q.S. An-Nisa Ayat 12 - Bagian Pasangan & Saudara Seibu">
-          <div className="flex flex-col gap-4 text-right">
-            <span className="text-xl font-serif text-[#1E4632] leading-loose">
-              وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ... وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُمْ...
-            </span>
-            <div className="text-left text-sm text-zinc-600 leading-relaxed font-medium mt-1">
-              <strong>Artinya:</strong> "Dan bagianmu (suami-suami) adalah seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka mempunyai anak, maka kamu mendapat seperempat dari harta yang ditinggalkannya... Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh seperelapan dari harta yang kamu tinggalkan..."
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-xl font-serif text-[#1E4632] leading-loose block font-medium">
+                وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِينَ بِهَا أَوْ دَيْنٍ ۚ وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُمْ ۚ مِن بَعْدِ وَصِيَّةٍ تُوصُونَ بِهَا أَوْ دَيْنٍ ۗ وَإِن كَانَ رَجُلٌ يُورَثُ كَلَالَةً أَوِ امْرَأَةٌ وَلَهُ أَخٌ أَوْ أُخْتٌ فَلِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ ۚ فَإِن كَانُوا أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصَىٰ بِهَا أَوْ دَيْنٍ غَيْرَ مُضَارٍّ ۚ وَصِيَّةً مِّنَ اللَّهِ ۗ وَاللَّهُ عَلِيمٌ حَلِيمٌ
+              </span>
             </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Bagimu (para suami) seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka (istri-istrimu) itu mempunyai anak, kamu mendapat seperempat dari harta yang ditinggalkannya setelah (dipenuhi) wasiat yang mereka buat atau (dan setelah dibayar) utangnya. Bagi mereka (para istri) seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, bagi mereka (para istri) seperdelapan dari harta yang kamu tinggalkan (setelah dipenuhi) wasiat yang kamu buat atau (dan setelah dibayar) utang-utangmu. Jika seseorang, baik laki-laki maupun perempuan, meninggal dunia tanpa meninggalkan ayah dan anak, tetapi mempunyai seorang saudara laki-laki (seibu) atau seorang saudara perempuan (seibu), bagi masing-masing dari kedua jenis saudara itu seperenam harta. Akan tetapi, jika mereka (saudara-saudara seibu itu) lebih dari seorang, mereka bersama-sama dalam bagian yang sepertiga itu, setelah (dipenuhi wasiat) yang dibuatnya atau (dan setelah dibayar) utangnya dengan tidak menyusahkan (ahli waris). Demikianlah ketentuan Allah. Allah Maha Mengetahui lagi Maha Penyantun."
+            </p>
+          </div>
+        </AccordionItem>
+
+        <AccordionItem title="Q.S. An-Nisa Ayat 176 - Kalalah (Saudara)">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-xl font-serif text-[#1E4632] leading-loose block font-medium">
+                يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ ۚ إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ وَلَهُ أُخْتٌ فَلَهَا نِصْفُ مَا تَرَكَ ۚ وَهُوَ يَرِثُهَا إِن لَّمْ يَكُن لَّهَا وَلَدٌ ۚ فَإِن كَانَتَا اثْنَتَيْنِ فَلَهُمَا الثُّلُثَانِ مِمَّا تَرَكَ ۚ وَإِن كَانُوا إِخْوَةً رِّجَالًا وَنِسَاءً فَلِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۗ يُبَيِّنُ اللَّهُ لَكُمْ أَن تَضِلُّوا ۗ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ
+              </span>
+            </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Mereka meminta fatwa kepadamu (tentang kalālah). Katakanlah, \"Allah memberi fatwa kepadamu tentang kalālah, (yaitu) jika seseorang meninggal dan dia tidak mempunyai anak, tetapi mempunyai seorang saudara perempuan, bagiannya (saudara perempuannya itu) seperdua dari harta yang ditinggalkannya. Adapun saudara laki-lakinya mewarisi (seluruh harta saudara perempuan) jika dia tidak mempunyai anak. Akan tetapi, jika saudara perempuan itu dua orang, bagi keduanya dua pertiga dari harta yang ditinggalkan. Jika mereka (ahli waris itu terdiri atas) beberapa saudara laki-laki dan perempuan, bagian seorang saudara laki-laki sama dengan bagian dua orang saudara perempuan. Allah menerangkan (hukum ini) kepadamu agar kamu tidak tersesat. Allah Maha Mengetahui segala sesuatu.\""
+            </p>
+          </div>
+        </AccordionItem>
+
+        <AccordionItem title="Q.S. Al-Ahzab Ayat 6 - Hubungan Darah Utama">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-xl font-serif text-[#1E4632] leading-loose block font-medium">
+                النَّبِيُّ أَوْلَىٰ بِالْمُؤْمِنِينَ مِنْ أَنفُسِهِمْ ۖ وَأَزْوَاجُهُ أُمَّهَاتُهُمْ ۗ وَأُولُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَىٰ بِبَعْضٍ فِي كِتَابِ اللَّهِ مِنَ الْمُؤْمِنِينَ وَالْمُهَاجِرِينَ إِلَّا أَن تَفْعَلُوا إِلَىٰ أَوْلِيَائِكُم مَّعْرُوفًا ۚ كَانَ ذَٰلِكَ فِي الْكِتَابِ مَسْطُورًا
+              </span>
+            </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Nabi itu lebih utama bagi orang-orang mukmin dibandingkan diri mereka sendiri dan istri-istrinya adalah ibu-ibu mereka. Orang-orang yang mempunyai hubungan darah satu sama lain lebih berhak (saling mewarisi) di dalam Kitab Allah daripada orang-orang mukmin dan orang-orang Muhajirin, kecuali kalau kamu hendak berbuat baik kepada saudara-saudaramu (seagama). Demikian itu telah tertulis dalam Kitab (Allah)."
+            </p>
+          </div>
+        </AccordionItem>
+
+        <AccordionItem title="Q.S. Al-Anfal Ayat 75 - Hak Kerabat Sah">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right">
+              <span className="text-xl font-serif text-[#1E4632] leading-loose block font-medium">
+                وَالَّذِينَ آمَنُوا مِن بَعْدُ وَهَاجَرُوا وَجَاهَدُوا مَعَكُمْ فَأُولَٰئِكَ مِنكُمْ ۚ وَأُولُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَىٰ بِبَعْضٍ فِي كِتَابِ اللَّهِ ۗ إِنَّ اللَّهَ بِكُلِّ شَيْءٍ عَلِيمٌ
+              </span>
+            </div>
+            <p className="text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Orang-orang yang beriman setelah itu, berhijrah, dan berjihad bersamamu, maka mereka itu termasuk (golongan) kamu. Orang-orang yang mempunyai hubungan kerabat itu sebagiannya lebih berhak bagi sebagian yang lain menurut Kitab Allah. Sesungguhnya Allah Maha Mengetahui segala sesuatu."
+            </p>
           </div>
         </AccordionItem>
       </Accordion>
@@ -106,27 +221,36 @@ export default function HukumMawarisPage() {
         <h3 className="text-xl font-bold text-[#1E4632]">Hadits Rasulullah SAW</h3>
       </div>
       <p className="text-zinc-600 text-sm leading-relaxed font-medium">
-        Hadits Rasulullah SAW memperjelas hukum pembagian waris dan memotivasi umat Islam untuk mempelajari ilmu Faraidh. Rujukan utamanya meliputi:
+        Hadits Rasulullah SAW memperjelas hukum pembagian waris dan memotivasi umat Islam untuk mempelajari ilmu Faraidh. Berikut rujukan hadits kewarisan:
       </p>
 
       <Accordion>
-        <AccordionItem title="Hadits Riwayat Bukhari - Membagikan kepada Ahli Waris Utama">
-          <p className="font-semibold text-[#1E4632] mb-1">Sabda Rasulullah SAW:</p>
-          <blockquote className="border-l-4 border-[#C5A059] pl-4 py-1 italic text-[#1B2921] my-3 text-sm font-medium">
-            "Berikanlah bagian-bagian warisan yang telah ditetapkan itu kepada yang berhak. Sisanya menjadi hak laki-laki yang paling utama (paling dekat hubungan kekerabatannya)."
-          </blockquote>
-          <p className="text-xs text-zinc-500 font-medium">
-            (HR. Bukhari No. 6732 dan Muslim No. 1615, dari jalur Ibnu Abbas r.a.)
-          </p>
+        <AccordionItem title="Hadits Bukhari No. 6235 - Pembagian Kepada Ahli Waris Terdekat">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right flex flex-col gap-2">
+              <span className="text-2xl font-serif text-[#1E4632] leading-loose block font-medium">
+                حَدَّثَنَا مُوسَى بْنُ إِسْمَاعِيلَ حَدَّثَنَا وُهَيْبٌ حَدَّثَنَا ابْنُ طَاوُسٍ عَنْ أَبِيهِ عَنْ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا
+عَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ
+              </span>
+            </div>
+            <div className="text-left text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Telah menceritakan kepada kami Musa bin Isma'il telah menceritakan kepada kami Wuhaib telah menceritakan kepada kami Ibnu Thawus dari ayahnya dari Ibnu 'Abbas radliallahu 'anhuma, dari Nabi shallallahu 'alaihi wasallam bersabda: 'Berikanlah bagian fara`idh (warisan yang telah ditetapkan) kepada yang berhak, maka bagian yang tersisa bagi pewaris lelaki yang paling dekat (nasabnya).'"
+            </div>
+          </div>
         </AccordionItem>
-        <AccordionItem title="Hadits Ibnu Majah - Pentingnya Belajar Ilmu Faraidh">
-          <p className="font-semibold text-[#1E4632] mb-1">Anjuran Nabi Muhammad SAW:</p>
-          <blockquote className="border-l-4 border-[#C5A059] pl-4 py-1 italic text-[#1B2921] my-3 text-sm font-medium">
-            "Pelajarilah ilmu faraidh (kewarisan) dan ajarkanlah, karena ia merupakan setengah dari ilmu dan ia adalah ilmu yang pertama kali akan dicabut dari umatku."
-          </blockquote>
-          <p className="text-xs text-zinc-500 font-medium">
-            (HR. Ibnu Majah No. 2719 dan Al-Hakim, dari jalur Abu Hurairah r.a.)
-          </p>
+
+        <AccordionItem title="Hadits Bukhari No. 6245 - Bagian Anak Perempuan & Saudara Perempuan">
+          <div className="flex flex-col gap-4">
+            <div className="p-6 bg-zinc-50 border border-zinc-100 rounded-2xl text-right flex flex-col gap-2">
+              <span className="text-2xl font-serif text-[#1E4632] leading-loose block font-medium">
+                حَدَّثَنَا عَمْرُو بْنُ عَبَّاسٍ حَدَّثَنَا عَبْدُ الرَّحْمَنِ حَدَّثَنَا سُفْيَانُ عَنْ أَبِي قَيْسٍ عَنْ هُزَيْلٍ قَالَ قَالَ عَبْدُ اللَّهِ
+لَأَقْضِيَنَّ فِيهَا بِقَضَاءِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَوْ قَالَ قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ للْابْنَةِ النِّصْفُ وَلِابْنَةِ الِابْنِ السُّدُسُ وَمَا بَقِيَ فَلِلْأُخْتِ
+              </span>
+            </div>
+            <div className="text-left text-sm text-zinc-600 leading-relaxed font-semibold mt-2">
+              <strong>Artinya:</strong> "Telah menceritakan kepada kami Amru bin 'Abbas telah menceritakan kepada kami Abdurrahman telah menceritakan kepada kami Sufyan dari Abu Qais dari Huzail mengatakan, Abdullah mengatakan; 'Sungguh aku putuskan perkara ini dengan keputusan Nabi shallallahu 'alaihi wasallam,' atau ia mengatakan; Nabi shallallahu 'alaihi wasallam bersabda: 'Anak perempuan mendapat separoh dan cucu perempuan dari anak laki-laki mendapat seperenam dan sisanya untuk saudara perempuan.'"
+            </div>
+          </div>
         </AccordionItem>
       </Accordion>
     </div>
