@@ -681,12 +681,41 @@ export class KalkulatorFaraidh {
         const hartaTersisa          = hartaBersih - totalFaraidhSementara;
         this.bagianAshobah          = AshobahDistributor.hitung(this.bagianAshobah, hartaTersisa);
 
+        // Hitung pecahan untuk asabah menggunakan Fraction secara matematis
+        const totalFaraidhPecahan = this.totalPecahanFaraidh();
+        const sisaPecahan = totalFaraidhPecahan.compare(1) < 0
+            ? F_SATU.sub(totalFaraidhPecahan)
+            : F_NOL;
+
+        if (sisaPecahan.gt(F_NOL) && this.bagianAshobah.length > 0) {
+            let totalUnitAsabah = 0;
+            for (const ash of this.bagianAshobah) {
+                const unit = AshobahDistributor.getUnitPerOrang(ash.nama);
+                totalUnitAsabah += unit * ash.jumlahOrang;
+            }
+
+            if (totalUnitAsabah > 0) {
+                for (const ash of this.bagianAshobah) {
+                    const unit = AshobahDistributor.getUnitPerOrang(ash.nama);
+                    const unitKelompok = unit * ash.jumlahOrang;
+                    const pecahanKelompok = sisaPecahan.mul(new Fraction(unitKelompok)).div(new Fraction(totalUnitAsabah));
+                    ash.pecahanFraksi = pecahanKelompok;
+                    ash.stringPecahan = FaraidhFormatter.formatPecahan(pecahanKelompok);
+                }
+            }
+        }
+
         // Gabungkan entri asabah yang namanya sama dengan faraidh (e.g. Ayah/Kakek: 1/6 + sisa)
         this.bagianAshobah = this.bagianAshobah.filter(ash => {
             const faraidhEntry = this.bagianFaraidh.find(f => f.nama === ash.nama);
             if (faraidhEntry) {
                 faraidhEntry.jumlah  += ash.jumlah ?? 0;
                 faraidhEntry.catatan  = (faraidhEntry.catatan ? faraidhEntry.catatan + ' + ' : '') + 'Termasuk sisa asabah';
+                if (ash.pecahanFraksi) {
+                    faraidhEntry.pecahanFraksi = faraidhEntry.pecahanFraksi.add(ash.pecahanFraksi);
+                    faraidhEntry.pecahan = faraidhEntry.pecahanFraksi.valueOf();
+                    faraidhEntry.stringPecahan = FaraidhFormatter.formatPecahan(faraidhEntry.pecahanFraksi);
+                }
                 return false;
             }
             return true;
@@ -722,6 +751,7 @@ export class KalkulatorFaraidh {
                 totalBagianTerformat:   FaraidhFormatter.formatMataUang(a.jumlah ?? 0),
                 bagianPerOrang:         (a.jumlah ?? 0) / (a.jumlahOrang || 1),
                 bagianPerOrangTerformat: FaraidhFormatter.formatMataUang((a.jumlah ?? 0) / (a.jumlahOrang || 1)),
+                stringPecahan:          a.stringPecahan,
                 keterangan:             a.deskripsi,
             })),
         ].sort((a, b) => b.totalBagian - a.totalBagian);

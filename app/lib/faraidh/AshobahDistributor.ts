@@ -72,11 +72,11 @@ export class AshobahDistributor {
      * Tentukan unit per orang berdasarkan nama ahli waris.
      * Laki-laki = 2 unit, Perempuan = 1 unit (asas 'aul).
      *
-     * @private
+     * @public
      * @param {string} nama - Nama ahli waris
      * @returns {number} Jumlah unit (1 atau 2)
      */
-    private static getUnitPerOrang(nama: string): number {
+    public static getUnitPerOrang(nama: string): number {
         const namaLower = nama.toLowerCase();
         const isLaki =
             namaLower.includes('laki')  ||

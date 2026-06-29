@@ -135,6 +135,10 @@ export interface BagianAshobah {
     deskripsi: string;
     jenis: 'Asabah (العصبة)';
     _unitPerOrang?: number;
+    /** Nilai pecahan dalam representasi eksak (fraction.js) — digunakan internal */
+    pecahanFraksi?: Fraction;
+    /** Nilai string pecahan asabah */
+    stringPecahan?: string;
 }
 
 /**
