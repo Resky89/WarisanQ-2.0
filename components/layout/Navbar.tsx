@@ -60,10 +60,8 @@ export default function Navbar() {
             </nav>
 
             <div className="flex items-center shrink-0">
-              <Link href="/kalkulator-waris">
-                <Button variant="secondary" size="sm" className="font-bold shadow-sm text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2">
-                  Mulai Hitung
-                </Button>
+              <Link href="/kalkulator-waris" className="inline-flex items-center justify-center font-bold rounded-xl bg-[#C5A059] text-[#0F2D1D] hover:bg-[#8B6914] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#8B6914] active:scale-98 shadow-sm text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 transition-all duration-200">
+                Mulai Hitung
               </Link>
             </div>
           </div>

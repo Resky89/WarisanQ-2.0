@@ -122,17 +122,12 @@ export default function Home() {
             Hitung porsi waris keluarga Anda secara mudah, akurat, dan transparan berdasarkan Mazhab Syafi'i. Dilengkapi diagram silsilah interaktif serta landasan hukum nasional KHI.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
-            <Link href="/kalkulator-waris" className="w-full sm:w-auto">
-              {/* Using secondary variant which is styled with gold to stand out on dark green */}
-              <Button variant="secondary" size="lg" className="w-full flex items-center justify-center gap-2 group">
-                Mulai Hitung Waris
-                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
-              </Button>
+            <Link href="/kalkulator-waris" className="w-full sm:w-auto inline-flex items-center justify-center font-semibold rounded-xl bg-[#C5A059] text-[#0F2D1D] hover:bg-[#8B6914] hover:text-white shadow-sm px-6 py-3 text-lg transition-all duration-200 active:scale-98 gap-2 group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#8B6914]">
+              Mulai Hitung Waris
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>
-            <Link href="/mawaris" className="w-full sm:w-auto">
-              <Button variant="outline" size="lg" className="w-full text-[#F7F6F0] border-[#F7F6F0]/25 hover:bg-[#F7F6F0]/10">
-                Pelajari Ilmu Faraidh
-              </Button>
+            <Link href="/mawaris" className="w-full sm:w-auto inline-flex items-center justify-center font-semibold rounded-xl border border-[#F7F6F0]/25 text-[#F7F6F0] bg-transparent hover:bg-[#F7F6F0]/10 shadow-sm px-6 py-3 text-lg transition-all duration-200 active:scale-98 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#F7F6F0]">
+              Pelajari Ilmu Faraidh
             </Link>
           </div>
         </div>
@@ -246,7 +241,7 @@ export default function Home() {
           <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-8 md:p-12 shadow-sm min-h-[220px] animate-scroll-timeline-content">
             {timelineTab === 'pra' ? (
               <div className="flex flex-col gap-4">
-                <h4 className="text-xl font-bold text-red-700">Sistem Jahiliah Diskriminatif</h4>
+                <h3 className="text-xl font-bold text-red-700">Sistem Jahiliah Diskriminatif</h3>
                 <p className="text-[#1B2921]/80 text-base leading-relaxed font-medium">
                   Pada masa sebelum datangnya Islam, sistem kewarisan bangsa Arab kuno sangat patriarkal dan diskriminatif. Warisan <strong>hanya diberikan kepada laki-laki dewasa</strong> yang sanggup menunggang kuda dan memikul senjata untuk berperang. 
                 </p>
@@ -256,7 +251,7 @@ export default function Home() {
               </div>
             ) : (
               <div className="flex flex-col gap-4">
-                <h4 className="text-xl font-bold text-[#1E4632]">Syariat Islam yang Adil dan Inklusif</h4>
+                <h3 className="text-xl font-bold text-[#1E4632]">Syariat Islam yang Adil dan Inklusif</h3>
                 <p className="text-[#1B2921]/80 text-base leading-relaxed font-medium">
                   Dengan datangnya syariat Islam, Allah menetapkan hukum waris secara tegas di Al-Qur'an. Islam <strong>memberikan hak waris kepada seluruh anggota keluarga</strong> tanpa memandang gender maupun usia, termasuk perempuan dan anak kecil (Q.S. An-Nisa: 7).
                 </p>
