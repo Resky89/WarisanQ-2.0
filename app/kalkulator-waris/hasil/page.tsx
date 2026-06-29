@@ -13,6 +13,7 @@ export default function HasilKalkulatorPage() {
   const [result, setResult] = useState<HasilPerhitungan | null>(null);
   const [inputWaris, setInputWaris] = useState<AhliWarisData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   useEffect(() => {
     // Load from sessionStorage
@@ -34,6 +35,35 @@ export default function HasilKalkulatorPage() {
 
   const handlePrint = () => {
     window.print();
+  };
+
+  const handleDownloadPdf = async () => {
+    if (!result) return;
+    try {
+      setIsDownloading(true);
+      const res = await fetch('/api/laporan-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(result),
+      });
+      
+      if (!res.ok) throw new Error('Gagal memuat PDF');
+      
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Laporan_Faraidh_WarisanQ.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error(err);
+      alert('Terjadi kesalahan saat mengunduh PDF.');
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   if (loading) {
@@ -86,9 +116,13 @@ export default function HasilKalkulatorPage() {
 
           {/* Quick Actions (Print/Redo) */}
           <div className="flex items-center gap-3 print:hidden">
+            <Button variant="primary" size="sm" className="flex items-center gap-1.5" onClick={handleDownloadPdf} disabled={isDownloading}>
+              <Download className="h-4 w-4" />
+              {isDownloading ? 'Memproses...' : 'Unduh PDF'}
+            </Button>
             <Button variant="outline" size="sm" className="flex items-center gap-1.5" onClick={handlePrint}>
               <Printer className="h-4 w-4" />
-              Cetak Hasil
+              Cetak
             </Button>
             <Button variant="secondary" size="sm" className="flex items-center gap-1.5" onClick={handleReset}>
               <RotateCcw className="h-4 w-4" />
