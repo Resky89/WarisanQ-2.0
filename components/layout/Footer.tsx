@@ -88,7 +88,7 @@ export default function Footer() {
 
           {/* Column 2: Fitur Utama */}
           <div className="flex flex-col gap-4 footer-animate">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Fitur Utama</h4>
+            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Fitur Utama</p>
             <ul className="flex flex-col gap-2.5 text-xs font-semibold">
               <li>
                 <Link href="/kalkulator-waris" className="hover:text-[#C5A059] transition-colors">
@@ -110,7 +110,7 @@ export default function Footer() {
 
           {/* Column 3: Navigasi Beranda */}
           <div className="flex flex-col gap-4 footer-animate">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Navigasi</h4>
+            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Navigasi</p>
             <ul className="flex flex-col gap-2.5 text-xs font-semibold">
               <li>
                 <Link href="/#layanan" className="hover:text-[#C5A059] transition-colors">
@@ -132,7 +132,7 @@ export default function Footer() {
 
           {/* Column 3: Kredensial & Kontak */}
           <div className="flex flex-col gap-4 footer-animate">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Mengenai Kami</h4>
+            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Mengenai Kami</p>
             <p className="text-xs leading-relaxed text-[#F0EDD8] font-medium">
               WarisanQ 2.0 dikembangkan untuk memberikan pemahaman mawaris secara transparan, adil, dan ramah pengguna di Indonesia.
             </p>
