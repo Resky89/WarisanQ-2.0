@@ -9,7 +9,11 @@
     "lint": "eslint",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:e2e": "playwright test --project=e2e",
+    "test:api": "playwright test --project=api",
+    "test:pw": "playwright test",
+    "test:ui": "playwright test --ui"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
@@ -25,6 +29,7 @@
     "swagger-ui-react": "^5.32.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4",
     "@types/jest": "^30.0.0",
     "@types/node": "^20",

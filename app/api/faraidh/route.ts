@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { KalkulatorFaraidh, HartaData, AhliWarisData } from '../../lib/KalkulatorFaraidh';
-import { checkRateLimit } from '../../lib/rateLimit';
+import { checkRateLimit, isTestBypass } from '../../lib/rateLimit';
 
 /**
  * Data payload untuk request kalkulator faraidh.
@@ -349,7 +349,10 @@ interface RequestBody {
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
     const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
-    if (!checkRateLimit(ip)) {
+
+    // Bypass rate limit untuk test environment (header khusus, tidak aktif di production)
+    const bypassHeader = req.headers.get('x-test-bypass');
+    if (!isTestBypass(bypassHeader) && !checkRateLimit(ip)) {
         return NextResponse.json({ error: 'Too Many Requests' }, { status: 429 });
     }
 

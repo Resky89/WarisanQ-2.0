@@ -13,6 +13,24 @@ export interface RateLimitConfig {
     windowMs: number;
 }
 
+/**
+ * Nilai secret untuk header bypass test.
+ * Hanya aktif di luar production — di production tidak ada bypass.
+ */
+const TEST_BYPASS_SECRET =
+    process.env.NODE_ENV !== 'production'
+        ? (process.env.TEST_BYPASS_SECRET ?? 'playwright-local-dev')
+        : null;
+
+/**
+ * Cek apakah request membawa header bypass khusus test.
+ * @param bypassHeader - Nilai header 'x-test-bypass' dari request
+ */
+export function isTestBypass(bypassHeader: string | null): boolean {
+    if (!TEST_BYPASS_SECRET) return false;
+    return bypassHeader === TEST_BYPASS_SECRET;
+}
+
 export function checkRateLimit(ip: string, config: RateLimitConfig = { limit: 10, windowMs: 60000 }): boolean {
     const now = Date.now();
     const windowStart = now - config.windowMs;
