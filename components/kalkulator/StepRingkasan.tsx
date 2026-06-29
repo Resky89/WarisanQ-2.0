@@ -78,6 +78,26 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
       list.push({ label: 'Saudara Perempuan Se-Ibu', count: ahliWaris.saudaraPerempuanSeIbu });
     }
 
+    // Extended heirs (keponakan, paman, sepupu)
+    if (ahliWaris.anakLakiSaudaraKandung) {
+      list.push({ label: 'Keponakan Laki-laki Kandung', count: ahliWaris.anakLakiSaudaraKandung });
+    }
+    if (ahliWaris.anakLakiSaudaraSeAyah) {
+      list.push({ label: 'Keponakan Laki-laki Se-Ayah', count: ahliWaris.anakLakiSaudaraSeAyah });
+    }
+    if (ahliWaris.pamanKandungAyah) {
+      list.push({ label: 'Paman Kandung Ayah', count: ahliWaris.pamanKandungAyah });
+    }
+    if (ahliWaris.pamanSeAyah) {
+      list.push({ label: 'Paman Se-Ayah', count: ahliWaris.pamanSeAyah });
+    }
+    if (ahliWaris.anakLakiPamanKandung) {
+      list.push({ label: 'Sepupu Laki-laki Kandung', count: ahliWaris.anakLakiPamanKandung });
+    }
+    if (ahliWaris.anakLakiPamanSeAyah) {
+      list.push({ label: 'Sepupu Laki-laki Se-Ayah', count: ahliWaris.anakLakiPamanSeAyah });
+    }
+
     return list;
   };
 

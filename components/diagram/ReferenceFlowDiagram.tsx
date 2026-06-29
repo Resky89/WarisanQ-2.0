@@ -130,17 +130,19 @@ export const ReferenceFlowDiagram: React.FC = () => {
             {/* 6. saudara seayah (11) -> keponakan seayah (14) */}
             <path d="M 1025 380 L 1025 460" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
 
-            {/* 7. Grandparents (7 & 8) -> Ayah (5) & Uncles (15 & 16) */}
-            {/* Horizontal line between Ibunya Ayah (8), Ayahnya Ayah (7), and Uncles */}
+            {/* 7. Grandparents (7 & 8) -> Ayah (5) */}
             <path d="M 785 100 L 785 110 L 955 110 L 955 100" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
             <path d="M 870 110 L 870 180" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
-            <path d="M 870 110 L 1525 110" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
-            <path d="M 1365 110 L 1365 180" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
-            <path d="M 1525 110 L 1525 180" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
 
-            {/* 9. Paman Kandung (15) -> Sepupu Kandung (17) */}
+            {/* 8. Ayah (5) -> Paman Kandung (15) [node 5 branches right to 15] */}
+            <path d="M 935 210 L 1365 210 L 1365 180" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
+
+            {/* 9. Ayahnya Ayah (7) -> Paman Seayah (16) [node 7 branches right to 16] */}
+            <path d="M 1020 100 L 1525 100 L 1525 180" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
+
+            {/* 10. Paman Kandung (15) -> Sepupu Kandung (17) */}
             <path d="M 1365 240 L 1365 320" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
-            {/* 10. Paman Seayah (16) -> Sepupu Seayah (18) */}
+            {/* 11. Paman Seayah (16) -> Sepupu Seayah (18) */}
             <path d="M 1525 240 L 1525 320" stroke="#1E4632" strokeWidth="2" strokeOpacity="0.4" fill="none" />
 
             {/* 11. Spouses horizontal links */}

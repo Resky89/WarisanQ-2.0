@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '../ui/Button';
-import { Info, Plus, Minus, AlertCircle } from 'lucide-react';
+import { Plus, Minus, AlertCircle } from 'lucide-react';
 import type { AhliWarisData } from '@/app/lib/faraidh/types';
 import type { Gender } from '@/hooks/useKalkulatorWaris';
 
@@ -58,6 +58,28 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
   const adaCucuPerempuan = (ahliWaris.cucuPerempuanDariAnakLaki ?? 0) > 0;
   const saudaraSeibuBlocked =
     adaAnakLaki || adaAnakPerempuan || adaCucuLaki || adaCucuPerempuan || adaAyah || adaKakek;
+
+  // Keponakan, Paman, dan Sepupu (Asabah Jauh)
+  const adaSaudaraLakiSeAyah = (ahliWaris.saudaraLakiSeAyah ?? 0) > 0;
+  const adaKeponakanKandung = (ahliWaris.anakLakiSaudaraKandung ?? 0) > 0;
+  const adaKeponakanSeayah = (ahliWaris.anakLakiSaudaraSeAyah ?? 0) > 0;
+  const adaPamanKandung = (ahliWaris.pamanKandungAyah ?? 0) > 0;
+  const adaPamanSeayah = (ahliWaris.pamanSeAyah ?? 0) > 0;
+
+  // Keponakan kandung diblok oleh keturunan laki-laki, ayah, kakek, atau saudara laki-laki (kandung/seayah) yang masih hidup
+  const keponakanKandungBlocked = saudaraKandungBlocked || adaKakek || adaSaudaraLakiKandung || adaSaudaraLakiSeAyah;
+  // Keponakan seayah diblok oleh pemblok keponakan kandung ATAU jika ada keponakan kandung yang masih hidup
+  const keponakanSeayahBlocked = keponakanKandungBlocked || adaKeponakanKandung;
+
+  // Paman kandung diblok oleh keponakan seayah terblok ATAU jika ada keponakan seayah yang masih hidup
+  const pamanKandungBlocked = keponakanSeayahBlocked || adaKeponakanSeayah;
+  // Paman seayah diblok oleh paman kandung terblok ATAU jika ada paman kandung yang masih hidup
+  const pamanSeayahBlocked = pamanKandungBlocked || adaPamanKandung;
+
+  // Sepupu kandung diblok oleh paman seayah terblok ATAU jika ada paman seayah yang masih hidup
+  const sepupuKandungBlocked = pamanSeayahBlocked || adaPamanSeayah;
+  // Sepupu seayah diblok oleh sepupu kandung terblok ATAU jika ada sepupu kandung yang masih hidup
+  const sepupuSeayahBlocked = sepupuKandungBlocked || (ahliWaris.anakLakiPamanKandung ?? 0) > 0;
 
   // Helper Counter component
   const CounterField = ({
@@ -295,11 +317,6 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
         {/* Tab 3: Saudara & Kerabat */}
         {activeSubTab === 'saudara' && (
           <div className="flex flex-col gap-4">
-            <div className="bg-[#C5A059]/5 border border-[#C5A059]/20 rounded-2xl p-4 flex gap-3 text-xs text-[#1B2921] font-medium leading-relaxed">
-              <Info className="h-4 w-4 shrink-0 text-[#C5A059] mt-0.5" />
-              <span>Saudara dan paman/keponakan hanya menerima waris jika pewaris tidak memiliki keturunan laki-laki atau ayah kandung.</span>
-            </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <CounterField
                 label="Saudara Laki-laki Kandung"
@@ -339,6 +356,62 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
                 disabled={saudaraSeibuBlocked}
                 warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
               />
+            </div>
+
+            <div className="border-t border-zinc-100 pt-4 flex flex-col gap-4">
+              <div>
+                <p className="text-xs font-bold text-[#1E4632] mb-3 uppercase tracking-wider">Keponakan (Anak Laki-laki dari Saudara Laki-laki)</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <CounterField
+                    label="Keponakan Laki-laki Kandung"
+                    field="anakLakiSaudaraKandung"
+                    disabled={keponakanKandungBlocked}
+                    warning={keponakanKandungBlocked ? "Terhalang oleh Keturunan Laki, Ayah, Kakek, atau Saudara Laki-laki" : undefined}
+                  />
+                  <CounterField
+                    label="Keponakan Laki-laki Se-Ayah"
+                    field="anakLakiSaudaraSeAyah"
+                    disabled={keponakanSeayahBlocked}
+                    warning={keponakanSeayahBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
+                  />
+                </div>
+              </div>
+
+              <div className="border-t border-zinc-100 pt-4">
+                <p className="text-xs font-bold text-[#1E4632] mb-3 uppercase tracking-wider">Paman (Saudara Laki-laki Ayah)</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <CounterField
+                    label="Paman Kandung Ayah"
+                    field="pamanKandungAyah"
+                    disabled={pamanKandungBlocked}
+                    warning={pamanKandungBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
+                  />
+                  <CounterField
+                    label="Paman Se-Ayah"
+                    field="pamanSeAyah"
+                    disabled={pamanSeayahBlocked}
+                    warning={pamanSeayahBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
+                  />
+                </div>
+              </div>
+
+              <div className="border-t border-zinc-100 pt-4">
+                <p className="text-xs font-bold text-[#1E4632] mb-3 uppercase tracking-wider">Sepupu (Anak Laki-laki Paman)</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <CounterField
+                    label="Sepupu Laki-laki Kandung"
+                    field="anakLakiPamanKandung"
+                    disabled={sepupuKandungBlocked}
+                    warning={sepupuKandungBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
+                  />
+                  <CounterField
+                    label="Sepupu Laki-laki Se-Ayah"
+                    field="anakLakiPamanSeAyah"
+                    disabled={sepupuSeayahBlocked}
+                    warning={sepupuSeayahBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )}
