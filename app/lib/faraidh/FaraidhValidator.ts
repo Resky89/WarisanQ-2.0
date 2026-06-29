@@ -81,5 +81,8 @@ export class FaraidhValidator {
         if (ahliWaris.suami > 1) {
             throw new Error('Suami tidak boleh lebih dari satu orang');
         }
+        if (ahliWaris.istri > 4) {
+            throw new Error('Istri tidak boleh lebih dari empat orang');
+        }
     }
 }

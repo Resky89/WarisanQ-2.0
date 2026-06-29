@@ -1,9 +1,11 @@
 /**
  * @fileoverview Faraidh Types — Semua interface & type untuk Kalkulator Faraidh
  * @module faraidh/types
- * @version 2.0.0
+ * @version 3.0.0 (fraction.js)
  * @author Warisanq
  */
+
+import type Fraction from 'fraction.js';
 
 // =============================================================
 // INPUT TYPES
@@ -111,6 +113,9 @@ export interface BagianFaraidh {
     jumlah: number;
     jumlahOrang: number;
     stringPecahan: string;
+    /** Nilai pecahan dalam representasi eksak (fraction.js) — digunakan internal */
+    pecahanFraksi: Fraction;
+    /** Nilai desimal pecahan — diisi dari pecahanFraksi.valueOf() saat output */
     pecahan: number;
     jenis: 'Ashabul Furudh (أصحاب الفروض)';
     pecahanDisesuaikan?: number;

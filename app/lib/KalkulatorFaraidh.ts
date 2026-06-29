@@ -22,8 +22,9 @@ export type {
     HasilHarta, HasilDistribusi, PenerimaWarisan, HasilRingkasan, HasilPerhitungan,
 } from './faraidh/types';
 
+import Fraction from 'fraction.js';
 import type { AhliWarisInternal, HartaData, AhliWarisData, HasilPerhitungan, BagianFaraidh, BagianAshobah, PenerimaWarisan, StatusSaudara, JenisKasusKhusus } from './faraidh/types';
-import { EPSILON, AKDARIYAH_SUAMI, AKDARIYAH_IBU, AKDARIYAH_KAKEK, AKDARIYAH_SAUDARI, PECAHAN, LABEL_PECAHAN } from './faraidh/constants';
+import { AKDARIYAH_SUAMI, AKDARIYAH_IBU, AKDARIYAH_KAKEK, AKDARIYAH_SAUDARI, PECAHAN, F_SATU, F_NOL, F_TIGA } from './faraidh/constants';
 import { AhliWarisContext } from './faraidh/AhliWarisContext';
 import { FaraidhValidator } from './faraidh/FaraidhValidator';
 import { FaraidhFormatter } from './faraidh/FaraidhFormatter';
@@ -51,8 +52,8 @@ export class KalkulatorFaraidh {
     private bagianFaraidh: BagianFaraidh[] = [];
     private bagianAshobah: BagianAshobah[] = [];
     private kasusKhusus: JenisKasusKhusus = null;
-    private nilaiAul  = 0;
-    private nilaiRadd = 0;
+    private nilaiAul  = F_NOL;
+    private nilaiRadd = F_NOL;
 
     /**
      * Membuat instance kalkulator baru dengan ahli waris default.
@@ -62,9 +63,9 @@ export class KalkulatorFaraidh {
     }
 
 
-    /** 
+    /**
      * Set nilai harta peninggalan.
-     * 
+     *
      * @param {HartaData} data - Data harta yang diinputkan pengguna
      * @returns {void}
      */
@@ -72,9 +73,9 @@ export class KalkulatorFaraidh {
         this.hartaService.set(data);
     }
 
-    /** 
+    /**
      * Set jumlah masing-masing ahli waris.
-     * 
+     *
      * @param {AhliWarisData} data - Data ahli waris yang diinputkan pengguna
      * @returns {void}
      */
@@ -82,9 +83,9 @@ export class KalkulatorFaraidh {
         Object.assign(this.ahliWaris, data);
     }
 
-    /** 
+    /**
      * Jalankan perhitungan dan kembalikan hasil lengkap.
-     * 
+     *
      * @returns {HasilPerhitungan} Object hasil perhitungan lengkap
      * @throws {Error} Saat validasi input gagal
      */
@@ -123,8 +124,8 @@ export class KalkulatorFaraidh {
         this.bagianFaraidh = [];
         this.bagianAshobah = [];
         this.kasusKhusus   = null;
-        this.nilaiAul      = 0;
-        this.nilaiRadd     = 0;
+        this.nilaiAul      = F_NOL;
+        this.nilaiRadd     = F_NOL;
     }
 
     // ==========================================================
@@ -156,7 +157,8 @@ export class KalkulatorFaraidh {
         if (w.ibu > 0) {
             const terhijab    = adaKeturunan || totalSemuaSaudara >= 2;
             const pecahanIbu  = terhijab ? PECAHAN.SEPERENAM : PECAHAN.SEPERTIGA;
-            this.tambahFaraidh('Ibu', 1, LABEL_PECAHAN[pecahanIbu], pecahanIbu);
+            const labelIbu    = pecahanIbu.toFraction();
+            this.tambahFaraidh('Ibu', 1, labelIbu, pecahanIbu);
         }
 
         // 5. NENEK
@@ -252,11 +254,11 @@ export class KalkulatorFaraidh {
 
     private prosesUmariyatain(type: 'suami' | 'istri', jumlahIstri: number): void {
         if (type === 'suami') {
-            this.tambahFaraidh('Suami', 1, LABEL_PECAHAN[PECAHAN.SETENGAH],   PECAHAN.SETENGAH);
-            this.tambahFaraidh('Ibu',   1, LABEL_PECAHAN[PECAHAN.SEPERENAM],  PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Suami', 1, PECAHAN.SETENGAH.toFraction(),   PECAHAN.SETENGAH);
+            this.tambahFaraidh('Ibu',   1, PECAHAN.SEPERENAM.toFraction(),  PECAHAN.SEPERENAM);
         } else {
-            this.tambahFaraidh(`Istri (${jumlahIstri} orang)`, jumlahIstri, LABEL_PECAHAN[PECAHAN.SEPEREMPAT], PECAHAN.SEPEREMPAT);
-            this.tambahFaraidh('Ibu', 1, LABEL_PECAHAN[PECAHAN.SEPEREMPAT], PECAHAN.SEPEREMPAT);
+            this.tambahFaraidh(`Istri (${jumlahIstri} orang)`, jumlahIstri, PECAHAN.SEPEREMPAT.toFraction(), PECAHAN.SEPEREMPAT);
+            this.tambahFaraidh('Ibu', 1, PECAHAN.SEPEREMPAT.toFraction(), PECAHAN.SEPEREMPAT);
         }
         this.tambahAshobah('Ayah', 1, 1, "Asabah bi nafsihi (sisa Umariyatain)");
     }
@@ -268,12 +270,12 @@ export class KalkulatorFaraidh {
     private prosesPasangan(ctx: AhliWarisContext): void {
         const { w, adaKeturunan } = ctx;
         if (w.suami > 0) {
-            const pecahanSuami = adaKeturunan ? PECAHAN.SEPEREMPAT : PECAHAN.SETENGAH;
-            this.tambahFaraidh('Suami', 1, LABEL_PECAHAN[pecahanSuami], pecahanSuami);
+            const f = adaKeturunan ? PECAHAN.SEPEREMPAT : PECAHAN.SETENGAH;
+            this.tambahFaraidh('Suami', 1, f.toFraction(), f);
         }
         if (w.istri > 0) {
-            const pecahanIstri = adaKeturunan ? PECAHAN.SEPERDELAPAN : PECAHAN.SEPEREMPAT;
-            this.tambahFaraidh(`Istri (${w.istri} orang)`, w.istri, LABEL_PECAHAN[pecahanIstri], pecahanIstri);
+            const f = adaKeturunan ? PECAHAN.SEPERDELAPAN : PECAHAN.SEPEREMPAT;
+            this.tambahFaraidh(`Istri (${w.istri} orang)`, w.istri, f.toFraction(), f);
         }
     }
 
@@ -283,11 +285,11 @@ export class KalkulatorFaraidh {
         const nenekPaternalAktif = w.nenekDariAyah > 0 && w.ibu === 0 && w.ayah === 0;
 
         if (nenekMaternalAktif && nenekPaternalAktif) {
-            this.tambahFaraidh('Nenek (2 orang)', 2,             LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Nenek (2 orang)', 2,             PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
         } else if (nenekMaternalAktif) {
-            this.tambahFaraidh('Nenek Dari Ibu',  w.nenekDariIbu,  LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Nenek Dari Ibu',  w.nenekDariIbu,  PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
         } else if (nenekPaternalAktif) {
-            this.tambahFaraidh('Nenek Dari Ayah', w.nenekDariAyah, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Nenek Dari Ayah', w.nenekDariAyah, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
         }
     }
 
@@ -307,9 +309,9 @@ export class KalkulatorFaraidh {
 
         if (adaAnakPerempuan) {
             if (w.anakPerempuan === 1) {
-                this.tambahFaraidh('Anak Perempuan', 1, LABEL_PECAHAN[PECAHAN.SETENGAH], PECAHAN.SETENGAH);
+                this.tambahFaraidh('Anak Perempuan', 1, PECAHAN.SETENGAH.toFraction(), PECAHAN.SETENGAH);
             } else {
-                this.tambahFaraidh(`Anak Perempuan (${w.anakPerempuan} orang)`, w.anakPerempuan, LABEL_PECAHAN[PECAHAN.DUA_PERTIGA], PECAHAN.DUA_PERTIGA);
+                this.tambahFaraidh(`Anak Perempuan (${w.anakPerempuan} orang)`, w.anakPerempuan, PECAHAN.DUA_PERTIGA.toFraction(), PECAHAN.DUA_PERTIGA);
             }
         }
 
@@ -333,13 +335,13 @@ export class KalkulatorFaraidh {
         if (adaCucuPerempuan) {
             if (!adaAnakPerempuan) {
                 if (w.cucuPerempuanDariAnakLaki === 1) {
-                    this.tambahFaraidh('Cucu Perempuan (Anak dari Anak Laki)', 1, LABEL_PECAHAN[PECAHAN.SETENGAH], PECAHAN.SETENGAH);
+                    this.tambahFaraidh('Cucu Perempuan (Anak dari Anak Laki)', 1, PECAHAN.SETENGAH.toFraction(), PECAHAN.SETENGAH);
                 } else {
-                    this.tambahFaraidh(`Cucu Perempuan (${w.cucuPerempuanDariAnakLaki} orang)`, w.cucuPerempuanDariAnakLaki, LABEL_PECAHAN[PECAHAN.DUA_PERTIGA], PECAHAN.DUA_PERTIGA);
+                    this.tambahFaraidh(`Cucu Perempuan (${w.cucuPerempuanDariAnakLaki} orang)`, w.cucuPerempuanDariAnakLaki, PECAHAN.DUA_PERTIGA.toFraction(), PECAHAN.DUA_PERTIGA);
                 }
             } else if (w.anakPerempuan === 1) {
                 // 1 anak perempuan → cucu perempuan dapat 1/6 (takmilatun-thulutsain)
-                this.tambahFaraidh(`Cucu Perempuan (${w.cucuPerempuanDariAnakLaki} orang)`, w.cucuPerempuanDariAnakLaki, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+                this.tambahFaraidh(`Cucu Perempuan (${w.cucuPerempuanDariAnakLaki} orang)`, w.cucuPerempuanDariAnakLaki, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
             }
             // 2+ anak perempuan → cucu perempuan terblokir
         }
@@ -350,9 +352,9 @@ export class KalkulatorFaraidh {
         if (w.ayah === 0) return;
 
         if (adaKeturunanLaki) {
-            this.tambahFaraidh('Ayah', 1, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Ayah', 1, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
         } else if (adaKeturunanPerempuan) {
-            this.tambahFaraidh('Ayah', 1, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Ayah', 1, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
             this.tambahAshobah('Ayah', 1, 1, 'Asabah bi nafsihi (sisa setelah faraidh)');
         } else {
             this.tambahAshobah('Ayah', 1, 1, 'Asabah bi nafsihi');
@@ -361,9 +363,9 @@ export class KalkulatorFaraidh {
 
     private prosesSaudaraSeIbu(total: number): void {
         if (total === 1) {
-            this.tambahFaraidh('Saudara Se-Ibu', 1, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Saudara Se-Ibu', 1, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
         } else {
-            this.tambahFaraidh(`Saudara Se-Ibu (${total} orang)`, total, LABEL_PECAHAN[PECAHAN.SEPERTIGA], PECAHAN.SEPERTIGA);
+            this.tambahFaraidh(`Saudara Se-Ibu (${total} orang)`, total, PECAHAN.SEPERTIGA.toFraction(), PECAHAN.SEPERTIGA);
         }
     }
 
@@ -409,9 +411,9 @@ export class KalkulatorFaraidh {
 
     private prosesKakekSolo(adaKeturunanLaki: boolean, adaKeturunanPerempuan: boolean): void {
         if (adaKeturunanLaki) {
-            this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
         } else if (adaKeturunanPerempuan) {
-            this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+            this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
             this.tambahAshobah('Kakek (Ayah dari Ayah)', 1, 1, 'Asabah bi nafsihi (sisa setelah faraidh)');
         } else {
             this.tambahAshobah('Kakek (Ayah dari Ayah)', 1, 1, 'Asabah bi nafsihi');
@@ -423,6 +425,8 @@ export class KalkulatorFaraidh {
      *   opt1 = 1/6 (faraidh tetap)
      *   opt2 = 1/3 dari sisa
      *   opt3 = muqasamah (bagian proporsional bersama saudara)
+     *
+     * Menggunakan Fraction.compare() untuk perbandingan eksak (tanpa EPSILON).
      */
     private prosesKakekDenganSaudara(
         type: 'kandung' | 'seayah',
@@ -430,35 +434,41 @@ export class KalkulatorFaraidh {
         numSisters: number
     ): void {
         const totalFurudhLain = this.totalPecahanFaraidh();
-        const sisa            = Math.max(0, 1 - totalFurudhLain);
-        const totalUnit       = 2 + 2 * numBrothers + numSisters;
+        const sisa            = totalFurudhLain.gt(F_SATU)
+            ? F_NOL
+            : F_SATU.sub(totalFurudhLain);
 
-        if (totalFurudhLain === 0) {
+        const totalUnit       = 2 + 2 * numBrothers + numSisters;
+        const totalUnitFrac   = new Fraction(totalUnit);
+
+        if (totalFurudhLain.equals(F_NOL)) {
             // Tanpa faraidh lain: pilih muqasamah vs 1/3
-            const shareMuqasamah = 2 / totalUnit;
-            if (shareMuqasamah >= PECAHAN.SEPERTIGA) {
+            const shareMuqasamah = new Fraction(2, totalUnit);
+            if (shareMuqasamah.gte(PECAHAN.SEPERTIGA)) {
                 this.tambahAshobah('Kakek (Ayah dari Ayah)', 1, 1, "Asabah ma'al ikhwah (Muqasamah - Syafi'i)");
             } else {
-                this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, LABEL_PECAHAN[PECAHAN.SEPERTIGA], PECAHAN.SEPERTIGA);
+                this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, PECAHAN.SEPERTIGA.toFraction(), PECAHAN.SEPERTIGA);
             }
             this.tambahSaudaraKeAshobah(type, numBrothers, numSisters);
             return;
         }
 
         // Ada faraidh lain: pilih maksimum dari 3 opsi
-        const opt1    = PECAHAN.SEPERENAM;
-        const opt2    = sisa / 3;
-        const opt3    = sisa * (2 / totalUnit);
-        const maxOpt  = Math.max(opt1, opt2, opt3);
+        const opt1   = PECAHAN.SEPERENAM;
+        const opt2   = sisa.div(F_TIGA);
+        const opt3   = sisa.mul(new Fraction(2)).div(totalUnitFrac);
+        const maxOpt = opt1.compare(opt2) >= 0
+            ? (opt1.compare(opt3) >= 0 ? opt1 : opt3)
+            : (opt2.compare(opt3) >= 0 ? opt2 : opt3);
 
-        if (maxOpt <= opt1 + EPSILON) {
-            this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
-            if (sisa - opt1 > 0) {
+        if (maxOpt.equals(opt1) || opt1.gte(opt2) && opt1.gte(opt3)) {
+            this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
+            if (sisa.sub(opt1).gt(F_NOL)) {
                 this.tambahSaudaraKeAshobah(type, numBrothers, numSisters);
             }
-        } else if (opt2 >= opt3 - EPSILON) {
+        } else if (opt2.gte(opt3)) {
             this.tambahFaraidh('Kakek (Ayah dari Ayah)', 1, '1/3 dari sisa', opt2);
-            if (sisa - opt2 > 0) {
+            if (sisa.sub(opt2).gt(F_NOL)) {
                 this.tambahSaudaraKeAshobah(type, numBrothers, numSisters);
             }
         } else {
@@ -516,9 +526,9 @@ export class KalkulatorFaraidh {
         }
 
         if (w.saudaraPerempuanKandung === 1) {
-            this.tambahFaraidh('Saudara Perempuan Kandung', 1, LABEL_PECAHAN[PECAHAN.SETENGAH], PECAHAN.SETENGAH);
+            this.tambahFaraidh('Saudara Perempuan Kandung', 1, PECAHAN.SETENGAH.toFraction(), PECAHAN.SETENGAH);
         } else {
-            this.tambahFaraidh(`Saudara Perempuan Kandung (${w.saudaraPerempuanKandung} orang)`, w.saudaraPerempuanKandung, LABEL_PECAHAN[PECAHAN.DUA_PERTIGA], PECAHAN.DUA_PERTIGA);
+            this.tambahFaraidh(`Saudara Perempuan Kandung (${w.saudaraPerempuanKandung} orang)`, w.saudaraPerempuanKandung, PECAHAN.DUA_PERTIGA.toFraction(), PECAHAN.DUA_PERTIGA);
         }
 
         // Periksa takmilah saudari se-ayah (hanya jika 1 saudari kandung)
@@ -528,7 +538,7 @@ export class KalkulatorFaraidh {
                 const label = w.saudaraPerempuanSeAyah === 1
                     ? 'Saudara Perempuan Se-Ayah'
                     : `Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`;
-                this.tambahFaraidh(label, w.saudaraPerempuanSeAyah, LABEL_PECAHAN[PECAHAN.SEPERENAM], PECAHAN.SEPERENAM);
+                this.tambahFaraidh(label, w.saudaraPerempuanSeAyah, PECAHAN.SEPERENAM.toFraction(), PECAHAN.SEPERENAM);
             } else {
                 // Ada saudara laki se-ayah → asabah mengambil sisa
                 this.tambahAshobah(`Saudara Laki-laki Se-Ayah (${w.saudaraLakiSeAyah} orang)`, w.saudaraLakiSeAyah, 2, 'Asabah bi nafsihi');
@@ -554,9 +564,9 @@ export class KalkulatorFaraidh {
         if (adaKeturunanPerempuan) {
             this.tambahAshobah(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, 1, "Asabah ma'al ghair");
         } else if (w.saudaraPerempuanSeAyah === 1) {
-            this.tambahFaraidh('Saudara Perempuan Se-Ayah', 1, LABEL_PECAHAN[PECAHAN.SETENGAH], PECAHAN.SETENGAH);
+            this.tambahFaraidh('Saudara Perempuan Se-Ayah', 1, PECAHAN.SETENGAH.toFraction(), PECAHAN.SETENGAH);
         } else {
-            this.tambahFaraidh(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, LABEL_PECAHAN[PECAHAN.DUA_PERTIGA], PECAHAN.DUA_PERTIGA);
+            this.tambahFaraidh(`Saudara Perempuan Se-Ayah (${w.saudaraPerempuanSeAyah} orang)`, w.saudaraPerempuanSeAyah, PECAHAN.DUA_PERTIGA.toFraction(), PECAHAN.DUA_PERTIGA);
         }
     }
 
@@ -580,32 +590,34 @@ export class KalkulatorFaraidh {
     }
 
     // ==========================================================
-    // AUL & RADD
+    // AUL & RADD (Menggunakan Fraction — eksak tanpa EPSILON)
     // ==========================================================
 
     private tanganiKasusKhusus(): void {
         const total = this.totalPecahanFaraidh();
-        if (total > 1 + EPSILON) {
+        if (total.gt(F_SATU)) {
             this.tanganiAul(total);
-        } else if (total < 1 - EPSILON && this.bagianAshobah.length === 0) {
-            this.tanganiRadd(1 - total);
+        } else if (total.lt(F_SATU) && this.bagianAshobah.length === 0) {
+            this.tanganiRadd(F_SATU.sub(total));
         }
     }
 
-    private tanganiAul(totalBagian: number): void {
+    private tanganiAul(totalBagian: Fraction): void {
         this.kasusKhusus = 'aul';
         this.nilaiAul    = totalBagian;
         const hartaBersih = this.hartaService.hartaBersih;
 
         for (const h of this.bagianFaraidh) {
-            h.pecahanDisesuaikan = h.pecahan / totalBagian;
-            h.jumlah  = Math.round(hartaBersih * h.pecahanDisesuaikan);
+            // pecahanDisesuaikan = pecahan / totalBagian (eksak)
+            const disesuaikan = h.pecahanFraksi.div(totalBagian);
+            h.pecahanDisesuaikan = disesuaikan.valueOf();
+            h.jumlah  = Math.round(hartaBersih * disesuaikan.valueOf());
             h.catatan = `Disesuaikan karena Aul (${FaraidhFormatter.formatPecahan(totalBagian)})`;
         }
         this.bagianAshobah = [];
     }
 
-    private tanganiRadd(pecahanTersisa: number): void {
+    private tanganiRadd(pecahanTersisa: Fraction): void {
         this.kasusKhusus = 'radd';
         this.nilaiRadd   = pecahanTersisa;
 
@@ -614,25 +626,30 @@ export class KalkulatorFaraidh {
         );
         if (berhakRadd.length === 0) return;
 
-        const totalBerhak  = berhakRadd.reduce((s, h) => s + h.pecahan, 0);
-        const jumlahTersisa = Math.round(this.hartaService.hartaBersih * pecahanTersisa);
+        // Total pecahan pihak yang berhak radd (Fraction)
+        const totalBerhak  = berhakRadd.reduce((s, h) => s.add(h.pecahanFraksi), F_NOL);
+        const jumlahTersisa = Math.round(this.hartaService.hartaBersih * pecahanTersisa.valueOf());
+
         for (const h of berhakRadd) {
-            h.jumlah  += Math.round((jumlahTersisa * h.pecahan) / totalBerhak);
+            // Proporsi radd = (pecahanFraksi / totalBerhak) * jumlahTersisa
+            const proporsi = h.pecahanFraksi.div(totalBerhak).valueOf();
+            h.jumlah  += Math.round(jumlahTersisa * proporsi);
             h.catatan  = `Termasuk Radd (${FaraidhFormatter.formatPecahan(pecahanTersisa)})`;
         }
     }
 
     // ==========================================================
-    // HELPER: BUILDER METHODS (Fluent-style)
+    // HELPER: BUILDER METHODS
     // ==========================================================
 
-    private tambahFaraidh(nama: string, jumlahOrang: number, stringPecahan: string, pecahan: number): void {
+    private tambahFaraidh(nama: string, jumlahOrang: number, stringPecahan: string, pecahan: Fraction): void {
         this.bagianFaraidh.push({
             nama,
-            jumlah: Math.round(this.hartaService.hartaBersih * pecahan),
+            jumlah: Math.round(this.hartaService.hartaBersih * pecahan.valueOf()),
             jumlahOrang,
             stringPecahan,
-            pecahan,
+            pecahanFraksi: pecahan,
+            pecahan:       pecahan.valueOf(),
             jenis: 'Ashabul Furudh (أصحاب الفروض)',
         });
     }
@@ -647,8 +664,9 @@ export class KalkulatorFaraidh {
         });
     }
 
-    private totalPecahanFaraidh(): number {
-        return this.bagianFaraidh.reduce((sum, h) => sum + h.pecahan, 0);
+    /** Mengembalikan total pecahan faraidh sebagai Fraction (eksak) */
+    private totalPecahanFaraidh(): Fraction {
+        return this.bagianFaraidh.reduce((sum, h) => sum.add(h.pecahanFraksi), F_NOL);
     }
 
     // ==========================================================
@@ -680,6 +698,10 @@ export class KalkulatorFaraidh {
         const totalTerdistribusi = totalFaraidh + totalAshobah;
         const tersisa            = hartaBersih - totalTerdistribusi;
 
+        // nilaiAul & nilaiRadd untuk output (konversi Fraction → number)
+        const nilaiAulOutput  = this.nilaiAul.valueOf();
+        const nilaiRaddOutput = this.nilaiRadd.valueOf();
+
         const penerima: PenerimaWarisan[] = [
             ...this.bagianFaraidh.map(f => ({
                 nama:                   f.nama,
@@ -710,8 +732,8 @@ export class KalkulatorFaraidh {
             distribusi: {
                 penerima,
                 kasusKhusus: this.kasusKhusus,
-                nilaiAul:    this.nilaiAul,
-                nilaiRadd:   this.nilaiRadd,
+                nilaiAul:    nilaiAulOutput,
+                nilaiRadd:   nilaiRaddOutput,
             },
             ringkasan: {
                 totalFaraidh,

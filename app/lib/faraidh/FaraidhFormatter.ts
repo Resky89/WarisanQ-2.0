@@ -9,7 +9,7 @@
  * @author Warisanq
  */
 
-import { PECAHAN_MAP } from './constants';
+import type Fraction from 'fraction.js';
 
 /**
  * Kelas utilitas untuk memformat angka dan pecahan.
@@ -18,20 +18,15 @@ import { PECAHAN_MAP } from './constants';
  */
 export class FaraidhFormatter {
     /**
-     * Konversi desimal ke string pecahan yang mudah dibaca.
-     * Contoh: 0.5 → '1/2', 0.333... → '1/3'
+     * Konversi Fraction ke string pecahan yang mudah dibaca.
+     * Menggunakan Fraction.toFraction() yang mengembalikan representasi eksak.
+     * Contoh: Fraction(1,2) → '1/2', Fraction(1,3) → '1/3'
      *
-     * @param {number} desimal - Nilai desimal yang akan dikonversi
-     * @returns {string} String pecahan atau nilai desimal yang diformat
+     * @param {Fraction} fraksi - Objek Fraction yang akan dikonversi
+     * @returns {string} String pecahan eksak
      */
-    static formatPecahan(desimal: number): string {
-        const dibulatkan = Math.round(desimal * 1_000_000) / 1_000_000;
-        for (const [kunci, pecahan] of Object.entries(PECAHAN_MAP)) {
-            if (Math.abs(dibulatkan - parseFloat(kunci)) < 0.001) {
-                return pecahan;
-            }
-        }
-        return desimal.toFixed(4);
+    static formatPecahan(fraksi: Fraction): string {
+        return fraksi.toFraction();
     }
 
     /**
