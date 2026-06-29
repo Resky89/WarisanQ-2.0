@@ -1486,18 +1486,37 @@ describe('KalkulatorFaraidh — Edge Cases', () => {
         expect(bagianOf(hasil, 'Anak Laki-laki (1 orang)')).toBe(220_000_000);
     });
 
-    it('2 istri (tanpa keturunan): istri mendapat 1/4 total = 30jt, sisa tidak kembali (pasangan tidak dapat radd)', () => {
+    it('2 istri (tanpa keturunan): istri mendapat 1/4 total = 30jt, sisa ke Dzawil Arham', () => {
         const k = buatKalkulator();
         k.setAhliWaris({ istri: 2 });
         const hasil = k.hitung();
         const istri = penerimaOf(hasil, 'Istri (2 orang)');
-        // Pasangan (istri) TIDAK mendapat radd sesuai hukum faraidh
-        // Istri 1/4 = 30jt total, per orang = 15jt
-        // Sisa 3/4 tidak ada penerima → tersisa (atau radd terjadi?)
-        // Kalkulator: kasusKhusus = radd tapi istri tidak ikut → sisa tersisa
+        
         expect(istri.totalBagian).toBe(30_000_000); // 1/4 saja
         expect(istri.bagianPerOrang).toBe(15_000_000);
-        // Sisa harta tidak terdistribusi (tidak ada asabah dan tidak ada penerima radd)
-        expect(hasil.ringkasan.tersisa).toBeGreaterThan(0);
+        
+        // Sisa harta 3/4 (90jt) diberikan ke Dzawil Arham
+        const dzawilArham = penerimaOf(hasil, 'Dzawil Arham (Kerabat Lainnya)');
+        expect(dzawilArham).toBeDefined();
+        expect(dzawilArham.totalBagian).toBe(90_000_000);
+        
+        expect(hasil.ringkasan.tersisa).toBe(0);
+    });
+
+    it('1 suami (tanpa ahli waris lain): suami mendapat 1/2 total = 60jt, sisa 1/2 ke Dzawil Arham', () => {
+        const k = buatKalkulator();
+        k.setAhliWaris({ suami: 1 });
+        const hasil = k.hitung();
+        const suami = penerimaOf(hasil, 'Suami');
+        
+        expect(suami.totalBagian).toBe(60_000_000); // 1/2 saja
+        
+        // Sisa harta 1/2 (60jt) diberikan ke Dzawil Arham
+        const dzawilArham = penerimaOf(hasil, 'Dzawil Arham (Kerabat Lainnya)');
+        expect(dzawilArham).toBeDefined();
+        expect(dzawilArham.totalBagian).toBe(60_000_000);
+        
+        expect(hasil.ringkasan.tersisa).toBe(0);
+        expect(hasil.distribusi.kasusKhusus).toBe('radd');
     });
 });

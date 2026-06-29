@@ -624,7 +624,10 @@ export class KalkulatorFaraidh {
         const berhakRadd = this.bagianFaraidh.filter(
             h => !h.nama.includes('Suami') && !h.nama.includes('Istri')
         );
-        if (berhakRadd.length === 0) return;
+        if (berhakRadd.length === 0) {
+            this.tambahAshobah('Dzawil Arham (Kerabat Lainnya)', 1, 999, 'Menerima sisa karena tidak ada asabah maupun penerima radd (selain suami/istri)');
+            return;
+        }
 
         // Total pecahan pihak yang berhak radd (Fraction)
         const totalBerhak  = berhakRadd.reduce((s, h) => s.add(h.pecahanFraksi), F_NOL);
