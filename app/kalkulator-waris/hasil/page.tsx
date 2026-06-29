@@ -33,9 +33,7 @@ export default function HasilKalkulatorPage() {
     router.push('/kalkulator-waris');
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
+
 
   const handleDownloadPdf = async () => {
     if (!result) return;
@@ -120,10 +118,7 @@ export default function HasilKalkulatorPage() {
               <Download className="h-4 w-4" />
               {isDownloading ? 'Memproses...' : 'Unduh PDF'}
             </Button>
-            <Button variant="outline" size="sm" className="flex items-center gap-1.5" onClick={handlePrint}>
-              <Printer className="h-4 w-4" />
-              Cetak
-            </Button>
+
             <Button variant="secondary" size="sm" className="flex items-center gap-1.5" onClick={handleReset}>
               <RotateCcw className="h-4 w-4" />
               Hitung Ulang
