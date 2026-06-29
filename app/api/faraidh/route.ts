@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { KalkulatorFaraidh, HartaData, AhliWarisData } from '../../lib/KalkulatorFaraidh';
+import { checkRateLimit } from '../../lib/rateLimit';
 
 /**
  * Data payload untuk request kalkulator faraidh.
@@ -347,6 +348,11 @@ interface RequestBody {
  * @throws {Error} Saat request body tidak valid
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
+    const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
+    if (!checkRateLimit(ip)) {
+        return NextResponse.json({ error: 'Too Many Requests' }, { status: 429 });
+    }
+
     try {
         const body: RequestBody = await req.json();
 

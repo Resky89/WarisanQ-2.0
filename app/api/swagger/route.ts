@@ -8,6 +8,10 @@ import { createSwaggerSpec } from 'next-swagger-doc';
  * @returns {Promise<NextResponse>} JSON response berisi spesifikasi Swagger
  */
 export async function GET(): Promise<NextResponse> {
+    if (process.env.NODE_ENV === 'production') {
+        return new NextResponse(null, { status: 404 });
+    }
+
     const spec = createSwaggerSpec({
         apiFolder: 'app/api',
         definition: {

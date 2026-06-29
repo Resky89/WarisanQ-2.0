@@ -3,6 +3,7 @@ import { renderToStream } from '@react-pdf/renderer';
 import { LaporanPdf } from './LaporanPdf';
 import type { HasilPerhitungan } from '@/app/lib/faraidh/types';
 import React from 'react';
+import { checkRateLimit } from '@/app/lib/rateLimit';
 
 /**
  * POST /api/laporan-pdf
@@ -10,6 +11,11 @@ import React from 'react';
  * Menerima body berisi HasilPerhitungan dan mengembalikan file PDF.
  */
 export async function POST(req: NextRequest) {
+    const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
+    if (!checkRateLimit(ip, { limit: 5, windowMs: 60000 })) {
+        return NextResponse.json({ error: 'Too Many Requests' }, { status: 429 });
+    }
+
     try {
         const body = await req.json();
         
