@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.63 31.22">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #c49f58;
+        stroke-miterlimit: 10;
+        stroke-width: 1.26px;
+      }
+
+      .cls-2 {
+        letter-spacing: 0em;
+      }
+
+      .cls-2, .cls-3, .cls-4 {
+        fill: #c49f58;
+        font-family: Orbitron-Regular, Orbitron;
+        font-size: 24.53px;
+        font-variation-settings: 'wght' 400;
+      }
+
+      .cls-5 {
+        stroke-width: 0px;
+      }
+
+      .cls-5, .cls-6 {
+        fill: #204632;
+      }
+
+      .cls-3 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-6 {
+        font-family: SulphurPoint-Bold, 'Sulphur Point';
+        font-size: 29.87px;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <text transform="translate(0 24.86) scale(1.07 1)"><tspan><tspan class="cls-6" x="0" y="0">W</tspan><tspan class="cls-2" x="27.66" y="0">a</tspan><tspan class="cls-4" x="44.56" y="0">ris</tspan><tspan class="cls-3" x="79.05" y="0">a</tspan><tspan class="cls-4" x="95.71" y="0">n</tspan></tspan></text>
+      <g>
+        <path class="cls-5" d="m144.63,15.28c.07,3.58-1.83,7.02-4.78,9.01,0,0-.5.42-.5.42-.22-.35-1.98-3.17-2.24-3.59,0,0-1.37-2.2-1.37-2.2l1.52,1.36c.41.37.36.13.47.1,4.27-3.03,2.7-10.78-2.56-11.59-7-1.41-10.94,7.66-5.13,11.68,1.34.88,3.13,1.25,4.82,1.02,0,0,.21.35.21.35l1.87,3.02.45.72c-2.51.79-5.21.92-7.75.17-7.28-1.97-10.34-11.2-5.68-17.12,6.34-8.11,20.82-4.12,20.68,6.64h0Zm-1.26,0c.14-9.58-12.81-13.03-18.41-5.87-4.12,5.23-1.41,13.41,5.04,15.14,2,.58,4.22.6,6.23.05l-.37.94-1.87-3.02.65.29s-.05,0-.07.01c-9.31,2.36-13.42-11.18-4.61-14.57,7.82-2.54,13.67,6.57,8.08,12.51-.05.12-.26.02-.01.52,0,0,.15-.84.15-.83,0,0,1.86,2.97,1.86,2.97l-.89-.19c2.6-1.77,4.28-4.77,4.22-7.96h0Z"/>
+        <path class="cls-1" d="m139.5,23.76l-1.86-2.97-2.18-3.49h-3.97l3.03,4.89,1.87,3.02,1.56,2.52h4.02l-2.48-3.96Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
