@@ -2,57 +2,71 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     gsap.registerPlugin(ScrollTrigger);
 
-    if (footerRef.current) {
-      const elements = footerRef.current.querySelectorAll('.footer-animate');
-      gsap.fromTo(elements,
-        { y: 35, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 92%',
-          }
-        }
-      );
-
-      // Separate slow scrub animation for giant logo at the very bottom of the page
-      const logoElement = footerRef.current.querySelector('.footer-logo-animate');
-      if (logoElement) {
-        gsap.fromTo(logoElement,
-          { y: '70%', opacity: 0 },
+    const ctx = gsap.context(() => {
+      if (footerRef.current) {
+        const elements = footerRef.current.querySelectorAll('.footer-animate');
+        gsap.fromTo(elements,
+          { y: 35, opacity: 0 },
           {
-            y: '25%',
-            opacity: 0.95,
-            ease: 'none',
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: footerRef.current,
-              start: 'bottom 108%', // triggers as the footer bottom is just arriving
-              end: 'bottom 100%',   // ends exactly when page reaches absolute bottom
-              scrub: 1,            // smooth follow-scroll
+              start: 'top 92%',
             }
           }
         );
+
+        // Separate slow scrub animation for giant logo at the very bottom of the page
+        const logoElement = footerRef.current.querySelector('.footer-logo-animate');
+        if (logoElement) {
+          gsap.fromTo(logoElement,
+            { y: '70%', opacity: 0 },
+            {
+              y: '25%',
+              opacity: 0.95,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: footerRef.current,
+                start: 'bottom 108%', // triggers as the footer bottom is just arriving
+                end: 'bottom 100%',   // ends exactly when page reaches absolute bottom
+                scrub: 1,            // smooth follow-scroll
+              }
+            }
+          );
+        }
       }
-    }
-  }, []);
+    }, footerRef);
+
+    // Refresh ScrollTrigger to recalculate footer dimensions after route changes
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
+  }, [pathname]);
 
   return (
-    <footer ref={footerRef} className="w-full bg-[#1E4632] text-[#F7F6F0]/80 relative overflow-hidden rounded-t-[2.5rem] md:rounded-t-[3.5rem]">
+    <footer ref={footerRef} className="w-full bg-[#1E4632] text-[#E8E4D0] relative overflow-hidden rounded-t-[2.5rem] md:rounded-t-[3.5rem]">
       {/* Premium Gold Gradient Divider at top */}
       <div className="w-full bg-gradient-to-r from-transparent via-[#C5A059]/50 to-transparent h-[1px]"></div>
 
@@ -67,7 +81,7 @@ export default function Footer() {
                 className="h-6 w-auto object-contain"
               />
             </div>
-            <p className="text-xs font-medium leading-relaxed text-[#F7F6F0]/70">
+            <p className="text-xs font-medium leading-relaxed text-[#F0EDD8]">
               Kalkulator waris Islami syar'i untuk kemudahan dan keadilan perhitungan warisan (mawaris) berdasarkan fiqh Mazhab Syafi'i dan Kompilasi Hukum Islam (KHI) di Indonesia.
             </p>
           </div>
@@ -119,7 +133,7 @@ export default function Footer() {
           {/* Column 3: Kredensial & Kontak */}
           <div className="flex flex-col gap-4 footer-animate">
             <h4 className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Mengenai Kami</h4>
-            <p className="text-xs leading-relaxed text-[#F7F6F0]/70 font-medium">
+            <p className="text-xs leading-relaxed text-[#F0EDD8] font-medium">
               WarisanQ 2.0 dikembangkan untuk memberikan pemahaman mawaris secara transparan, adil, dan ramah pengguna di Indonesia.
             </p>
             <div className="text-xs font-bold text-[#C5A059] mt-1">
@@ -129,7 +143,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright separator */}
-        <div className="border-t border-[#F7F6F0]/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase font-bold tracking-wider text-[#F7F6F0]/40 footer-animate">
+        <div className="border-t border-[#F7F6F0]/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase font-bold tracking-wider text-[#B8B4A0] footer-animate">
           <span>&copy; {new Date().getFullYear()} WarisanQ. All Rights Reserved.</span>
         </div>
       </div>

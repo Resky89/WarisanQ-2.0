@@ -34,7 +34,7 @@ export const CustomHeirNode: React.FC<{ data: CustomNodeData }> = ({ data }) => 
       className={`flex flex-col p-4 rounded-2xl bg-white min-w-[200px] border-2 shadow-sm transition-all duration-300 select-none ${
         isBlocked
           ? 'border-dashed border-[#1E4632]/20 bg-zinc-50 opacity-60'
-          : 'border-[#1E4632]/15 hover:border-[#C5A059] hover:shadow-md'
+          : 'border-[#1E4632]/15 hover:border-[#8B6914] hover:shadow-md'
       }`}
     >
       <Handle type="target" position={Position.Top} className="w-2 h-2 bg-[#1E4632]" />
@@ -52,7 +52,7 @@ export const CustomHeirNode: React.FC<{ data: CustomNodeData }> = ({ data }) => 
         
         {/* Fraction Portion */}
         {!isBlocked && (
-          <span className="px-2.5 py-0.5 rounded-lg bg-[#C5A059]/15 text-[#C5A059] text-xs font-black">
+          <span className="px-2.5 py-0.5 rounded-lg bg-[#8B6914]/15 text-[#8B6914] text-xs font-black">
             {portion}
           </span>
         )}

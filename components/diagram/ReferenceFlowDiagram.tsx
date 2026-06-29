@@ -52,10 +52,10 @@ export const ReferenceFlowDiagram: React.FC = () => {
 
   const bgColors = {
     pewaris: 'bg-[#1E4632] text-white font-extrabold border-[#1E4632] shadow-sm',
-    spouse: 'bg-[#C5A059] text-white font-bold border-[#C5A059] shadow-sm',
+    spouse: 'bg-[#8B6914] text-white font-bold border-[#8B6914] shadow-sm',
     descendant: 'bg-rose-700 text-white font-bold border-rose-800 shadow-sm',
     ancestor: 'bg-emerald-600 text-white font-bold border-emerald-700 shadow-sm',
-    sibling: 'bg-[#C5A059]/15 text-[#1E4632] font-semibold border-[#C5A059]/30 shadow-sm',
+    sibling: 'bg-[#8B6914]/15 text-[#1E4632] font-semibold border-[#8B6914]/30 shadow-sm',
     extended: 'bg-indigo-50 text-[#1B2921]/80 border-indigo-200/60 shadow-sm',
   };
 
@@ -68,7 +68,7 @@ export const ReferenceFlowDiagram: React.FC = () => {
           <span>Pewaris</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded bg-[#C5A059] border border-[#C5A059]"></span>
+          <span className="w-3.5 h-3.5 rounded bg-[#8B6914] border border-[#8B6914]"></span>
           <span>Pasangan</span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -76,7 +76,7 @@ export const ReferenceFlowDiagram: React.FC = () => {
           <span>Leluhur (Ushul)</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded bg-[#C5A059]/30 border border-[#C5A059]/40"></span>
+          <span className="w-3.5 h-3.5 rounded bg-[#8B6914]/30 border border-[#8B6914]/40"></span>
           <span>Saudara / Keturunan Samping (Hawasyi)</span>
         </div>
         <div className="flex items-center gap-1.5">
