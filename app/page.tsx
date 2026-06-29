@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Scale, BookOpen, Calculator, History, CheckCircle, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Scale, BookOpen, Calculator, CheckCircle, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { ReferenceFlowDiagram } from '@/components/diagram/ReferenceFlowDiagram';
 import { gsap } from 'gsap';
@@ -103,7 +103,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="flex-1 w-full bg-[#F7F6F0] text-[#1B2921]">
+    <div className="flex-1 w-full bg-[#F7F6F0] text-[#1B2921] relative overflow-hidden">
       {/* 1. Hero Section */}
       <section id="hero" className="relative overflow-hidden bg-[#1E4632] text-white min-h-screen flex flex-col justify-center pt-24 pb-16 px-6">
         {/* Subtle geometric gold grid ornament and radial glow in background */}
@@ -139,7 +139,10 @@ export default function Home() {
       </section>
 
       {/* 2. Feature Bento Grid Section */}
-      <section id="layanan" className="py-16 md:py-24 px-6 max-w-6xl mx-auto">
+      <section id="layanan" className="relative py-16 md:py-24 px-6 max-w-6xl mx-auto">
+        {/* Subtle Watermark Accents */}
+        <div className="absolute right-[-10rem] top-[15%] text-[24rem] text-[#1E4632]/4 select-none pointer-events-none font-serif animate-spin-slow z-0">۞</div>
+        <div className="absolute left-[-10rem] bottom-[5%] text-[20rem] text-[#C5A059]/4 select-none pointer-events-none font-serif animate-spin-slow-reverse z-0">۞</div>
         <div className="text-center flex flex-col gap-3 mb-16 animate-scroll-header">
           <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Layanan Utama</span>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Pelajari & Hitung Warisan Anda</h2>
@@ -202,13 +205,14 @@ export default function Home() {
       </section>
 
       {/* 3. Sejarah Mawaris (Interactive Timeline) */}
-      <section id="sejarah" className="bg-[#F7F6F0]/60 border-y border-[#1E4632]/10 py-20 px-6">
+      <section id="sejarah" className="relative bg-[#F7F6F0]/60 border-y border-[#1E4632]/10 py-20 px-6 overflow-hidden">
+        {/* Subtle Watermark Accents */}
+        <div className="absolute left-[-8rem] top-[10%] text-[24rem] text-[#1E4632]/4 select-none pointer-events-none font-serif animate-spin-slow-reverse z-0">۞</div>
+        <div className="absolute right-[-8rem] bottom-[10%] text-[22rem] text-[#C5A059]/4 select-none pointer-events-none font-serif animate-spin-slow z-0">۞</div>
         <div ref={timelineRef} className="max-w-4xl mx-auto">
           <div className="flex flex-col items-center gap-3 text-center mb-12 animate-scroll-header">
-            <div className="p-3 bg-[#C5A059]/10 text-[#C5A059] rounded-xl w-fit">
-              <History className="h-6 w-6" />
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#1E4632]">Sejarah Hukum Kewarisan</h2>
+            <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Sejarah</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Hukum Kewarisan</h2>
             <p className="text-[#1B2921]/60 text-sm font-medium max-w-lg">
               Bagaimana Islam membawa perubahan revolusioner pada keadilan pembagian harta keluarga.
             </p>
@@ -281,12 +285,13 @@ export default function Home() {
       </section>
 
       {/* 4. Interactive Silsilah Reference Section */}
-      <section id="diagram" ref={diagramRef} className="py-20 px-6 max-w-[1620px] mx-auto w-full">
-        <div className="max-w-5xl mx-auto flex flex-col gap-4 text-center md:text-left mb-8 animate-scroll-header">
-          <span className="px-3 py-1 rounded-xl bg-[#C5A059]/15 text-[#C5A059] text-xs font-black w-fit uppercase mx-auto md:mx-0 shadow-[0_0_15px_rgba(197,160,89,0.1)]">
-            Panduan Visual
-          </span>
-          <h3 className="text-3xl font-extrabold text-[#1E4632]">Diagram Silsilah Ahli Waris (22 Golongan)</h3>
+      <section id="diagram" ref={diagramRef} className="relative py-20 px-6 max-w-[1620px] mx-auto w-full overflow-hidden">
+        {/* Subtle Watermark Accents */}
+        <div className="absolute right-[-10rem] top-[10%] text-[24rem] text-[#1E4632]/4 select-none pointer-events-none font-serif animate-spin-slow z-0">۞</div>
+        <div className="absolute left-[-10rem] bottom-[10%] text-[22rem] text-[#C5A059]/4 select-none pointer-events-none font-serif animate-spin-slow-reverse z-0">۞</div>
+        <div className="max-w-5xl mx-auto flex flex-col gap-3 text-center md:text-left mb-8 animate-scroll-header">
+          <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Diagram</span>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Silsilah Ahli Waris</h2>
           <p className="text-[#1B2921]/60 text-sm leading-relaxed font-medium max-w-2xl">
             Berikut adalah bagan struktur dan hierarki prioritas ahli waris sedarah dalam syariat Islam beserta urutan nomor prioritas penerimaan hak warisnya. Bagan ini ditampilkan responsif untuk menyesuaikan ukuran layar Anda secara otomatis.
           </p>
