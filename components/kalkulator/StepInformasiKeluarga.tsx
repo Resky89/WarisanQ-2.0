@@ -108,35 +108,37 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
     };
 
     return (
-      <div className={`flex flex-col gap-1.5 p-4 rounded-2xl border border-zinc-100 transition-all ${
-        disabled ? 'bg-zinc-50 opacity-60' : 'bg-white hover:border-[#1E4632]/15'
+      <div className={`flex flex-col gap-1.5 p-4 rounded-2xl border transition-all ${
+        disabled ? 'bg-zinc-50 border-zinc-200' : 'bg-white border-zinc-100 hover:border-[#1E4632]/15'
       }`}>
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-[#1E4632]">{label}</span>
+          <span className={`text-sm font-semibold ${disabled ? 'text-zinc-500' : 'text-[#1E4632]'}`}>{label}</span>
           <div className="flex items-center gap-3">
             <button
               type="button"
+              aria-label={`Kurangi ${label}`}
               disabled={disabled || val <= min}
               onClick={handleDecrement}
-              className="p-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="p-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
-              <Minus className="h-4 w-4 text-[#1B2921]" />
+              <Minus className={`h-4 w-4 ${disabled ? 'text-zinc-400' : 'text-[#1B2921]'}`} />
             </button>
-            <span className="w-8 text-center font-bold text-base text-[#1B2921]">
+            <span className={`w-8 text-center font-bold text-base ${disabled ? 'text-zinc-400' : 'text-[#1B2921]'}`}>
               {disabled ? 0 : val}
             </span>
             <button
               type="button"
+              aria-label={`Tambah ${label}`}
               disabled={disabled || val >= max}
               onClick={handleIncrement}
-              className="p-2 rounded-lg border border-[#1E4632]/10 bg-[#1E4632] hover:bg-[#153224] active:scale-95 transition-all text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="p-2 rounded-lg border border-[#1E4632]/10 bg-[#1E4632] hover:bg-[#153224] active:scale-95 transition-all text-white disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
         </div>
         {disabled && warning && (
-          <div className="flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">
+          <div className="flex items-center gap-1 text-[11px] text-red-600 font-semibold mt-1">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             <span>{warning}</span>
           </div>
@@ -166,21 +168,21 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
     };
 
     return (
-      <div className={`flex flex-col gap-1.5 p-4 rounded-2xl border border-zinc-100 transition-all ${
-        disabled ? 'bg-zinc-50 opacity-60' : 'bg-white hover:border-[#1E4632]/15'
+      <div className={`flex flex-col gap-1.5 p-4 rounded-2xl border transition-all ${
+        disabled ? 'bg-zinc-50 border-zinc-200' : 'bg-white border-zinc-100 hover:border-[#1E4632]/15'
       }`}>
-        <div className="flex items-center justify-between cursor-pointer animate-none" onClick={handleToggle}>
-          <span className="text-sm font-semibold text-[#1E4632]">{label}</span>
+        <label className="flex items-center justify-between cursor-pointer animate-none">
+          <span className={`text-sm font-semibold ${disabled ? 'text-zinc-500' : 'text-[#1E4632]'}`}>{label}</span>
           <input
             type="checkbox"
             checked={disabled ? false : checked}
             disabled={disabled}
-            onChange={() => {}} // Handled by div click
-            className="w-5 h-5 accent-[#C5A059] rounded border-zinc-300 transition-all duration-200 cursor-pointer"
+            onChange={handleToggle}
+            className="w-5 h-5 accent-[#C5A059] rounded border-zinc-300 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           />
-        </div>
+        </label>
         {disabled && warning && (
-          <div className="flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">
+          <div className="flex items-center gap-1 text-[11px] text-red-600 font-semibold mt-1">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             <span>{warning}</span>
           </div>
@@ -195,8 +197,8 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
     <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto py-4">
       <div className="text-center flex flex-col gap-2">
         <h2 className="text-2xl font-bold text-[#1E4632]">Informasi Keluarga Pewaris</h2>
-        <p className="text-zinc-500 text-sm font-medium">
-          Daftarkan ahli waris sedarah yang masih hidup saat pewaris meninggal dunia
+        <p className="text-zinc-600 text-sm font-medium">
+           Daftarkan ahli waris sedarah yang masih hidup saat pewaris meninggal dunia
         </p>
       </div>
 
@@ -208,7 +210,7 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
           className={`flex-1 py-2 text-center text-sm font-bold rounded-lg transition-all cursor-pointer ${
             activeSubTab === 'inti'
               ? 'bg-[#1E4632] text-white shadow-sm'
-              : 'text-[#1E4632]/70 hover:text-[#1E4632]'
+              : 'text-[#1E4632]/80 hover:text-[#1E4632]'
           }`}
         >
           Keluarga Inti
@@ -219,7 +221,7 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
           className={`flex-1 py-2 text-center text-sm font-bold rounded-lg transition-all cursor-pointer ${
             activeSubTab === 'ortu'
               ? 'bg-[#1E4632] text-white shadow-sm'
-              : 'text-[#1E4632]/70 hover:text-[#1E4632]'
+              : 'text-[#1E4632]/80 hover:text-[#1E4632]'
           }`}
         >
           Orang Tua & Kakek
@@ -230,7 +232,7 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
           className={`flex-1 py-2 text-center text-sm font-bold rounded-lg transition-all cursor-pointer ${
             activeSubTab === 'saudara'
               ? 'bg-[#1E4632] text-white shadow-sm'
-              : 'text-[#1E4632]/70 hover:text-[#1E4632]'
+              : 'text-[#1E4632]/80 hover:text-[#1E4632]'
           }`}
         >
           Saudara & Kerabat
@@ -417,8 +419,8 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
         )}
       </div>
 
-      {errors.istri && <span className="text-sm font-semibold text-red-500 text-center">{errors.istri}</span>}
-      {errors.suami && <span className="text-sm font-semibold text-red-500 text-center">{errors.suami}</span>}
+      {errors.istri && <span className="text-sm font-semibold text-red-600 text-center">{errors.istri}</span>}
+      {errors.suami && <span className="text-sm font-semibold text-red-600 text-center">{errors.suami}</span>}
 
       {/* Navigation Buttons */}
       <div className="flex gap-4 mt-4">

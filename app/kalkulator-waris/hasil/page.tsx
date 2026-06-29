@@ -30,6 +30,7 @@ export default function HasilKalkulatorPage() {
   const handleReset = () => {
     sessionStorage.removeItem('warisanq_result');
     sessionStorage.removeItem('warisanq_input_ahli_waris');
+    sessionStorage.removeItem('warisanq_kalkulator_state');
     router.push('/kalkulator-waris');
   };
 
@@ -67,7 +68,7 @@ export default function HasilKalkulatorPage() {
   if (loading) {
     return (
       <div className="flex-1 w-full min-h-[60vh] flex items-center justify-center bg-[#F7F6F0] text-[#1E4632]">
-        <div className="text-[#1E4632]/70 font-semibold">Memuat Hasil Perhitungan...</div>
+        <div className="text-[#1E4632]/80 font-semibold">Memuat Hasil Perhitungan...</div>
       </div>
     );
   }
@@ -79,7 +80,7 @@ export default function HasilKalkulatorPage() {
           <AlertCircle className="h-12 w-12" />
         </div>
         <h2 className="text-2xl font-bold text-[#1E4632]">Data Hasil Tidak Ditemukan</h2>
-        <p className="text-zinc-500 text-sm font-medium">
+        <p className="text-zinc-600 text-sm font-medium">
           Silakan isi kembali data harta dan keluarga Anda pada form kalkulator waris terlebih dahulu.
         </p>
         <Link href="/kalkulator-waris">
@@ -106,7 +107,7 @@ export default function HasilKalkulatorPage() {
             <h1 className="text-3xl font-extrabold text-[#1E4632] tracking-tight">
               Hasil Pembagian Faraidh
             </h1>
-            <div className="flex items-center gap-2 text-xs text-zinc-400 font-semibold mt-1">
+            <div className="flex items-center gap-2 text-xs text-zinc-500 font-semibold mt-1">
               <Calendar className="h-4 w-4 shrink-0 text-[#C5A059]" />
               <span>Dihitung berdasarkan Fiqh Mazhab Syafi'i</span>
             </div>
@@ -133,10 +134,10 @@ export default function HasilKalkulatorPage() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.1),transparent_50%)] pointer-events-none"></div>
             
             <div className="flex flex-col gap-2 relative z-10 w-full">
-              <span className="text-[#C5A059] text-xs font-black uppercase tracking-widest">
+              <span className="text-[#E2C78D] text-xs font-black uppercase tracking-widest">
                 HARTA SIAP DIBAGI (AL-IRST)
               </span>
-              <h2 className="text-3xl md:text-4xl font-black text-[#C5A059]">
+              <h2 className="text-3xl md:text-4xl font-black text-[#E2C78D]">
                 Rp {harta.hartaBersih.toLocaleString('id-ID')}
               </h2>
             </div>
@@ -144,19 +145,19 @@ export default function HasilKalkulatorPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
-              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Total Harta</span>
+              <span className="text-[#475A6C] text-xs font-bold uppercase tracking-wider">Total Harta</span>
               <span className="text-[#1E4632] text-base font-bold">Rp {(harta.totalHarta ?? (harta.hartaBersih + harta.hutang + harta.biayaPemakaman + harta.wasiat)).toLocaleString('id-ID')}</span>
             </div>
             <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
-              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Hutang</span>
+              <span className="text-[#475A6C] text-xs font-bold uppercase tracking-wider">Hutang</span>
               <span className="text-[#1E4632] text-base font-bold">Rp {harta.hutang.toLocaleString('id-ID')}</span>
             </div>
             <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
-              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Biaya Pemakaman</span>
+              <span className="text-[#475A6C] text-xs font-bold uppercase tracking-wider">Biaya Pemakaman</span>
               <span className="text-[#1E4632] text-base font-bold">Rp {harta.biayaPemakaman.toLocaleString('id-ID')}</span>
             </div>
             <div className="bg-[#F2F0E5] rounded-xl p-4 flex flex-col gap-1">
-              <span className="text-[#5B7083] text-xs font-bold uppercase tracking-wider">Wasiat</span>
+              <span className="text-[#475A6C] text-xs font-bold uppercase tracking-wider">Wasiat</span>
               <span className="text-[#1E4632] text-base font-bold">Rp {harta.wasiat.toLocaleString('id-ID')}</span>
             </div>
           </div>
@@ -169,7 +170,7 @@ export default function HasilKalkulatorPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="bg-zinc-50 border-b border-zinc-100 text-[#1E4632]/70 font-semibold">
+                  <tr className="bg-zinc-50 border-b border-zinc-100 text-[#1E4632]/90 font-semibold">
                     <th className="py-4 px-6">Ahli Waris</th>
                     <th className="py-4 px-4 text-center">Porsi Bagian</th>
                     <th className="py-4 px-4 text-center">Jumlah Orang</th>
@@ -184,17 +185,17 @@ export default function HasilKalkulatorPage() {
                       <tr
                         key={idx}
                         className={`transition-colors font-medium ${
-                          hasPortion ? 'bg-[#C5A059]/10 hover:bg-[#C5A059]/15 text-[#1E4632]' : 'text-zinc-400'
+                          hasPortion ? 'bg-[#C5A059]/10 hover:bg-[#C5A059]/15 text-[#1E4632]' : 'text-zinc-600'
                         }`}
                       >
                         <td className="py-4 px-6">
                           <div className="flex flex-col gap-0.5">
                             <span className="font-bold text-[#1E4632]">{waris.nama}</span>
-                            <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider">
+                            <span className="text-xs text-zinc-500 font-semibold uppercase tracking-wider">
                               {waris.jenis}
                             </span>
                             {waris.keterangan && (
-                              <span className="text-[11px] text-[#C5A059] font-medium leading-tight mt-1">
+                              <span className="text-xs text-[#826938] font-medium leading-tight mt-1">
                                 {waris.keterangan}
                               </span>
                             )}
@@ -207,7 +208,7 @@ export default function HasilKalkulatorPage() {
                         <td className="py-4 px-4 text-right font-bold text-[#1E4632]">
                           {waris.totalBagianTerformat}
                         </td>
-                        <td className="py-4 px-6 text-right font-black text-[#C5A059]">
+                        <td className="py-4 px-6 text-right font-black text-[#826938]">
                           {waris.bagianPerOrangTerformat}
                         </td>
                       </tr>
@@ -244,7 +245,7 @@ export default function HasilKalkulatorPage() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <h3 className="text-lg font-bold text-[#1E4632]">Visualisasi Silsilah Ahli Waris</h3>
-            <p className="text-xs text-zinc-500 font-medium">
+            <p className="text-xs text-zinc-600 font-medium">
               Gunakan mouse atau gesture cubit untuk melakukan Zoom / Pan. Anda dapat menyeret (drag) node ahli waris untuk merapikan layout silsilah.
             </p>
           </div>

@@ -14,6 +14,7 @@ export default function KalkulatorWarisPage() {
   const {
     state,
     errors,
+    isLoaded,
     maxWasiat,
     hartaBersih,
     updateGenderAndStatus,
@@ -52,6 +53,14 @@ export default function KalkulatorWarisPage() {
     router.push('/kalkulator-waris/hasil');
   };
 
+  if (!isLoaded) {
+    return (
+      <div className="flex-1 w-full bg-[#F7F6F0] pt-28 pb-12 px-6 flex justify-center items-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#1E4632] border-t-transparent animate-spin"></div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex-1 w-full bg-[#F7F6F0] pt-28 pb-12 px-6">
       <div className="max-w-3xl mx-auto flex flex-col gap-6">
@@ -68,6 +77,7 @@ export default function KalkulatorWarisPage() {
 
         {/* Form Container Card */}
         <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-6 md:p-10 shadow-sm flex flex-col gap-6">
+          <h1 className="sr-only">Kalkulator Waris (Faraidh)</h1>
           {/* Progress Indicator */}
           <Stepper currentStep={state.currentStep} />
           

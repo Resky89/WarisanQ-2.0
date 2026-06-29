@@ -28,7 +28,7 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
     <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto py-4">
       <div className="text-center flex flex-col gap-2">
          <h2 className="text-2xl font-bold text-[#1E4632]">Informasi Harta Pewaris</h2>
-         <p className="text-zinc-500 text-sm font-medium">
+         <p className="text-zinc-600 text-sm font-medium">
            Isi nominal harta peninggalan serta pengurangan kewajiban pewaris
          </p>
       </div>

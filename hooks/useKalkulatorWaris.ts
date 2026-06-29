@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import type { HartaData, AhliWarisData } from '@/app/lib/faraidh/types';
 
 export type Gender = 'laki-laki' | 'perempuan';
@@ -56,6 +56,27 @@ export function useKalkulatorWaris() {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load from sessionStorage on mount
+  useEffect(() => {
+    const saved = sessionStorage.getItem('warisanq_kalkulator_state');
+    if (saved) {
+      try {
+        setState(JSON.parse(saved));
+      } catch (e) {
+        console.error('Failed to load state', e);
+      }
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // Save to sessionStorage when state changes
+  useEffect(() => {
+    if (isLoaded) {
+      sessionStorage.setItem('warisanq_kalkulator_state', JSON.stringify(state));
+    }
+  }, [state, isLoaded]);
 
   const updateGenderAndStatus = useCallback((gender: Gender, married: boolean) => {
     setState((prev) => {
@@ -181,11 +202,13 @@ export function useKalkulatorWaris() {
       currentStep: 1,
     });
     setErrors({});
+    sessionStorage.removeItem('warisanq_kalkulator_state');
   }, []);
 
   return {
     state,
     errors,
+    isLoaded,
     sisaSebelumWasiat,
     maxWasiat,
     hartaBersih,
