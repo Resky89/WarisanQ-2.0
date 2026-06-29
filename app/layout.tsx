@@ -16,8 +16,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WarisanQ - Perhitungan Waris Islami Sesuai Syariat",
-  description: "Aplikasi kalkulator waris syariah online berdasarkan hukum waris Islam (faraidh) dan KHI.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://warisanq.vercel.app'),
+  title: {
+    default: "WarisanQ - Kalkulator Waris Islam Sesuai Syariat",
+    template: "%s | WarisanQ",
+  },
+  description: "Aplikasi kalkulator waris syariah online berdasarkan hukum waris Islam (faraidh) dan Kompilasi Hukum Islam (KHI) Indonesia. Hitung warisan dengan mudah dan akurat.",
+  keywords: ["kalkulator waris", "faraidh", "warisan islam", "pembagian harta warisan", "hukum waris islam", "khi", "warisanq", "kalkulator faraidh"],
+  authors: [{ name: "WarisanQ Team" }],
+  openGraph: {
+    title: "WarisanQ - Kalkulator Waris Islam",
+    description: "Hitung pembagian harta warisan sesuai syariat Islam (faraidh) dengan mudah, cepat, dan akurat.",
+    url: "/",
+    siteName: "WarisanQ",
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WarisanQ - Kalkulator Waris Islam",
+    description: "Kalkulator pembagian harta warisan sesuai syariat Islam (Faraidh).",
+  },
   icons: {
     icon: "/Logo-WQ.svg",
     apple: "/Logo-WQ.svg",
