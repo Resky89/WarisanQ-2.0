@@ -47,11 +47,20 @@ export const StepInformasiUmum: React.FC<StepInformasiUmumProps> = ({
             onClick={() => handleSelectGender('laki-laki')}
             className={`flex flex-col items-center justify-center p-6 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
               gender === 'laki-laki'
-                ? 'border-[#C5A059] bg-[#C5A059]/5 shadow-sm'
+                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
                 : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
             }`}
           >
-            <span className="text-3xl mb-2 select-none">👨</span>
+            <div className="relative w-16 h-16 mb-2 flex items-center justify-center overflow-hidden">
+              <img
+                src="/api/assets/male.png"
+                alt="Laki-laki"
+                className="w-full h-full object-contain pointer-events-none select-none"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              />
+              <div className="absolute inset-0 z-10 bg-transparent" />
+            </div>
             <span className="font-semibold text-lg text-[#1E4632]">Laki-laki</span>
             <span className="text-xs text-zinc-500 font-medium mt-1">Almarhum</span>
           </button>
@@ -60,11 +69,20 @@ export const StepInformasiUmum: React.FC<StepInformasiUmumProps> = ({
             onClick={() => handleSelectGender('perempuan')}
             className={`flex flex-col items-center justify-center p-6 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
               gender === 'perempuan'
-                ? 'border-[#C5A059] bg-[#C5A059]/5 shadow-sm'
+                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
                 : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
             }`}
           >
-            <span className="text-3xl mb-2 select-none">👩</span>
+            <div className="relative w-16 h-16 mb-2 flex items-center justify-center overflow-hidden">
+              <img
+                src="/api/assets/female.png"
+                alt="Perempuan"
+                className="w-full h-full object-contain pointer-events-none select-none"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              />
+              <div className="absolute inset-0 z-10 bg-transparent" />
+            </div>
             <span className="font-semibold text-lg text-[#1E4632]">Perempuan</span>
             <span className="text-xs text-zinc-500 font-medium mt-1">Almarhumah</span>
           </button>
@@ -85,7 +103,7 @@ export const StepInformasiUmum: React.FC<StepInformasiUmumProps> = ({
             onClick={() => handleSelectMarried(true)}
             className={`flex flex-col items-center justify-center p-5 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
               married === true
-                ? 'border-[#C5A059] bg-[#C5A059]/5 shadow-sm'
+                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
                 : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
             }`}
           >
@@ -99,7 +117,7 @@ export const StepInformasiUmum: React.FC<StepInformasiUmumProps> = ({
             onClick={() => handleSelectMarried(false)}
             className={`flex flex-col items-center justify-center p-5 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
               married === false
-                ? 'border-[#C5A059] bg-[#C5A059]/5 shadow-sm'
+                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
                 : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
             }`}
           >

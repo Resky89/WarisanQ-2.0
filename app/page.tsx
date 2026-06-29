@@ -144,7 +144,7 @@ export default function Home() {
         <div className="absolute right-[-10rem] top-[15%] text-[24rem] text-[#1E4632]/4 select-none pointer-events-none font-serif animate-spin-slow z-0">۞</div>
         <div className="absolute left-[-10rem] bottom-[5%] text-[20rem] text-[#C5A059]/4 select-none pointer-events-none font-serif animate-spin-slow-reverse z-0">۞</div>
         <div className="text-center flex flex-col gap-3 mb-16 animate-scroll-header">
-          <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Layanan Utama</span>
+          <span className="text-[#8B6914] text-sm font-extrabold uppercase tracking-wider">Layanan Utama</span>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Pelajari & Hitung Warisan Anda</h2>
           <p className="text-[#1B2921]/60 text-sm font-medium">Satu platform terintegrasi untuk segala kebutuhan edukasi hukum waris Islam</p>
         </div>
@@ -152,7 +152,7 @@ export default function Home() {
         {/* Premium Bento Grid */}
         <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Dasar Hukum */}
-          <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#C5A059]/40 transition-all duration-300 hover:shadow-lg group">
+          <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#8B6914]/40 transition-all duration-300 hover:shadow-lg group">
             <div className="flex flex-col gap-5">
               <div className="p-4 bg-[#F7F6F0] border border-[#1E4632]/5 text-[#1E4632] rounded-2xl w-fit group-hover:bg-[#1E4632] group-hover:text-white transition-all duration-300">
                 <BookOpen className="h-6 w-6" />
@@ -162,14 +162,14 @@ export default function Home() {
                 Temukan landasan hukum pembagian warisan yang bersumber langsung dari Al-Qur'an, Hadits shahih, serta aturan KHI nasional.
               </p>
             </div>
-            <Link href="/hukum-mawaris" className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4632] hover:text-[#C5A059] transition-colors">
+            <Link href="/hukum-mawaris" className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4632] hover:text-[#8B6914] transition-colors">
               Baca Selengkapnya
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {/* Card 2: Fiqh Mawaris */}
-          <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#C5A059]/40 transition-all duration-300 hover:shadow-lg group">
+          <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#8B6914]/40 transition-all duration-300 hover:shadow-lg group">
             <div className="flex flex-col gap-5">
               <div className="p-4 bg-[#F7F6F0] border border-[#1E4632]/5 text-[#1E4632] rounded-2xl w-fit group-hover:bg-[#1E4632] group-hover:text-white transition-all duration-300">
                 <Scale className="h-6 w-6" />
@@ -179,14 +179,14 @@ export default function Home() {
                 Kuasai konsep-konsep kunci Faraidh, rukun waris, syarat kewarisan, hingga tata cara hijab mahjub dalam hukum Islam.
               </p>
             </div>
-            <Link href="/mawaris" className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4632] hover:text-[#C5A059] transition-colors">
+            <Link href="/mawaris" className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4632] hover:text-[#8B6914] transition-colors">
               Pelajari Konsep
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {/* Card 3: Kalkulator */}
-          <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#C5A059]/40 transition-all duration-300 hover:shadow-lg group">
+          <div className="flex flex-col justify-between p-8 bg-white border border-[#1E4632]/10 rounded-3xl hover:border-[#8B6914]/40 transition-all duration-300 hover:shadow-lg group">
             <div className="flex flex-col gap-5">
               <div className="p-4 bg-[#F7F6F0] border border-[#1E4632]/5 text-[#1E4632] rounded-2xl w-fit group-hover:bg-[#1E4632] group-hover:text-white transition-all duration-300">
                 <Calculator className="h-6 w-6" />
@@ -196,7 +196,7 @@ export default function Home() {
                 Gunakan aplikasi kalkulator pintar kami untuk menghitung pembagian harta tirkah secara cepat, lengkap dengan visual silsilah.
               </p>
             </div>
-            <Link href="/kalkulator-waris" className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4632] hover:text-[#C5A059] transition-colors">
+            <Link href="/kalkulator-waris" className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4632] hover:text-[#8B6914] transition-colors">
               Mulai Hitung
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -211,7 +211,7 @@ export default function Home() {
         <div className="absolute right-[-8rem] bottom-[10%] text-[22rem] text-[#C5A059]/4 select-none pointer-events-none font-serif animate-spin-slow z-0">۞</div>
         <div ref={timelineRef} className="max-w-4xl mx-auto">
           <div className="flex flex-col items-center gap-3 text-center mb-12 animate-scroll-header">
-            <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Sejarah</span>
+            <span className="text-[#8B6914] text-sm font-extrabold uppercase tracking-wider">Sejarah</span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Hukum Kewarisan</h2>
             <p className="text-[#1B2921]/60 text-sm font-medium max-w-lg">
               Bagaimana Islam membawa perubahan revolusioner pada keadilan pembagian harta keluarga.
@@ -262,19 +262,19 @@ export default function Home() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 text-sm text-[#1B2921]/80 font-bold">
                   <div className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-[#C5A059]" />
+                    <CheckCircle className="h-5 w-5 text-[#8B6914]" />
                     <span>Perempuan memiliki porsi tersendiri</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-[#C5A059]" />
+                    <CheckCircle className="h-5 w-5 text-[#8B6914]" />
                     <span>Pembagian proporsional yang adil</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-[#C5A059]" />
+                    <CheckCircle className="h-5 w-5 text-[#8B6914]" />
                     <span>Mengutamakan pelunasan hutang & wasiat</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-[#C5A059]" />
+                    <CheckCircle className="h-5 w-5 text-[#8B6914]" />
                     <span>Terlindung oleh KHI di Indonesia</span>
                   </div>
                 </div>
@@ -290,7 +290,7 @@ export default function Home() {
         <div className="absolute right-[-10rem] top-[10%] text-[24rem] text-[#1E4632]/4 select-none pointer-events-none font-serif animate-spin-slow z-0">۞</div>
         <div className="absolute left-[-10rem] bottom-[10%] text-[22rem] text-[#C5A059]/4 select-none pointer-events-none font-serif animate-spin-slow-reverse z-0">۞</div>
         <div className="max-w-5xl mx-auto flex flex-col gap-3 text-center md:text-left mb-8 animate-scroll-header">
-          <span className="text-[#C5A059] text-sm font-extrabold uppercase tracking-wider">Diagram</span>
+          <span className="text-[#8B6914] text-sm font-extrabold uppercase tracking-wider">Diagram</span>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E4632]">Silsilah Ahli Waris</h2>
           <p className="text-[#1B2921]/60 text-sm leading-relaxed font-medium max-w-2xl">
             Berikut adalah bagan struktur dan hierarki prioritas ahli waris sedarah dalam syariat Islam beserta urutan nomor prioritas penerimaan hak warisnya. Bagan ini ditampilkan responsif untuk menyesuaikan ukuran layar Anda secara otomatis.

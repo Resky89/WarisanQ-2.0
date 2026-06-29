@@ -78,10 +78,10 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
       {/* Al-Irst / Net Estate Summary */}
       <div className="bg-[#1E4632] text-[#F7F6F0] rounded-2xl p-6 flex flex-col gap-3 mt-2 shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-[#F7F6F0]/70">Total Harta Kotor</span>
+          <span className="text-sm font-medium text-[#F0EDD8]">Total Harta Kotor</span>
           <span className="font-semibold text-white">Rp {harta.totalHarta.toLocaleString('id-ID')}</span>
         </div>
-        <div className="flex items-center justify-between text-[#F7F6F0]/80 text-sm">
+        <div className="flex items-center justify-between text-[#E8E4D0] text-sm">
           <span>Hutang + Pemakaman + Wasiat</span>
           <span>
             - Rp {(harta.hutang + harta.biayaPemakaman + harta.wasiat).toLocaleString('id-ID')}
@@ -89,7 +89,7 @@ export const StepInformasiHarta: React.FC<StepInformasiHartaProps> = ({
         </div>
         <div className="h-px bg-white/10 my-1"></div>
         <div className="flex items-center justify-between">
-          <span className="text-base font-bold text-[#C5A059]">Al-Irst (Harta Siap Dibagi)</span>
+          <span className="text-lg font-bold text-[#C5A059]">Al-Irst (Harta Siap Dibagi)</span>
           <span className="text-xl font-bold text-[#C5A059]">
             Rp {hartaBersih.toLocaleString('id-ID')}
           </span>

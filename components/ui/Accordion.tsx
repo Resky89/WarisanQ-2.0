@@ -22,7 +22,7 @@ export const AccordionItem: React.FC<AccordionItemProps> = ({ title, children, i
         <span className="text-lg font-semibold">{title}</span>
         <ChevronDown
           className={`h-5 w-5 text-[#1E4632]/60 transition-transform duration-300 ${
-            isOpen ? 'rotate-180 text-[#C5A059]' : ''
+            isOpen ? 'rotate-180 text-[#8B6914]' : ''
           }`}
         />
       </button>

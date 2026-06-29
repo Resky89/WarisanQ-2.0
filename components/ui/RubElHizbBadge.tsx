@@ -20,7 +20,7 @@ export const RubElHizbBadge: React.FC<RubElHizbBadgeProps> = ({
   // Styles based on active and completed states
   const getBadgeColors = () => {
     if (active) {
-      return 'bg-[#C5A059] text-[#1E4632] font-black shadow-[0_0_15px_rgba(197,160,89,0.3)]';
+      return 'bg-[#8B6914] text-white font-black shadow-[0_0_15px_rgba(139,105,20,0.3)]';
     }
     if (completed) {
       return 'bg-[#1E4632] text-white';

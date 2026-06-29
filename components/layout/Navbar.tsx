@@ -44,17 +44,17 @@ export default function Navbar() {
               </Link>
             </div>
 
-            <nav className="hidden md:flex items-center gap-6 text-[10px] uppercase font-bold tracking-widest text-[#1E4632]/80">
-              <button onClick={() => scrollToSection('hero')} className="hover:text-[#C5A059] transition-colors cursor-pointer focus:outline-none">
+            <nav className="hidden md:flex items-center gap-6 text-[10px] uppercase font-bold tracking-widest text-[#1E4632]">
+              <button onClick={() => scrollToSection('hero')} className="hover:text-[#8B6914] transition-colors cursor-pointer focus:outline-none uppercase">
                 Beranda
               </button>
-              <button onClick={() => scrollToSection('layanan')} className="hover:text-[#C5A059] transition-colors cursor-pointer focus:outline-none">
+              <button onClick={() => scrollToSection('layanan')} className="hover:text-[#8B6914] transition-colors cursor-pointer focus:outline-none uppercase">
                 Layanan
               </button>
-              <button onClick={() => scrollToSection('sejarah')} className="hover:text-[#C5A059] transition-colors cursor-pointer focus:outline-none">
+              <button onClick={() => scrollToSection('sejarah')} className="hover:text-[#8B6914] transition-colors cursor-pointer focus:outline-none uppercase">
                 Sejarah
               </button>
-              <button onClick={() => scrollToSection('diagram')} className="hover:text-[#C5A059] transition-colors cursor-pointer focus:outline-none">
+              <button onClick={() => scrollToSection('diagram')} className="hover:text-[#8B6914] transition-colors cursor-pointer focus:outline-none uppercase">
                 Diagram
               </button>
             </nav>
@@ -76,12 +76,12 @@ export default function Navbar() {
               </Link>
             </div>
 
-            <nav className="hidden md:flex items-center gap-5 text-[10px] uppercase font-bold tracking-widest text-[#1E4632]/80">
+            <nav className="hidden md:flex items-center gap-5 text-[10px] uppercase font-bold tracking-widest text-[#1E4632]">
               {NAV_LINKS.map(({ label, href }) => (
                 <Link
                   key={href}
                   href={href}
-                  className={`hover:text-[#C5A059] transition-colors ${pathname === href ? 'text-[#C5A059]' : ''}`}
+                  className={`hover:text-[#8B6914] transition-colors ${pathname === href ? 'text-[#8B6914]' : ''}`}
                 >
                   {label}
                 </Link>
