@@ -252,14 +252,6 @@ export default function HasilKalkulatorPage() {
           <HeirsFlowDiagram ahliWarisInput={inputWaris} penerimaList={distribusi.penerima} />
         </div>
 
-        {/* Bottom Navigation */}
-        <div className="flex justify-center mt-6 mb-12 print:hidden">
-          <Button variant="primary" size="lg" className="flex items-center gap-2" onClick={handleReset}>
-            <RotateCcw className="h-5 w-5" />
-            Hitung Kembali
-          </Button>
-        </div>
-
       </div>
     </div>
   );
