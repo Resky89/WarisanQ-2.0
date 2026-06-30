@@ -1,0 +1,36 @@
+# WarisanQ - Kalkulator Waris Islam Sesuai Syariat
+
+WarisanQ is an interactive digital platform and Islamic inheritance calculator designed to calculate the distribution of estate property (tirkah) accurately and transparently.
+
+## System Context & Specifications
+
+- **Domain**: https://warisanq.web.id
+- **Target Audience**: Muslim families, legal professionals, and Islamic scholars in Indonesia.
+- **Rules of Inheritance**: 
+  1. **Fiqh Syafi'i**: Based on the traditional Shafi'i school of Islamic jurisprudence, which defines specific shares (Dzawil Furud: 1/2, 1/4, 1/3, 2/3, 1/6, 1/8), residual shares (Ashabah), blockings (Hajib/Mahjub), and resolves imbalance through Aul and Radd.
+  2. **KHI (Kompilasi Hukum Islam)**: Adheres to Inpres No. 1 Year 1991 of Indonesia, introducing regulatory adaptations such as Substitute Heirs (Ahli Waris Pengganti - Article 185) and Mandatory Wills (Wasiat Wajibah) for adoptive relatives.
+
+## Key Sitemap & URIs
+
+- `/`: Homepage introducing the tool, features, and core team.
+- `/kalkulator-waris`: The core calculator interface where users enter estate data (gross assets, debts, burial costs, wills) and select heirs.
+- `/mawaris`: Educational guide explaining the fundamental pillars, conditions, and calculations of Mawaris/Faraidh.
+- `/hukum-mawaris`: Information explaining the legal basis of Islamic inheritance in Indonesia.
+- `/faq`: Comprehensive list of Frequently Asked Questions with definitions of key terminology (Tirkah, Ashabah, Hajib, Aul, Radd).
+- `/about`: Project history and profile of the development team.
+
+## Calculations Process Flow
+
+1. **Tirkah Calculation**: 
+   $$\text{Tirkah (Net Estate)} = \text{Gross Estate} - (\text{Biaya Jenazah} + \text{Utang} + \text{Wasiat})$$
+   *Note: Wasiat (wills) are capped at a maximum of 1/3 of the remaining estate unless approved by all heirs.*
+2. **Heir Selection**: Input family status (spouses, children, parents, siblings, grandparents).
+3. **Faraidh Assignment**: Assign Dzawil Furud portions, identify Hajib/Mahjub (blockings), and allocate Ashabah portions.
+4. **Resolution (Aul/Radd)**: Adjust denominator dynamically to redistribute surplus/deficit.
+5. **Visualization**: Render responsive family tree diagram showing heirs' relationship and calculated shares.
+
+## Technology Stack
+
+- **Framework**: Next.js 16 (App Router, Turbopack, static page compilation).
+- **Styling**: Tailwind CSS, custom fluid layouts, Lucide icons.
+- **Diagram rendering**: Custom React Flow rendering engine.
