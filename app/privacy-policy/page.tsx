@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
         <section className="flex flex-col gap-2">
           <h2 className="text-lg font-bold text-[#1E4632]">5. Hubungi Kami</h2>
           <p>
-            Jika Anda memiliki pertanyaan tentang kebijakan pengelolaan data privasi kami, silakan ajukan secara resmi melalui formulir kontak kami atau kirim email langsung ke `support@warisanq.com`.
+            Jika Anda memiliki pertanyaan tentang kebijakan pengelolaan data privasi kami, silakan ajukan secara resmi melalui formulir kontak kami atau kirim email langsung ke `support@warisanq.web.id`.
           </p>
         </section>
       </div>

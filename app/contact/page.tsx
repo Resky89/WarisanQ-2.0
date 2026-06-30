@@ -7,26 +7,46 @@ export default function ContactPage() {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    subject: '',
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formState.name || !formState.email || !formState.message) return;
     
     setLoading(true);
-    // Simulate API request
-    setTimeout(() => {
-      setLoading(false);
+    setError('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formState),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Gagal mengirim pesan.');
+      }
+
       setSubmitted(true);
-      setFormState({ name: '', email: '', subject: '', message: '' });
-    }, 1000);
+      setFormState({ name: '', email: '', message: '' });
+    } catch (err: any) {
+      console.error(err);
+      setError(err.message || 'Terjadi kesalahan sistem, silakan coba lagi nanti.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setSubmitted(false);
     setFormState({
       ...formState,
       [e.target.name]: e.target.value
@@ -66,7 +86,7 @@ export default function ContactPage() {
 
             <div className="relative z-10 flex flex-col gap-4">
               <a
-                href="mailto:support@warisanq.com"
+                href="mailto:support@warisanq.web.id"
                 className="flex items-center gap-3.5 p-3 rounded-xl bg-[#F7F6F0]/5 hover:bg-[#F7F6F0]/10 transition-colors border border-[#F7F6F0]/10"
               >
                 <div className="p-2 rounded-lg bg-[#C5A059]/20 text-[#C5A059]">
@@ -74,7 +94,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="text-[10px] uppercase font-bold text-[#C5A059] tracking-wider">Email Dukungan</p>
-                  <p className="text-xs font-bold text-white">support@warisanq.com</p>
+                  <p className="text-xs font-bold text-white">support@warisanq.web.id</p>
                 </div>
               </a>
 
@@ -112,110 +132,95 @@ export default function ContactPage() {
 
         {/* Form Column (Right) */}
         <div className="md:col-span-7 bg-white border border-[#1E4632]/10 rounded-3xl p-6 md:p-8 shadow-xs">
-          {submitted ? (
-            <div className="flex flex-col items-center justify-center py-10 text-center gap-4">
-              <div className="p-3 bg-emerald-500/10 rounded-full text-emerald-600">
-                <CheckCircle2 className="h-12 w-12 animate-bounce" />
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <h3 className="font-extrabold text-lg text-[#1E4632] mb-1">Kirim Umpan Balik</h3>
+            
+            {/* Success notification (inline) */}
+            {submitted && (
+              <div className="text-emerald-800 text-xs md:text-sm font-semibold bg-emerald-50 p-4 rounded-xl border border-emerald-100 flex items-start gap-3 mb-2 animate-fadeIn">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
+                <div>
+                  <h5 className="font-extrabold text-[#1E4632]">Pesan Berhasil Terkirim!</h5>
+                  <p className="text-zinc-500 font-medium text-xs mt-1">
+                    Terima kasih telah menghubungi kami. Kami telah menerima pesan Anda dan akan segera merespons melalui email.
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-col gap-1 max-w-sm">
-                <h3 className="font-extrabold text-xl text-[#1E4632]">Pesan Terkirim!</h3>
-                <p className="text-zinc-500 text-xs md:text-sm font-medium leading-relaxed">
-                  Terima kasih telah menghubungi kami. Kami akan memeriksa pesan Anda dan membalas melalui email secepatnya.
-                </p>
+            )}
+
+            {/* Error message */}
+            {error && (
+              <div className="text-red-500 text-xs font-semibold bg-red-50 p-3 rounded-xl border border-red-100 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-red-500" />
+                <span>{error}</span>
               </div>
-              <button
-                onClick={() => setSubmitted(false)}
-                className="mt-4 inline-flex items-center justify-center font-bold rounded-xl border border-[#1E4632]/20 text-[#1E4632] hover:bg-[#1E4632]/5 text-xs px-5 py-2.5 transition-all duration-200 cursor-pointer"
-              >
-                Kirim Pesan Lain
-              </button>
+            )}
+
+            {/* Name */}
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="name" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
+                Nama Lengkap *
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                value={formState.name}
+                onChange={handleChange}
+                placeholder="Masukkan nama lengkap Anda"
+                className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921]"
+              />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <h3 className="font-extrabold text-lg text-[#1E4632] mb-1">Kirim Umpan Balik</h3>
-              
-              {/* Name */}
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="name" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
-                  Nama Lengkap *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formState.name}
-                  onChange={handleChange}
-                  placeholder="Masukkan nama lengkap Anda"
-                  className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921]"
-                />
-              </div>
 
-              {/* Email */}
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="email" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
-                  Alamat Email *
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={formState.email}
-                  onChange={handleChange}
-                  placeholder="contoh@email.com"
-                  className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921]"
-                />
-              </div>
+            {/* Email */}
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="email" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
+                Alamat Email *
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                value={formState.email}
+                onChange={handleChange}
+                placeholder="contoh@email.com"
+                className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921]"
+              />
+            </div>
 
-              {/* Subject */}
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="subject" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
-                  Subjek
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formState.subject}
-                  onChange={handleChange}
-                  placeholder="Saran, Laporan Bug, Tanya Fiqh"
-                  className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921]"
-                />
-              </div>
+            {/* Message */}
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="message" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
+                Pesan Anda *
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={4}
+                value={formState.message}
+                onChange={handleChange}
+                placeholder="Tuliskan masukan atau pesan Anda di sini secara detail..."
+                className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921] resize-none"
+              />
+            </div>
 
-              {/* Message */}
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="message" className="text-[10px] uppercase font-bold text-[#1E4632] tracking-wider px-1">
-                  Pesan Anda *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={4}
-                  value={formState.message}
-                  onChange={handleChange}
-                  placeholder="Tuliskan masukan atau pesan Anda di sini secara detail..."
-                  className="w-full bg-[#F7F6F0]/40 border border-[#1E4632]/10 hover:border-[#1E4632]/35 focus:border-[#C5A059] focus:bg-white rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-medium text-[#1B2921] resize-none"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 font-bold rounded-xl bg-[#C5A059] text-[#0F2D1D] hover:bg-[#8B6914] hover:text-white disabled:opacity-50 py-3 transition-all duration-200 text-sm shadow-sm cursor-pointer"
-              >
-                {loading ? 'Mengirim...' : (
-                  <>
-                    Kirim Umpan Balik
-                    <Send className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-            </form>
-          )}
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full mt-2 inline-flex items-center justify-center gap-2 font-bold rounded-xl bg-[#C5A059] text-[#0F2D1D] hover:bg-[#8B6914] hover:text-white disabled:opacity-50 py-3 transition-all duration-200 text-sm shadow-sm cursor-pointer"
+            >
+              {loading ? 'Mengirim...' : (
+                <>
+                  Kirim Umpan Balik
+                  <Send className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
       </div>
     </div>
