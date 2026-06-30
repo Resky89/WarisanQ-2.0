@@ -11,6 +11,7 @@ interface FlowNode {
     isBlocked?: boolean;
     blockedBy?: string;
     isDeceased?: boolean;
+    category?: string;
   };
   position: { x: number; y: number };
 }
@@ -19,12 +20,14 @@ interface FlowEdge {
   id: string;
   source: string;
   target: string;
+  sourceHandle?: string;
+  targetHandle?: string;
   type?: string;
   animated?: boolean;
   style?: React.CSSProperties;
 }
 
-// Pre-defined layout grid coordinates relative to Pewaris (300, 150)
+// Pre-defined layout grid coordinates relative to Pewaris (480, 300)
 const POSITION_MAP: Record<string, { x: number; y: number }> = {
   pewaris: { x: 480, y: 300 },
   
@@ -67,30 +70,63 @@ const POSITION_MAP: Record<string, { x: number; y: number }> = {
 };
 
 // Map input field key to human readable names & parent node for edge connection
-const WARIS_META: Record<string, { label: string; parent: string }> = {
-  suami: { label: 'Suami', parent: 'pewaris' },
-  istri: { label: 'Istri', parent: 'pewaris' },
-  anakLaki: { label: 'Anak Laki-laki', parent: 'pewaris' },
-  anakPerempuan: { label: 'Anak Perempuan', parent: 'pewaris' },
-  cucuLakiDariAnakLaki: { label: 'Cucu Laki-laki d/ Anak Laki', parent: 'anakLaki' },
-  cucuPerempuanDariAnakLaki: { label: 'Cucu Perempuan d/ Anak Laki', parent: 'anakLaki' },
-  ayah: { label: 'Ayah Kandung', parent: 'pewaris' },
-  ibu: { label: 'Ibu Kandung', parent: 'pewaris' },
-  kakekDariAyah: { label: 'Kakek (Ayah d/ Ayah)', parent: 'ayah' },
-  nenekDariIbu: { label: 'Nenek dari Ibu', parent: 'ibu' },
-  nenekDariAyah: { label: 'Nenek dari Ayah', parent: 'ayah' },
-  saudaraLakiKandung: { label: 'Saudara Laki Kandung', parent: 'pewaris' },
-  saudaraPerempuanKandung: { label: 'Saudara Perempuan Kandung', parent: 'pewaris' },
-  saudaraLakiSeAyah: { label: 'Saudara Laki Se-Ayah', parent: 'pewaris' },
-  saudaraPerempuanSeAyah: { label: 'Saudara Perempuan Se-Ayah', parent: 'pewaris' },
-  saudaraLakiSeIbu: { label: 'Saudara Laki Se-Ibu', parent: 'pewaris' },
-  saudaraPerempuanSeIbu: { label: 'Saudara Perempuan Se-Ibu', parent: 'pewaris' },
-  anakLakiSaudaraKandung: { label: 'Anak Laki Sdr Kandung', parent: 'pewaris' },
-  anakLakiSaudaraSeAyah: { label: 'Anak Laki Sdr Se-Ayah', parent: 'pewaris' },
-  pamanKandungAyah: { label: 'Paman Kandung Ayah', parent: 'pewaris' },
-  pamanSeAyah: { label: 'Paman Se-Ayah', parent: 'pewaris' },
-  anakLakiPamanKandung: { label: 'Anak Laki Paman Kandung', parent: 'pewaris' },
-  anakLakiPamanSeAyah: { label: 'Anak Laki Paman Se-Ayah', parent: 'pewaris' },
+const WARIS_META: Record<string, { label: string; parent: string; category: string }> = {
+  suami: { label: 'Suami', parent: 'pewaris', category: 'spouse' },
+  istri: { label: 'Istri', parent: 'pewaris', category: 'spouse' },
+  anakLaki: { label: 'Anak Laki-laki', parent: 'pewaris', category: 'descendant' },
+  anakPerempuan: { label: 'Anak Perempuan', parent: 'pewaris', category: 'descendant' },
+  cucuLakiDariAnakLaki: { label: 'Cucu Laki-laki d/ Anak Laki', parent: 'anakLaki', category: 'descendant' },
+  cucuPerempuanDariAnakLaki: { label: 'Cucu Perempuan d/ Anak Laki', parent: 'anakLaki', category: 'descendant' },
+  ayah: { label: 'Ayah Kandung', parent: 'pewaris', category: 'ancestor' },
+  ibu: { label: 'Ibu Kandung', parent: 'pewaris', category: 'ancestor' },
+  kakekDariAyah: { label: 'Kakek (Ayah dari Ayah)', parent: 'ayah', category: 'ancestor' },
+  nenekDariIbu: { label: 'Nenek dari Ibu', parent: 'ibu', category: 'ancestor' },
+  nenekDariAyah: { label: 'Nenek dari Ayah', parent: 'ayah', category: 'ancestor' },
+  
+  // Siblings chained horizontally from left to right (Pewaris is the central anchor x=480)
+  saudaraPerempuanKandung: { label: 'Saudara Perempuan Kandung', parent: 'pewaris', category: 'sibling' },
+  saudaraLakiKandung: { label: 'Saudara Laki-laki Kandung', parent: 'saudaraPerempuanKandung', category: 'sibling' },
+  saudaraLakiSeAyah: { label: 'Saudara Laki-laki Se-Ayah', parent: 'saudaraLakiKandung', category: 'sibling' },
+  saudaraPerempuanSeAyah: { label: 'Saudara Perempuan Se-Ayah', parent: 'saudaraLakiSeAyah', category: 'sibling' },
+  saudaraLakiSeIbu: { label: 'Saudara Laki-laki Se-Ibu', parent: 'pewaris', category: 'sibling' },
+  saudaraPerempuanSeIbu: { label: 'Saudara Perempuan Se-Ibu', parent: 'saudaraLakiSeIbu', category: 'sibling' },
+  
+  // Nephews (connected vertically below their parents)
+  anakLakiSaudaraKandung: { label: 'Anak Laki Saudara Kandung', parent: 'saudaraLakiKandung', category: 'sibling' },
+  anakLakiSaudaraSeAyah: { label: 'Anak Laki Saudara Se-Ayah', parent: 'saudaraLakiSeAyah', category: 'sibling' },
+  
+  // Uncles & Cousins (chained horizontally from Ayah x=600)
+  pamanKandungAyah: { label: 'Paman Kandung Ayah', parent: 'ayah', category: 'extended' },
+  pamanSeAyah: { label: 'Paman Se-Ayah', parent: 'pamanKandungAyah', category: 'extended' },
+  anakLakiPamanKandung: { label: 'Anak Laki Paman Kandung', parent: 'pamanSeAyah', category: 'extended' },
+  anakLakiPamanSeAyah: { label: 'Anak Laki Paman Se-Ayah', parent: 'anakLakiPamanKandung', category: 'extended' },
+};
+
+// Robust search terms for finding the recipient in the calculator response list
+const SEARCH_PATTERNS: Record<string, string[]> = {
+  suami: ['suami'],
+  istri: ['istri'],
+  anakLaki: ['anak laki-laki'],
+  anakPerempuan: ['anak perempuan'],
+  cucuLakiDariAnakLaki: ['cucu laki-laki'],
+  cucuPerempuanDariAnakLaki: ['cucu perempuan'],
+  ayah: ['ayah'],
+  ibu: ['ibu'],
+  kakekDariAyah: ['kakek (ayah dari ayah)', 'kakek'],
+  nenekDariIbu: ['nenek dari ibu', 'nenek (2 orang)'],
+  nenekDariAyah: ['nenek dari ayah', 'nenek (2 orang)'],
+  saudaraLakiKandung: ['saudara laki-laki kandung', 'saudara laki kandung'],
+  saudaraPerempuanKandung: ['saudara perempuan kandung'],
+  saudaraLakiSeAyah: ['saudara laki-laki se-ayah', 'saudara laki se-ayah'],
+  saudaraPerempuanSeAyah: ['saudara perempuan se-ayah'],
+  saudaraLakiSeIbu: ['saudara se-ibu', 'saudara laki-laki se-ibu'],
+  saudaraPerempuanSeIbu: ['saudara se-ibu', 'saudara perempuan se-ibu'],
+  anakLakiSaudaraKandung: ['anak laki saudara kandung', 'anak laki sdr kandung'],
+  anakLakiSaudaraSeAyah: ['anak laki saudara se-ayah', 'anak laki sdr se-ayah'],
+  pamanKandungAyah: ['paman kandung ayah'],
+  pamanSeAyah: ['paman se-ayah'],
+  anakLakiPamanKandung: ['anak laki paman kandung'],
+  anakLakiPamanSeAyah: ['anak laki paman se-ayah'],
 };
 
 export function buildFlowData(
@@ -100,7 +136,7 @@ export function buildFlowData(
   const nodes: FlowNode[] = [];
   const edges: FlowEdge[] = [];
 
-  // 1. Tambah Node Pewaris (Almarhum) di tengah
+  // 1. Add Deceased Pewaris Node
   nodes.push({
     id: 'pewaris',
     type: 'customHeir',
@@ -114,25 +150,18 @@ export function buildFlowData(
     position: POSITION_MAP.pewaris,
   });
 
-  // Helper untuk mencocokkan penerima dari API dengan input ahli waris
+  // Helper to match recipient by key and robust patterns
   const findPenerima = (key: string): PenerimaWarisan | undefined => {
-    // Normalisasi pencocokan nama
-    const labelLower = WARIS_META[key]?.label.toLowerCase();
-    if (!labelLower) return undefined;
+    const patterns = SEARCH_PATTERNS[key];
+    if (!patterns) return undefined;
 
     return penerimaList.find((p) => {
       const pNameLower = p.nama.toLowerCase();
-      return (
-        pNameLower.includes(labelLower) ||
-        (key === 'istri' && pNameLower.includes('istri')) ||
-        (key === 'suami' && pNameLower.includes('suami')) ||
-        (key === 'nenekDariIbu' && pNameLower.includes('nenek (2 orang)')) ||
-        (key === 'nenekDariAyah' && pNameLower.includes('nenek (2 orang)'))
-      );
+      return patterns.some(pattern => pNameLower.includes(pattern));
     });
   };
 
-  // Helper untuk menentukan siapa penghijab (yang memblokir)
+  // Helper to determine blocker (hijab)
   const getPenghijab = (key: string): string => {
     if (key.startsWith('cucu') && (ahliWarisInput.anakLaki ?? 0) > 0) {
       return 'Anak Laki-laki';
@@ -152,17 +181,34 @@ export function buildFlowData(
     return 'Kerabat lebih dekat';
   };
 
-  // 2. Evaluasi seluruh input ahli waris
-  Object.entries(ahliWarisInput).forEach(([key, count]) => {
-    if (!count || count <= 0) return; // Abaikan jika input 0 / tidak ada
-
-    const meta = WARIS_META[key];
-    if (!meta) return;
-
+  // Find all keys that are active in the calculation response (getting inheritance)
+  const activeHeirKeys = Object.keys(WARIS_META).filter((key) => {
+    const count = ahliWarisInput[key as keyof AhliWarisData] || 0;
     const p = findPenerima(key);
-    const isBlocked = !p; // Jika tidak ada di penerima waris, berarti terhalang (mahjub)
+    return count > 0 && !!p;
+  });
 
-    // Tambah Node
+  // Trace active paths upwards to Pewaris to make full lineage lines active/visible
+  const nodesOnActivePath = new Set<string>();
+  activeHeirKeys.forEach((key) => {
+    let currentKey = key;
+    while (currentKey && currentKey !== 'pewaris') {
+      nodesOnActivePath.add(currentKey);
+      const meta = WARIS_META[currentKey];
+      currentKey = meta ? meta.parent : '';
+    }
+  });
+
+  // 2. Evaluate all potential heirs to show complete lineage diagram structure
+  Object.keys(WARIS_META).forEach((key) => {
+    const count = ahliWarisInput[key as keyof AhliWarisData] || 0;
+    const meta = WARIS_META[key];
+    const p = findPenerima(key);
+    
+    // An heir is blocked (Mahjub) if they exist in the family inputs but didn't receive any portion
+    const isBlocked = count > 0 && !p;
+
+    // Add Node (Active, Blocked, or Absent)
     nodes.push({
       id: key,
       type: 'customHeir',
@@ -173,23 +219,51 @@ export function buildFlowData(
         count: count,
         isBlocked,
         blockedBy: isBlocked ? getPenghijab(key) : undefined,
+        category: meta.category,
       },
       position: POSITION_MAP[key] || { x: 300, y: 300 },
     });
 
-    // Tambah Edge (Hubungan)
+    // Add Edge connection to its natural parent node
     const parentId = meta.parent;
-    const isParentActive = parentId === 'pewaris' || (ahliWarisInput[parentId as keyof AhliWarisData] ?? 0) > 0;
+    let sourceHandle = 'bottom-source';
+    let targetHandle = 'top-target';
+
+    const sourcePos = POSITION_MAP[parentId];
+    const targetPos = POSITION_MAP[key];
+
+    // If source and target are at the same horizontal level (y-coordinates match), connect horizontally
+    if (sourcePos && targetPos && sourcePos.y === targetPos.y) {
+      if (targetPos.x < sourcePos.x) {
+        sourceHandle = 'left-source';
+        targetHandle = 'right-target';
+      } else {
+        sourceHandle = 'right-source';
+        targetHandle = 'left-target';
+      }
+    }
+
+    // Style the edges based on activity status
+    const isEdgeActive = nodesOnActivePath.has(key);
+    const isEdgeBlocked = count > 0 && isBlocked;
+
+    let edgeStyle: React.CSSProperties = { stroke: '#cbd5e1', strokeWidth: 1.5, opacity: 0.6 }; // Structural/inactive paths (visible slate-300)
+    
+    if (isEdgeActive) {
+      edgeStyle = { stroke: '#C5A059', strokeWidth: 2.5, opacity: 1 }; // Active connection path (solid gold)
+    } else if (isEdgeBlocked) {
+      edgeStyle = { stroke: '#dc2626', strokeDasharray: '4 4', strokeWidth: 1.5, opacity: 0.75 }; // Blocked relationship (dashed red)
+    }
 
     edges.push({
       id: `edge-${parentId}-${key}`,
-      source: isParentActive ? parentId : 'pewaris',
+      source: parentId,
       target: key,
+      sourceHandle,
+      targetHandle,
       type: 'smoothstep',
-      animated: !isBlocked,
-      style: isBlocked
-        ? { stroke: '#dc2626', strokeDasharray: '4 4', opacity: 0.4 } // Merah putus-putus
-        : { stroke: '#C5A059', strokeWidth: 2 }, // Emas solid tebal
+      animated: isEdgeActive,
+      style: edgeStyle,
     });
   });
 

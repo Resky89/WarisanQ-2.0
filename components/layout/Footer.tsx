@@ -84,11 +84,14 @@ export default function Footer() {
             <p className="text-xs font-medium leading-relaxed text-[#F0EDD8]">
               Kalkulator waris Islami syar'i untuk kemudahan dan keadilan perhitungan warisan (mawaris) berdasarkan fiqh Mazhab Syafi'i dan Kompilasi Hukum Islam (KHI) di Indonesia.
             </p>
+            <div className="text-[10px] font-bold text-[#C5A059] mt-1 tracking-wider uppercase">
+              ۞ Sesuai Syariat • Adil • Transparan ۞
+            </div>
           </div>
 
-          {/* Column 2: Fitur Utama */}
+          {/* Column 2: Navigasi */}
           <div className="flex flex-col gap-4 footer-animate">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Fitur Utama</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Navigasi</p>
             <ul className="flex flex-col gap-2.5 text-xs font-semibold">
               <li>
                 <Link href="/kalkulator-waris" className="hover:text-[#C5A059] transition-colors">
@@ -105,13 +108,6 @@ export default function Footer() {
                   Dasar Hukum
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Navigasi Beranda */}
-          <div className="flex flex-col gap-4 footer-animate">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Navigasi</p>
-            <ul className="flex flex-col gap-2.5 text-xs font-semibold">
               <li>
                 <Link href="/#layanan" className="hover:text-[#C5A059] transition-colors">
                   Layanan
@@ -130,15 +126,48 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Kredensial & Kontak */}
+          {/* Column 3: Tentang & Bantuan */}
           <div className="flex flex-col gap-4 footer-animate">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Mengenai Kami</p>
-            <p className="text-xs leading-relaxed text-[#F0EDD8] font-medium">
-              WarisanQ 2.0 dikembangkan untuk memberikan pemahaman mawaris secara transparan, adil, dan ramah pengguna di Indonesia.
-            </p>
-            <div className="text-xs font-bold text-[#C5A059] mt-1">
-              ۞ Sesuai Syariat • Adil • Transparan ۞
-            </div>
+            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Tentang & Bantuan</p>
+            <ul className="flex flex-col gap-2.5 text-xs font-semibold">
+              <li>
+                <Link href="/about" className="hover:text-[#C5A059] transition-colors">
+                  Tentang Kami
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#C5A059] transition-colors">
+                  Hubungi Kami
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-[#C5A059] transition-colors">
+                  FAQ & Istilah
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Legal & Dokumen */}
+          <div className="flex flex-col gap-4 footer-animate">
+            <p className="text-sm font-bold uppercase tracking-wider text-[#C5A059]">Legal & Dokumen</p>
+            <ul className="flex flex-col gap-2.5 text-xs font-semibold">
+              <li>
+                <Link href="/privacy-policy" className="hover:text-[#C5A059] transition-colors">
+                  Kebijakan Privasi
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-of-service" className="hover:text-[#C5A059] transition-colors">
+                  Syarat & Ketentuan
+                </Link>
+              </li>
+              <li>
+                <Link href="/disclaimer" className="hover:text-[#C5A059] transition-colors">
+                  Disclaimer
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 

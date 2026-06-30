@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { ReactFlow, Background, Controls, MiniMap, NodeTypes } from '@xyflow/react';
+import { ReactFlow, Background, Controls, NodeTypes } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import CustomHeirNode from './CustomHeirNode';
 import type { PenerimaWarisan, AhliWarisData } from '@/app/lib/faraidh/types';
@@ -45,13 +45,6 @@ export const HeirsFlowDiagram: React.FC<HeirsFlowDiagramProps> = ({
       >
         <Background gap={16} size={1} color="#e4e4e7" />
         <Controls showInteractive={false} className="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm" />
-        <MiniMap
-          nodeStrokeWidth={3}
-          zoomable
-          pannable
-          maskColor="rgba(240, 240, 240, 0.6)"
-          className="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm hidden sm:block"
-        />
       </ReactFlow>
     </div>
   );
