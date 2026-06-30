@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://warisanq.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://warisanq.web.id'),
   title: {
     default: "WarisanQ - Kalkulator Waris Islam Sesuai Syariat",
     template: "%s | WarisanQ",
@@ -31,15 +31,32 @@ export const metadata: Metadata = {
     siteName: "WarisanQ",
     locale: "id_ID",
     type: "website",
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'WarisanQ - Kalkulator Waris Islam Sesuai Syariat',
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "WarisanQ - Kalkulator Waris Islam",
     description: "Kalkulator pembagian harta warisan sesuai syariat Islam (Faraidh).",
+    images: ['/opengraph-image'],
   },
   icons: {
-    icon: "/Logo-WQ.svg",
-    apple: "/Logo-WQ.svg",
+    icon: [
+      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/Logo-WQ.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+    other: [
+      { rel: 'android-chrome', url: '/android-chrome-192.png', sizes: '192x192' },
+      { rel: 'android-chrome', url: '/android-chrome-512.png', sizes: '512x512' },
+    ],
   },
 };
 
