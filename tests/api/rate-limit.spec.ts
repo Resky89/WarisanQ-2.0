@@ -18,6 +18,7 @@ test.describe.configure({ mode: 'serial' });
 
 test.describe('Rate Limit @rate-limit', () => {
   test('harus mengembalikan 429 setelah melebihi 10 request per menit', async ({ request }) => {
+    // Arrange
     const payload = {
       data: {
         harta: { totalHarta: 100_000_000, hutang: 0, biayaPemakaman: 0, wasiat: 0 },
@@ -30,6 +31,7 @@ test.describe('Rate Limit @rate-limit', () => {
 
     // Rate limit default: 10 req / 60 detik
     // Kirim 15 request berturut-turut untuk memastikan melewati batas
+    // Assert
     for (let i = 0; i < 15; i++) {
       const response = await request.post('/api/faraidh', payload);
       lastStatus = response.status();
@@ -57,6 +59,7 @@ test.describe('Rate Limit @rate-limit', () => {
   });
 
   test('response 429 harus memiliki struktur error yang benar', async ({ request }) => {
+    // Arrange
     const payload = {
       data: {
         harta: { totalHarta: 50_000_000, hutang: 0, biayaPemakaman: 0, wasiat: 0 },
@@ -66,6 +69,7 @@ test.describe('Rate Limit @rate-limit', () => {
 
     // Flood request untuk memastikan mencapai rate limit
     let rateLimitResponse = null;
+    // Act
     for (let i = 0; i < 15; i++) {
       const response = await request.post('/api/faraidh', payload);
       if (response.status() === 429) {
@@ -80,6 +84,7 @@ test.describe('Rate Limit @rate-limit', () => {
     }
 
     // Validasi struktur response 429
+    // Assert
     expect(rateLimitResponse.status()).toBe(429);
     const body = await rateLimitResponse.json();
     expect(body).toHaveProperty('error');

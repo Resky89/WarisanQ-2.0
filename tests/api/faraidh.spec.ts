@@ -15,12 +15,15 @@ const baseHarta = (totalHarta: number) => ({
 // ============================================================
 test.describe('Validasi Input', () => {
   test('harus error 400 jika totalHarta = 0', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: { totalHarta: 0, hutang: 0, biayaPemakaman: 0, wasiat: 0 },
         ahliWaris: { suami: 1 },
       },
     });
+    // Assert
     expect(response.status()).toBe(400);
     const body = await response.json();
     expect(body.success).toBe(false);
@@ -28,25 +31,33 @@ test.describe('Validasi Input', () => {
   });
 
   test('harus error 400 jika request body kosong / bukan object', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: null,
     });
+    // Assert
     expect(response.status()).toBe(400);
     const body = await response.json();
     expect(body.success).toBe(false);
   });
 
   test('harus berhasil jika ahliWaris tidak dikirim (default 0 semua)', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(100_000_000),
       },
     });
     const body = await response.json();
+    // Assert
     expect(typeof body).toBe('object');
   });
 
   test('harus error 400 jika hutang melebihi totalHarta', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: {
@@ -58,12 +69,15 @@ test.describe('Validasi Input', () => {
         ahliWaris: { suami: 1 },
       },
     });
+    // Assert
     expect(response.status()).toBe(400);
     const body = await response.json();
     expect(body.success).toBe(false);
   });
 
   test('harus error 400 jika wasiat melebihi 1/3 harta bersih', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: {
@@ -75,6 +89,7 @@ test.describe('Validasi Input', () => {
         ahliWaris: { ibu: 1, anakLaki: 1 },
       },
     });
+    // Assert
     expect(response.status()).toBe(400);
     const body = await response.json();
     expect(body.success).toBe(false);
@@ -86,6 +101,8 @@ test.describe('Validasi Input', () => {
 // ============================================================
 test.describe('Struktur Response', () => {
   test('response harus memiliki struktur data yang lengkap', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(120_000_000),
@@ -93,6 +110,7 @@ test.describe('Struktur Response', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
 
@@ -128,6 +146,8 @@ test.describe('Struktur Response', () => {
   });
 
   test('setiap penerima harus memiliki field yang diperlukan', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(120_000_000),
@@ -135,6 +155,7 @@ test.describe('Struktur Response', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const penerima: unknown[] = body.data.distribusi.penerima;
@@ -152,6 +173,8 @@ test.describe('Struktur Response', () => {
   });
 
   test('Content-Type response harus application/json', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(100_000_000),
@@ -159,6 +182,7 @@ test.describe('Struktur Response', () => {
       },
     });
     const contentType = response.headers()['content-type'];
+    // Assert
     expect(contentType).toContain('application/json');
   });
 });
@@ -168,6 +192,8 @@ test.describe('Struktur Response', () => {
 // ============================================================
 test.describe('Kasus Normal', () => {
   test('Suami + Anak Laki: suami dapat 1/4, anak laki asabah', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(120_000_000),
@@ -175,6 +201,7 @@ test.describe('Kasus Normal', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { data } = body;
@@ -192,6 +219,8 @@ test.describe('Kasus Normal', () => {
   // Untuk menguji istri mendapat 1/8 tanpa Radd, gunakan combo dengan anak laki
   // (asabah menyerap sisa sehingga tidak ada Radd).
   test('Istri + Anak Laki: istri dapat 1/8 (ada asabah, tidak ada Radd)', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(80_000_000),
@@ -199,6 +228,7 @@ test.describe('Kasus Normal', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { data } = body;
@@ -216,6 +246,8 @@ test.describe('Kasus Normal', () => {
   });
 
   test('totalTerdistribusi = totalFaraidh + totalAshobah', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(60_000_000),
@@ -223,6 +255,7 @@ test.describe('Kasus Normal', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { ringkasan } = body.data;
@@ -233,6 +266,8 @@ test.describe('Kasus Normal', () => {
   });
 
   test('tersisa = hartaBersih - totalTerdistribusi', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(100_000_000),
@@ -240,6 +275,7 @@ test.describe('Kasus Normal', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { harta, ringkasan } = body.data;
@@ -254,6 +290,8 @@ test.describe('Kasus Normal', () => {
 // ============================================================
 test.describe('Kasus Umariyatain (Suami + Ibu + Ayah)', () => {
   test('kasusKhusus null, ringkasan benar, totalAhliWaris = 3', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(120_000_000),
@@ -261,6 +299,7 @@ test.describe('Kasus Umariyatain (Suami + Ibu + Ayah)', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     expect(body.success).toBe(true);
@@ -272,6 +311,8 @@ test.describe('Kasus Umariyatain (Suami + Ibu + Ayah)', () => {
   });
 
   test('Umariyatain (istri): ibu dapat 1/3 sisa = 30jt dari 120jt', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(120_000_000),
@@ -279,6 +320,7 @@ test.describe('Kasus Umariyatain (Suami + Ibu + Ayah)', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     expect(body.data.distribusi.kasusKhusus).toBeNull();
@@ -296,6 +338,8 @@ test.describe('Kasus Umariyatain (Suami + Ibu + Ayah)', () => {
 // ============================================================
 test.describe('Kasus Aul (total bagian > 1)', () => {
   test('harus menetapkan kasusKhusus = "aul" dan nilaiAul > 0', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(130_000_000),
@@ -303,6 +347,7 @@ test.describe('Kasus Aul (total bagian > 1)', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     expect(body.data.distribusi.kasusKhusus).toBe('aul');
@@ -310,6 +355,8 @@ test.describe('Kasus Aul (total bagian > 1)', () => {
   });
 
   test('pada Aul: tersisa = 0 dan totalTerdistribusi = hartaBersih', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(130_000_000),
@@ -317,6 +364,7 @@ test.describe('Kasus Aul (total bagian > 1)', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { harta, ringkasan } = body.data;
@@ -331,6 +379,8 @@ test.describe('Kasus Aul (total bagian > 1)', () => {
 // ============================================================
 test.describe('Kasus Radd (sisa dikembalikan ke ahli waris)', () => {
   test('harus menetapkan kasusKhusus = "radd" dan nilaiRadd > 0', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(60_000_000),
@@ -338,6 +388,7 @@ test.describe('Kasus Radd (sisa dikembalikan ke ahli waris)', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     expect(body.data.distribusi.kasusKhusus).toBe('radd');
@@ -345,6 +396,8 @@ test.describe('Kasus Radd (sisa dikembalikan ke ahli waris)', () => {
   });
 
   test('pada Radd: tersisa = 0 dan totalTerdistribusi = hartaBersih', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(60_000_000),
@@ -352,6 +405,7 @@ test.describe('Kasus Radd (sisa dikembalikan ke ahli waris)', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { harta, ringkasan } = body.data;
@@ -366,6 +420,8 @@ test.describe('Kasus Radd (sisa dikembalikan ke ahli waris)', () => {
 // ============================================================
 test.describe('Kasus Akdariyah (Suami + Ibu + Kakek + 1 Saudari Kandung)', () => {
   test('totalTerdistribusi = hartaBersih, totalAhliWaris = 4', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(270_000_000),
@@ -378,6 +434,7 @@ test.describe('Kasus Akdariyah (Suami + Ibu + Kakek + 1 Saudari Kandung)', () =>
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     expect(body.success).toBe(true);
@@ -393,11 +450,13 @@ test.describe('Kasus Akdariyah (Suami + Ibu + Kakek + 1 Saudari Kandung)', () =>
 // ============================================================
 test.describe('Kalkulasi Harta Bersih', () => {
   test('hartaBersih = totalHarta - hutang - biayaPemakaman - wasiat', async ({ request }) => {
+    // Arrange
     const totalHarta = 200_000_000;
     const hutang = 20_000_000;
     const biayaPemakaman = 5_000_000;
     const wasiat = 10_000_000;
 
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: { totalHarta, hutang, biayaPemakaman, wasiat },
@@ -405,6 +464,7 @@ test.describe('Kalkulasi Harta Bersih', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { harta } = body.data;
@@ -413,6 +473,7 @@ test.describe('Kalkulasi Harta Bersih', () => {
   });
 
   test('nilai harta di-echo kembali sesuai input', async ({ request }) => {
+    // Arrange
     const inputHarta = {
       totalHarta: 150_000_000,
       hutang: 0,
@@ -420,10 +481,12 @@ test.describe('Kalkulasi Harta Bersih', () => {
       wasiat: 0,
     };
 
+    // Act
     const response = await request.post('/api/faraidh', {
       data: { harta: inputHarta, ahliWaris: { suami: 1 } },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { harta } = body.data;
@@ -442,6 +505,8 @@ test.describe('Kasus Asabah', () => {
   test('anak laki-laki sendirian mendapat seluruh harta (asabah bi nafsihi)', async ({
     request,
   }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(100_000_000),
@@ -449,6 +514,7 @@ test.describe('Kasus Asabah', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { distribusi, ringkasan } = body.data;
@@ -464,6 +530,8 @@ test.describe('Kasus Asabah', () => {
   });
 
   test("anak laki + anak perempuan: rasio 2:1 (asabah ma'a ghairihi)", async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(90_000_000),
@@ -471,6 +539,7 @@ test.describe('Kasus Asabah', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const { distribusi } = body.data;
@@ -489,6 +558,8 @@ test.describe('Kasus Asabah', () => {
   });
 
   test('penerima diurutkan dari bagian terbesar ke terkecil', async ({ request }) => {
+    // Arrange
+    // Act
     const response = await request.post('/api/faraidh', {
       data: {
         harta: baseHarta(120_000_000),
@@ -496,6 +567,7 @@ test.describe('Kasus Asabah', () => {
       },
     });
 
+    // Assert
     expect(response.ok()).toBeTruthy();
     const body = await response.json();
     const penerima: { totalBagian: number }[] = body.data.distribusi.penerima;
