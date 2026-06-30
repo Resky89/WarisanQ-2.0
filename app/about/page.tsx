@@ -67,10 +67,10 @@ export default function AboutPage() {
         </h2>
         <div className="flex flex-col gap-4 text-zinc-600 text-sm md:text-base font-medium leading-relaxed">
           <p>
-            Pembagian harta warisan dalam Islam (ilmu Faraidh) merupakan salah satu syariat yang wajib ditegakkan untuk menjaga keadilan ekonomi keluarga. Namun, keterbatasan literasi serta rumitnya variasi hukum (seperti *Aul*, *Radd*, dan penggolongan ahli waris) sering kali menjadi kendala dalam pelaksanaannya.
+            WarisanQ lahir dari keprihatinan kami terhadap rumitnya pembagian harta waris secara syariah secara mandiri. Meskipun hukum Faraidh adalah ketetapan penting dalam Islam untuk menjaga keadilan ekonomi keluarga, pada praktiknya banyak orang merasa kesulitan karena variasi perhitungan yang kompleks, seperti kondisi <em>Aul</em>, <em>Radd</em>, atau penentuan halangan waris (hijab).
           </p>
           <p>
-            Terinspirasi dari kebutuhan tersebut, kami berdua berinisiatif membangun **WarisanQ 2.0**—sebuah kalkulator waris syariah pintar yang menyederhanakan perhitungan faraidh berdasarkan Mazhab Syafi'i dan Kompilasi Hukum Islam (KHI) di Indonesia, lengkap dengan visualisasi diagram pembagian agar transparan bagi seluruh anggota keluarga.
+            Dari kegelisahan tersebut, kami berdua tergerak untuk membuat kalkulator <strong>WarisanQ 2.0</strong>. Proyek ini kami bangun secara mandiri untuk mempermudah siapa saja menghitung porsi waris sesuai ketentuan Mazhab Syafi&apos;i dan Kompilasi Hukum Islam (KHI) secara cepat, transparan, dan dilengkapi visualisasi diagram silsilah yang mudah dipahami keluarga.
           </p>
         </div>
       </div>

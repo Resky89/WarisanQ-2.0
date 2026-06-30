@@ -159,7 +159,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/terms-of-service" className="hover:text-[#C5A059] transition-colors">
-                  Syarat & Ketentuan
+                  Ketentuan Layanan
                 </Link>
               </li>
               <li>
