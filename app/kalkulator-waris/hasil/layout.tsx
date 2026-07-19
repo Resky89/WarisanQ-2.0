@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     index: false,
     follow: false,
   },
+  alternates: {
+    canonical: '/kalkulator-waris/hasil',
+  }
 };
 
 export default function HasilLayout({

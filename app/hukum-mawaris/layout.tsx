@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Dasar Hukum Mawaris - WarisanQ",
     description: "Dasar hukum pembagian waris syariah dan KHI di Indonesia.",
     url: "/hukum-mawaris",
+  },
+  alternates: {
+    canonical: '/hukum-mawaris',
   }
 };
 

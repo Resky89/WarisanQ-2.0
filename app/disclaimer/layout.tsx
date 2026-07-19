@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Disclaimer & Sanggahan Hukum - WarisanQ",
     description: "Sanggahan hukum penggunaan aplikasi kalkulator waris Islam WarisanQ.",
     url: "/disclaimer",
+  },
+  alternates: {
+    canonical: '/disclaimer',
   }
 };
 

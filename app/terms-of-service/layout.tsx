@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Ketentuan Layanan - WarisanQ",
     description: "Syarat dan ketentuan penggunaan platform perhitungan warisan Islam online WarisanQ.",
     url: "/terms-of-service",
+  },
+  alternates: {
+    canonical: '/terms-of-service',
   }
 };
 
