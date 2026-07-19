@@ -276,6 +276,16 @@ export default function HukumMawarisPage() {
         </p>
       </div>
 
+      {/* Paragraf GEO-Optimized (134 Kata) */}
+      <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-6 md:p-8 mb-8 text-zinc-700 text-sm leading-relaxed shadow-sm font-medium">
+        <p className="mb-2">
+          <strong className="text-[#1E4632]">Hukum mawaris</strong> atau ilmu faraidh merujuk pada ketentuan syariat Islam yang mengatur pembagian harta peninggalan (tirkah) seorang Muslim setelah wafat kepada ahli waris yang berhak. Di Indonesia, dasar hukum waris Islam diatur melalui kodifikasi hukum nasional dalam Kompilasi Hukum Islam (KHI) berdasarkan Instruksi Presiden (Inpres) Nomor 1 Tahun 1991. Tujuan utama dari hukum kewarisan ini adalah menegakkan keadilan, mencegah sengketa keluarga, serta menjamin hak-hak seluruh ahli waris baik laki-laki maupun perempuan secara proporsional sesuai ketentuan Al-Qur'an dan Sunnah. Nash Al-Qur'an secara terperinci (tauqifi) menetapkan porsi mutlak (dzawil furud) seperti setengah, seperempat, sepertiga, dua pertiga, seperenam, dan seperdelapan. Sinergi antara Fiqh Mazhab Syafi'i sebagai fondasi hukum Islam tradisional dan KHI sebagai regulasi positif di Indonesia menjadi landasan utama operasional aplikasi kalkulator ahli waris <strong className="text-[#1E4632]">WarisanQ</strong> untuk menghasilkan perhitungan yang sah, akurat, dan dapat dipertanggungjawabkan secara syar'i.
+        </p>
+        <div className="text-[10px] text-[#C5A059] mt-3 font-bold uppercase tracking-wider">
+          Penulis: WarisanQ Team • Terakhir Diperbarui: 19 Juli 2026
+        </div>
+      </div>
+
       <Tabs tabs={tabs} defaultTabId="dalil" />
     </div>
   );

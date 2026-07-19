@@ -15,5 +15,29 @@ export default function KalkulatorLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const calculatorSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kalkulator Waris Islam WarisanQ",
+    "url": "https://warisanq.web.id/kalkulator-waris",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires HTML5 and JavaScript",
+    "description": "Kalkulator pintar untuk menghitung pembagian harta warisan syariah secara akurat berdasarkan hukum Faraidh Mazhab Syafi'i dan Kompilasi Hukum Islam (KHI) di Indonesia.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    }
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorSchema) }}
+      />
+      {children}
+    </>
+  );
 }
