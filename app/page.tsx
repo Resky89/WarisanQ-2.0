@@ -11,6 +11,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export default function Home() {
   const [timelineTab, setTimelineTab] = useState<'pra' | 'awal'>('pra');
   const heroRef = useRef<HTMLDivElement>(null);
+  const mockupRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const diagramRef = useRef<HTMLDivElement>(null);
@@ -20,7 +21,7 @@ export default function Home() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Hero Stagger Entry Animation (on mount)
+    // 1. Hero Left Column Stagger Entry (on mount)
     if (heroRef.current) {
       const elements = heroRef.current.children;
       gsap.set(elements, { y: 24, opacity: 0 });
@@ -32,6 +33,21 @@ export default function Home() {
         ease: 'power2.out',
         delay: 0.1,
       });
+    }
+
+    // 1b. Hero Right Column (Mockup Card) Stagger/Scale Entry (on mount)
+    if (mockupRef.current) {
+      gsap.fromTo(mockupRef.current,
+        { y: 35, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1,
+          ease: 'power2.out',
+          delay: 0.45,
+        }
+      );
     }
 
     // 2. Section Headers entry animation on scroll (Layanan, Sejarah, Diagram)
@@ -105,30 +121,118 @@ export default function Home() {
   return (
     <div className="flex-1 w-full bg-[#F7F6F0] text-[#1B2921] relative overflow-hidden">
       {/* 1. Hero Section */}
-      <section id="hero" className="relative overflow-hidden bg-[#1E4632] text-white min-h-screen flex flex-col justify-center pt-24 pb-16 px-6">
+      <section id="hero" className="relative overflow-hidden bg-[#1E4632] text-white min-h-screen flex flex-col justify-center pt-28 pb-16 px-6 lg:px-12">
         {/* Subtle geometric gold grid ornament and radial glow in background */}
         <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#C5A059_1.5px,transparent_1.5px)] [background-size:32px_32px]"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.15),transparent_75%)] pointer-events-none"></div>
         
-        <div ref={heroRef} className="max-w-4xl mx-auto text-center flex flex-col items-center gap-6 relative z-10">
-          <span className="px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/25 text-[#C5A059] text-xs font-black uppercase tracking-widest select-none shadow-[0_0_15px_rgba(197,160,89,0.1)]">
-            ۞ KALKULATOR WARIS SYARIAH ۞
-          </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Pembagian Harta Adil <br className="hidden sm:inline" />
-            Sesuai <span className="text-[#C5A059] relative">Hukum Syariat</span>
-          </h1>
-          <p className="text-[#F7F6F0]/80 text-base md:text-lg font-medium max-w-2xl leading-relaxed">
-            Hitung porsi waris keluarga Anda secara mudah, akurat, dan transparan berdasarkan Mazhab Syafi'i. Dilengkapi diagram silsilah interaktif serta landasan hukum nasional KHI.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
-            <Link href="/kalkulator-waris" className="w-full sm:w-auto inline-flex items-center justify-center font-semibold rounded-xl bg-[#C5A059] text-[#0F2D1D] hover:bg-[#8B6914] hover:text-white shadow-sm px-6 py-3 text-lg transition-all duration-200 active:scale-98 gap-2 group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#8B6914]">
-              Mulai Hitung Waris
-              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
-            </Link>
-            <Link href="/mawaris" className="w-full sm:w-auto inline-flex items-center justify-center font-semibold rounded-xl border border-[#F7F6F0]/25 text-[#F7F6F0] bg-transparent hover:bg-[#F7F6F0]/10 shadow-sm px-6 py-3 text-lg transition-all duration-200 active:scale-98 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#F7F6F0]">
-              Pelajari Ilmu Faraidh
-            </Link>
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+          {/* Kolom Kiri: Redaksional & CTA */}
+          <div ref={heroRef} className="lg:col-span-7 flex flex-col items-start text-left gap-6 w-full">
+            <span className="px-4 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/25 text-[#C5A059] text-xs font-black uppercase tracking-widest select-none shadow-[0_0_15px_rgba(197,160,89,0.1)]">
+              ۞ KALKULATOR FARAIDH & KHI ۞
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              Pembagian Harta Adil <br />
+              Sesuai <span className="text-[#C5A059] relative">Hukum Syariat</span>
+            </h1>
+            <p className="text-[#F7F6F0]/80 text-base md:text-lg font-medium max-w-xl leading-relaxed">
+              Simulasikan porsi ahli waris secara transparan berdasarkan Mazhab Syafi'i dan Kompilasi Hukum Islam (KHI). Dapatkan perhitungan akurat tirkah serta visualisasi bagan silsilah otomatis.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 mt-2 w-full sm:w-auto">
+              <Link href="/kalkulator-waris" className="w-full sm:w-auto inline-flex items-center justify-center font-bold rounded-xl bg-[#C5A059] text-[#0F2D1D] hover:bg-[#8B6914] hover:text-white shadow-sm px-6 py-3.5 text-base transition-all duration-200 active:scale-98 gap-2 group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#8B6914]">
+                Mulai Hitung Waris
+                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
+              </Link>
+              <Link href="/mawaris" className="w-full sm:w-auto inline-flex items-center justify-center font-bold rounded-xl border border-[#F7F6F0]/25 text-[#F7F6F0] bg-transparent hover:bg-[#F7F6F0]/10 shadow-sm px-6 py-3.5 text-base transition-all duration-200 active:scale-98 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#F7F6F0]">
+                Pelajari Ilmu Faraidh
+              </Link>
+            </div>
+          </div>
+
+          {/* Kolom Kanan: Interactive Calculator Mockup Card (Anti-AI Slop) */}
+          <div ref={mockupRef} className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+            <div className="bg-white text-[#1B2921] border border-zinc-100 rounded-[2rem] p-6 shadow-2xl w-full max-w-[420px] relative overflow-hidden select-none hover:border-[#C5A059]/40 transition-colors duration-300">
+              {/* Card top ornament */}
+              <div className="absolute top-0 right-0 h-24 w-24 bg-gradient-to-bl from-[#C5A059]/10 to-transparent rounded-bl-full pointer-events-none"></div>
+              
+              {/* Header */}
+              <div className="flex justify-between items-start mb-5 border-b border-zinc-100 pb-4">
+                <div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1E4632]/5 text-[#1E4632] text-[10px] font-black uppercase tracking-wider">
+                    Simulasi Kasus
+                  </span>
+                  <h3 className="text-lg font-black text-[#1E4632] mt-1.5 leading-tight">Perhitungan Faraidh</h3>
+                </div>
+                <div className="text-[20px] text-[#C5A059] font-serif">۞</div>
+              </div>
+
+              {/* Tirkah clean box */}
+              <div className="bg-[#F7F6F0] border border-[#1E4632]/5 rounded-2xl p-4 mb-5 flex flex-col gap-1">
+                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Harta Bersih (Tirkah)</span>
+                <span className="text-2xl font-black text-[#1E4632] tracking-tight">Rp 120.000.000</span>
+                <span className="text-[9px] font-semibold text-zinc-400 leading-none mt-1">
+                  Ahli Waris: Istri, Ibu, & 2 Anak Laki-Laki
+                </span>
+              </div>
+
+              {/* Portions breakdown */}
+              <div className="flex flex-col gap-4">
+                {/* Istri */}
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex justify-between text-xs font-bold text-zinc-700">
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#C5A059]"></span>
+                      Istri (Dzawil Furud)
+                    </span>
+                    <span>1/8 (12.5%)</span>
+                  </div>
+                  <div className="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
+                    <div className="bg-[#C5A059] h-full rounded-full" style={{ width: '12.5%' }}></div>
+                  </div>
+                  <span className="text-xs font-extrabold text-[#1E4632] text-right mt-0.5">Rp 15.000.000</span>
+                </div>
+
+                {/* Ibu */}
+                <div className="flex flex-col gap-1.5 border-t border-zinc-50 pt-3">
+                  <div className="flex justify-between text-xs font-bold text-zinc-700">
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#C5A059]"></span>
+                      Ibu (Dzawil Furud)
+                    </span>
+                    <span>1/6 (16.67%)</span>
+                  </div>
+                  <div className="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
+                    <div className="bg-[#C5A059] h-full rounded-full" style={{ width: '16.67%' }}></div>
+                  </div>
+                  <span className="text-xs font-extrabold text-[#1E4632] text-right mt-0.5">Rp 20.000.000</span>
+                </div>
+
+                {/* 2 Anak Laki-laki */}
+                <div className="flex flex-col gap-1.5 border-t border-zinc-50 pt-3">
+                  <div className="flex justify-between text-xs font-bold text-zinc-700">
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#1E4632]"></span>
+                      2 Anak Laki-Laki (Ashabah)
+                    </span>
+                    <span>Sisa (70.83%)</span>
+                  </div>
+                  <div className="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
+                    <div className="bg-[#1E4632] h-full rounded-full" style={{ width: '70.83%' }}></div>
+                  </div>
+                  <div className="flex justify-between items-center mt-0.5">
+                    <span className="text-[9px] font-semibold text-zinc-400">Rp 42.500.000 / anak</span>
+                    <span className="text-xs font-extrabold text-[#1E4632]">Rp 85.000.000</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card Footer info */}
+              <div className="mt-6 border-t border-zinc-100 pt-4 flex justify-between items-center text-[9px] font-extrabold text-zinc-400 uppercase tracking-widest">
+                <span>Rujukan: KHI & Syariat</span>
+                <span className="text-[#1E4632]">Kalkulasi Sah ✓</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
