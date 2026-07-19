@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Pertanyaan Umum (FAQ) & Istilah Faraidh - WarisanQ",
     description: "Pertanyaan umum seputar pembagian waris Islam (faraidh), penjelasan Ashabah, Dzawil Furud, Hijab Mahjub, serta cara kerja kalkulator waris.",
     url: "/faq",
+  },
+  alternates: {
+    canonical: '/faq',
   }
 };
 

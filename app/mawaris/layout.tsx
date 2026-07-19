@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Penjelasan Mawaris (Fiqh) - WarisanQ",
     description: "Pelajari konsep dan tata cara pembagian waris Islami.",
     url: "/mawaris",
+  },
+  alternates: {
+    canonical: '/mawaris',
   }
 };
 

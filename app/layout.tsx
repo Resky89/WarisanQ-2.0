@@ -22,8 +22,11 @@ export const metadata: Metadata = {
     template: "%s | WarisanQ",
   },
   description: "Aplikasi kalkulator waris syariah online berdasarkan hukum waris Islam (faraidh) dan Kompilasi Hukum Islam (KHI) Indonesia. Hitung warisan dengan mudah dan akurat.",
-  keywords: ["kalkulator waris", "faraidh", "warisan islam", "pembagian harta warisan", "hukum waris islam", "khi", "warisanq", "kalkulator faraidh"],
-  authors: [{ name: "WarisanQ Team" }],
+  keywords: ["kalkulator waris", "faraidh", "warisan islam","warisan", "pembagian harta warisan", "hukum waris islam", "khi", "warisanq", "kalkulator faraidh", "WarisanQ", "Mawaris", "Kalkulator Warisan"],
+  authors: [
+    { name: "Muhammad Resky Prabowo Sutejo", url: "https://reskyprabowo.my.id" },
+    { name: "Fauzan Taslim Hidayat", url: "https://fauzantaslim.my.id" }
+  ],
   openGraph: {
     title: "WarisanQ - Kalkulator Waris Islam",
     description: "Hitung pembagian harta warisan sesuai syariat Islam (faraidh) dengan mudah, cepat, dan akurat.",
@@ -57,6 +60,9 @@ export const metadata: Metadata = {
       { rel: 'android-chrome', url: '/android-chrome-192.png', sizes: '192x192' },
       { rel: 'android-chrome', url: '/android-chrome-512.png', sizes: '512x512' },
     ],
+  },
+  alternates: {
+    canonical: '/',
   },
 };
 

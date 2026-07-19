@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Kalkulator Waris (Faraidh) - WarisanQ",
     description: "Hitung pembagian warisan keluarga Anda berdasarkan hukum faraidh.",
     url: "/kalkulator-waris",
+  },
+  alternates: {
+    canonical: '/kalkulator-waris',
   }
 };
 

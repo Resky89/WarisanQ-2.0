@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Kebijakan Privasi - WarisanQ",
     description: "Kebijakan privasi data pengguna aplikasi kalkulator waris syariah WarisanQ.",
     url: "/privacy-policy",
+  },
+  alternates: {
+    canonical: '/privacy-policy',
   }
 };
 

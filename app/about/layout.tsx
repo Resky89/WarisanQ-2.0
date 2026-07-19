@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Tentang Kami - WarisanQ",
     description: "Kenali tim pengembang WarisanQ, latar belakang proyek, dan visi kami.",
     url: "/about",
+  },
+  alternates: {
+    canonical: '/about',
   }
 };
 

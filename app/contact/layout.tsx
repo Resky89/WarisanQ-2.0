@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Hubungi Kami - WarisanQ",
     description: "Hubungi tim WarisanQ untuk pertanyaan, feedback, atau konsultasi terkait hukum waris.",
     url: "/contact",
+  },
+  alternates: {
+    canonical: '/contact',
   }
 };
 
