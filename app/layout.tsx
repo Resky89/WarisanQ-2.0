@@ -65,12 +65,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WarisanQ",
+    "url": "https://warisanq.web.id",
+    "logo": "https://warisanq.web.id/Logo-WQ.svg",
+    "description": "Aplikasi kalkulator waris syariah online berdasarkan hukum waris Islam (faraidh) dan Kompilasi Hukum Islam (KHI) Indonesia. Hitung warisan dengan mudah dan akurat.",
+    "sameAs": [
+      "https://github.com/Resky89/WarisanQ-2.0"
+    ]
+  };
+
   return (
     <html
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F7F6F0] text-[#1B2921]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <ScrollInitializer />
         <Navbar />
         <main className="flex-1">

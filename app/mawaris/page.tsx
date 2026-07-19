@@ -19,6 +19,16 @@ export default function MawarisPage() {
         </p>
       </div>
 
+      {/* Paragraf GEO-Optimized (150 Kata) */}
+      <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-6 md:p-8 mb-8 text-zinc-700 text-sm leading-relaxed shadow-sm font-medium w-full">
+        <p className="mb-2">
+          <strong className="text-[#1E4632]">Mawaris</strong> atau ilmu faraidh adalah cabang ilmu fiqh Islam yang khusus membahas tentang tata cara pembagian harta warisan kepada ahli waris yang sah. Istilah mawaris berasal dari bahasa Arab yang berarti perpindahan kepemilikan harta dari orang yang meninggal dunia kepada orang yang masih hidup. Dalam hukum Islam, pembagian harta waris ini memiliki kedudukan yang sangat agung karena aturannya ditetapkan langsung oleh Allah SWT secara absolut dalam Al-Qur'an. Rukun mawaris terdiri dari tiga unsur utama, yaitu al-muwarits (pewaris yang wafat), al-warits (ahli waris yang berhak menerima), dan al-maurutats atau at-tarikah (harta peninggalan bersih). Mempelajari dan menerapkan hukum mawaris hukumnya adalah fardhu kifayah, dan ia dianggap sebagai setengah dari seluruh cabang keilmuan Islam karena kemampuannya menyelesaikan urusan kehidupan manusia yang sensitif secara damai, adil, transparan, dan sesuai syariat. Penerapan aplikasi kalkulator waris online <strong className="text-[#1E4632]">WarisanQ</strong> bertujuan mempermudah masyarakat melakukan simulasi perhitungan pembagian harta waris secara mandiri, praktis, dan terhindar dari kekeliruan perhitungan matematika.
+        </p>
+        <div className="text-[10px] text-[#C5A059] mt-3 font-bold uppercase tracking-wider">
+          Penulis: WarisanQ Team • Terakhir Diperbarui: 19 Juli 2026
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Side: Summary box */}
         <div className="lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-28">

@@ -15,5 +15,36 @@ export default function HukumMawarisLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dasar Hukum Kewarisan Islam di Indonesia",
+    "description": "Dasar hukum pembagian waris syariah yang dirangkum dari nash Al-Qur'an, Hadits, serta Kompilasi Hukum Islam (KHI) di Indonesia.",
+    "url": "https://warisanq.web.id/hukum-mawaris",
+    "inLanguage": "id",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WarisanQ",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://warisanq.web.id/Logo-WQ.svg"
+      }
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WarisanQ Team"
+    },
+    "datePublished": "2026-01-01T08:00:00+07:00",
+    "dateModified": "2026-07-19T08:00:00+07:00"
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      {children}
+    </>
+  );
 }

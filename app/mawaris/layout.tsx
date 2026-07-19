@@ -15,5 +15,36 @@ export default function MawarisLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Penjelasan Hukum Mawaris (Fiqh Faraidh)",
+    "description": "Pelajari konsep rukun waris, syarat kewarisan, porsi Dzawil Furud, sistem Ashabah, dan pembagian hijab mahjub dalam hukum Islam.",
+    "url": "https://warisanq.web.id/mawaris",
+    "inLanguage": "id",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WarisanQ",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://warisanq.web.id/Logo-WQ.svg"
+      }
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "WarisanQ Team"
+    },
+    "datePublished": "2026-01-01T08:00:00+07:00",
+    "dateModified": "2026-07-19T08:00:00+07:00"
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      {children}
+    </>
+  );
 }
