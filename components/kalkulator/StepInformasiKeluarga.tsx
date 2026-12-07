@@ -6,6 +6,122 @@ import { Plus, Minus, AlertCircle } from 'lucide-react';
 import type { AhliWarisData } from '@/app/lib/faraidh/types';
 import type { Gender } from '@/hooks/useKalkulatorWaris';
 
+interface CounterFieldProps {
+  label: string;
+  value: number;
+  onChangeValue: (value: number) => void;
+  disabled?: boolean;
+  warning?: string;
+  max?: number;
+  min?: number;
+}
+
+const CounterField: React.FC<CounterFieldProps> = ({
+  label,
+  value,
+  onChangeValue,
+  disabled = false,
+  warning,
+  max = 99,
+  min = 0,
+}) => {
+  const handleIncrement = () => {
+    if (value < max) onChangeValue(value + 1);
+  };
+
+  const handleDecrement = () => {
+    if (value > min) onChangeValue(value - 1);
+  };
+
+  return (
+    <div className="flex flex-col gap-1 py-2.5 border-b border-[#1E4632]/10">
+      <div className="flex items-center justify-between gap-3">
+        <span
+          className={`text-sm font-medium leading-tight ${
+            disabled ? 'text-[#1B2921]/35' : 'text-[#1B2921]'
+          }`}
+        >
+          {label}
+        </span>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            aria-label={`Kurangi ${label}`}
+            disabled={disabled || value <= min}
+            onClick={handleDecrement}
+            className="h-7 w-7 flex items-center justify-center rounded-md border border-[#1E4632]/20 hover:bg-[#F7F6F0] active:scale-95 transition-all disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <Minus className={`h-3.5 w-3.5 ${disabled ? 'text-zinc-400' : 'text-[#1E4632]'}`} />
+          </button>
+          <span
+            className={`w-6 text-center font-mono tabular-nums font-semibold text-sm ${
+              disabled ? 'text-zinc-400' : value > 0 ? 'text-[#8B6914]' : 'text-[#1B2921]'
+            }`}
+          >
+            {disabled ? 0 : value}
+          </span>
+          <button
+            type="button"
+            aria-label={`Tambah ${label}`}
+            disabled={disabled || value >= max}
+            onClick={handleIncrement}
+            className="h-7 w-7 flex items-center justify-center rounded-md bg-[#1E4632] hover:bg-[#153224] active:scale-95 transition-all text-white disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+      {disabled && warning && (
+        <div className="flex items-center gap-1 text-[11px] text-red-600/85" title={warning}>
+          <AlertCircle className="h-3 w-3 shrink-0" />
+          <span className="truncate">{warning}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+interface CheckboxFieldProps {
+  label: string;
+  checked: boolean;
+  onToggle: (next: number) => void;
+  disabled?: boolean;
+  warning?: string;
+}
+
+const CheckboxField: React.FC<CheckboxFieldProps> = ({
+  label,
+  checked,
+  onToggle,
+  disabled = false,
+  warning,
+}) => {
+  return (
+    <div className="flex flex-col gap-1 py-3 border-b border-[#1E4632]/10">
+      <label className="flex items-center justify-between gap-3 cursor-pointer">
+        <span className={`text-sm font-medium ${disabled ? 'text-[#1B2921]/35' : 'text-[#1B2921]'}`}>
+          {label}
+        </span>
+        <input
+          type="checkbox"
+          checked={disabled ? false : checked}
+          disabled={disabled}
+          onChange={() => {
+            if (!disabled) onToggle(checked ? 0 : 1);
+          }}
+          className="w-4 h-4 accent-[#1E4632] rounded border-zinc-300 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 shrink-0"
+        />
+      </label>
+      {disabled && warning && (
+        <div className="flex items-center gap-1 text-[11px] text-red-600/85" title={warning}>
+          <AlertCircle className="h-3 w-3 shrink-0" />
+          <span className="truncate">{warning}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 interface StepInformasiKeluargaProps {
   gender: Gender | null;
   married: boolean | null;
@@ -25,7 +141,7 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
   onBack,
   errors,
 }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'inti' | 'ortu' | 'saudara'>('inti');
+  const [activeSubTab, setActiveSubTab] = useState<'inti' | 'ortu' | 'saudara' | 'kerabat'>('inti');
 
   // Hijab/Mahjub flags (Calculated live on client-side)
   const adaAnakLaki = (ahliWaris.anakLaki ?? 0) > 0;
@@ -81,173 +197,94 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
   // Sepupu seayah diblok oleh sepupu kandung terblok ATAU jika ada sepupu kandung yang masih hidup
   const sepupuSeayahBlocked = sepupuKandungBlocked || (ahliWaris.anakLakiPamanKandung ?? 0) > 0;
 
-  // Helper Counter component
-  const CounterField = ({
-    label,
-    field,
-    disabled = false,
-    warning,
-    max = 99,
-    min = 0,
-  }: {
-    label: string;
-    field: keyof AhliWarisData;
-    disabled?: boolean;
-    warning?: string;
-    max?: number;
-    min?: number;
-  }) => {
-    const val = ahliWaris[field] ?? 0;
-
-    const handleIncrement = () => {
-      if (val < max) onChange(field, val + 1);
-    };
-
-    const handleDecrement = () => {
-      if (val > min) onChange(field, val - 1);
-    };
-
-    return (
-      <div className={`flex flex-col gap-1.5 p-4 rounded-2xl border transition-all ${
-        disabled ? 'bg-zinc-50 border-zinc-200' : 'bg-white border-zinc-100 hover:border-[#1E4632]/15'
-      }`}>
-        <div className="flex items-center justify-between">
-          <span className={`text-sm font-semibold ${disabled ? 'text-zinc-500' : 'text-[#1E4632]'}`}>{label}</span>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label={`Kurangi ${label}`}
-              disabled={disabled || val <= min}
-              onClick={handleDecrement}
-              className="p-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <Minus className={`h-4 w-4 ${disabled ? 'text-zinc-400' : 'text-[#1B2921]'}`} />
-            </button>
-            <span className={`w-8 text-center font-bold text-base ${disabled ? 'text-zinc-400' : 'text-[#1B2921]'}`}>
-              {disabled ? 0 : val}
-            </span>
-            <button
-              type="button"
-              aria-label={`Tambah ${label}`}
-              disabled={disabled || val >= max}
-              onClick={handleIncrement}
-              className="p-2 rounded-lg border border-[#1E4632]/10 bg-[#1E4632] hover:bg-[#153224] active:scale-95 transition-all text-white disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-        {disabled && warning && (
-          <div className="flex items-center gap-1 text-[11px] text-red-600 font-semibold mt-1">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-            <span>{warning}</span>
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  // Helper Checkbox field
-  const CheckboxField = ({
-    label,
-    field,
-    disabled = false,
-    warning,
-  }: {
-    label: string;
-    field: keyof AhliWarisData;
-    disabled?: boolean;
-    warning?: string;
-  }) => {
-    const checked = (ahliWaris[field] ?? 0) === 1;
-
-    const handleToggle = () => {
-      if (!disabled) {
-        onChange(field, checked ? 0 : 1);
-      }
-    };
-
-    return (
-      <div className={`flex flex-col gap-1.5 p-4 rounded-2xl border transition-all ${
-        disabled ? 'bg-zinc-50 border-zinc-200' : 'bg-white border-zinc-100 hover:border-[#1E4632]/15'
-      }`}>
-        <label className="flex items-center justify-between cursor-pointer animate-none">
-          <span className={`text-sm font-semibold ${disabled ? 'text-zinc-500' : 'text-[#1E4632]'}`}>{label}</span>
-          <input
-            type="checkbox"
-            checked={disabled ? false : checked}
-            disabled={disabled}
-            onChange={handleToggle}
-            className="w-5 h-5 accent-[#C5A059] rounded border-zinc-300 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-          />
-        </label>
-        {disabled && warning && (
-          <div className="flex items-center gap-1 text-[11px] text-red-600 font-semibold mt-1">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-            <span>{warning}</span>
-          </div>
-        )}
-      </div>
-    );
-  };
-
   const isUnmarried = !married;
 
+  // Live counts per sub-tab
+  const countInti =
+    (married && gender === 'laki-laki' ? (ahliWaris.istri ?? 0) : 0) +
+    (married && gender === 'perempuan' ? (ahliWaris.suami ?? 0) : 0) +
+    (isUnmarried ? 0 : (ahliWaris.anakLaki ?? 0) + (ahliWaris.anakPerempuan ?? 0)) +
+    (isUnmarried || cucuBlocked
+      ? 0
+      : (ahliWaris.cucuLakiDariAnakLaki ?? 0) + (ahliWaris.cucuPerempuanDariAnakLaki ?? 0));
+
+  const countOrtu =
+    (ahliWaris.ayah ?? 0) +
+    (ahliWaris.ibu ?? 0) +
+    (kakekBlocked ? 0 : (ahliWaris.kakekDariAyah ?? 0)) +
+    (nenekIbuBlocked ? 0 : (ahliWaris.nenekDariIbu ?? 0)) +
+    (nenekAyahBlocked ? 0 : (ahliWaris.nenekDariAyah ?? 0));
+
+  const countSaudara =
+    (saudaraKandungBlocked
+      ? 0
+      : (ahliWaris.saudaraLakiKandung ?? 0) + (ahliWaris.saudaraPerempuanKandung ?? 0)) +
+    (saudaraSeayahBlocked
+      ? 0
+      : (ahliWaris.saudaraLakiSeAyah ?? 0) + (ahliWaris.saudaraPerempuanSeAyah ?? 0)) +
+    (saudaraSeibuBlocked
+      ? 0
+      : (ahliWaris.saudaraLakiSeIbu ?? 0) + (ahliWaris.saudaraPerempuanSeIbu ?? 0));
+
+  const countKerabat =
+    (keponakanKandungBlocked ? 0 : (ahliWaris.anakLakiSaudaraKandung ?? 0)) +
+    (keponakanSeayahBlocked ? 0 : (ahliWaris.anakLakiSaudaraSeAyah ?? 0)) +
+    (pamanKandungBlocked ? 0 : (ahliWaris.pamanKandungAyah ?? 0)) +
+    (pamanSeayahBlocked ? 0 : (ahliWaris.pamanSeAyah ?? 0)) +
+    (sepupuKandungBlocked ? 0 : (ahliWaris.anakLakiPamanKandung ?? 0)) +
+    (sepupuSeayahBlocked ? 0 : (ahliWaris.anakLakiPamanSeAyah ?? 0));
+
   return (
-    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto py-4">
-      <div className="text-center flex flex-col gap-2">
-        <h2 className="text-2xl font-bold text-[#1E4632]">Informasi Keluarga Pewaris</h2>
-        <p className="text-zinc-600 text-sm font-medium">
-           Daftarkan ahli waris sedarah yang masih hidup saat pewaris meninggal dunia
+    <div className="flex flex-col gap-4 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#1E4632]">
+          Informasi Keluarga Pewaris
+        </h2>
+        <p className="text-[#1B2921]/55 text-xs sm:text-sm">
+          Daftarkan ahli waris sedarah yang masih hidup saat pewaris wafat
         </p>
       </div>
 
-      {/* Sub tabs to divide the forms */}
-      <div className="flex bg-zinc-100 p-1 rounded-xl shadow-sm border border-zinc-200/50">
-        <button
-          type="button"
-          onClick={() => setActiveSubTab('inti')}
-          className={`flex-1 py-2 text-center text-sm font-bold rounded-lg transition-all cursor-pointer ${
-            activeSubTab === 'inti'
-              ? 'bg-[#1E4632] text-white shadow-sm'
-              : 'text-[#1E4632]/80 hover:text-[#1E4632]'
-          }`}
-        >
-          Keluarga Inti
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveSubTab('ortu')}
-          className={`flex-1 py-2 text-center text-sm font-bold rounded-lg transition-all cursor-pointer ${
-            activeSubTab === 'ortu'
-              ? 'bg-[#1E4632] text-white shadow-sm'
-              : 'text-[#1E4632]/80 hover:text-[#1E4632]'
-          }`}
-        >
-          Orang Tua & Kakek
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveSubTab('saudara')}
-          className={`flex-1 py-2 text-center text-sm font-bold rounded-lg transition-all cursor-pointer ${
-            activeSubTab === 'saudara'
-              ? 'bg-[#1E4632] text-white shadow-sm'
-              : 'text-[#1E4632]/80 hover:text-[#1E4632]'
-          }`}
-        >
-          Saudara & Kerabat
-        </button>
+      {/* Architectural Underline Sub-tabs (No gray pill box) */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-[#1E4632]/12">
+        {[
+          { id: 'inti' as const, label: 'Keluarga Inti', count: countInti },
+          { id: 'ortu' as const, label: 'Orang Tua & Kakek', count: countOrtu },
+          { id: 'saudara' as const, label: 'Saudara', count: countSaudara },
+          { id: 'kerabat' as const, label: 'Kerabat Jauh', count: countKerabat },
+        ].map((tab) => {
+          const active = activeSubTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveSubTab(tab.id)}
+              className={`pb-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 -mb-px ${
+                active
+                  ? 'text-[#1E4632] border-[#1E4632]'
+                  : 'text-[#1B2921]/45 border-transparent hover:text-[#1E4632]'
+              }`}
+            >
+              {tab.label}
+              {tab.count > 0 && (
+                <span className="ml-1.5 font-mono text-xs text-[#8B6914]">
+                  ({tab.count})
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="flex flex-col gap-4 min-h-[320px]">
+      <div className="flex flex-col lg:min-h-[208px]">
         {/* Tab 1: Keluarga Inti */}
         {activeSubTab === 'inti' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Spouse (Conditional) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
             {married && gender === 'laki-laki' && (
               <CounterField
                 label="Jumlah Istri (Maksimal 4)"
-                field="istri"
+                value={ahliWaris.istri ?? 0}
+                onChangeValue={(v) => onChange('istri', v)}
                 min={1}
                 max={4}
               />
@@ -255,7 +292,8 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
             {married && gender === 'perempuan' && (
               <CounterField
                 label="Jumlah Suami (Maksimal 1)"
-                field="suami"
+                value={ahliWaris.suami ?? 0}
+                onChangeValue={(v) => onChange('suami', v)}
                 min={1}
                 max={1}
               />
@@ -263,171 +301,218 @@ export const StepInformasiKeluarga: React.FC<StepInformasiKeluargaProps> = ({
 
             <CounterField
               label="Jumlah Anak Laki-laki"
-              field="anakLaki"
+              value={ahliWaris.anakLaki ?? 0}
+              onChangeValue={(v) => onChange('anakLaki', v)}
               disabled={isUnmarried}
-              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : undefined}
+              warning={isUnmarried ? 'Pewaris berstatus Belum Menikah' : undefined}
             />
             <CounterField
               label="Jumlah Anak Perempuan"
-              field="anakPerempuan"
+              value={ahliWaris.anakPerempuan ?? 0}
+              onChangeValue={(v) => onChange('anakPerempuan', v)}
               disabled={isUnmarried}
-              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : undefined}
+              warning={isUnmarried ? 'Pewaris berstatus Belum Menikah' : undefined}
             />
 
             <CounterField
               label="Cucu Laki-laki dari Anak Laki-laki"
-              field="cucuLakiDariAnakLaki"
+              value={ahliWaris.cucuLakiDariAnakLaki ?? 0}
+              onChangeValue={(v) => onChange('cucuLakiDariAnakLaki', v)}
               disabled={isUnmarried || cucuBlocked}
-              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : (cucuBlocked ? "Terhalang (Mahjub) oleh Anak Laki-laki" : undefined)}
+              warning={
+                isUnmarried
+                  ? 'Pewaris berstatus Belum Menikah'
+                  : cucuBlocked
+                  ? 'Terhalang (Mahjub) oleh Anak Laki-laki'
+                  : undefined
+              }
             />
             <CounterField
               label="Cucu Perempuan dari Anak Laki-laki"
-              field="cucuPerempuanDariAnakLaki"
+              value={ahliWaris.cucuPerempuanDariAnakLaki ?? 0}
+              onChangeValue={(v) => onChange('cucuPerempuanDariAnakLaki', v)}
               disabled={isUnmarried || cucuBlocked}
-              warning={isUnmarried ? "Pewaris berstatus Belum Menikah" : (cucuBlocked ? "Terhalang (Mahjub) oleh Anak Laki-laki" : undefined)}
+              warning={
+                isUnmarried
+                  ? 'Pewaris berstatus Belum Menikah'
+                  : cucuBlocked
+                  ? 'Terhalang (Mahjub) oleh Anak Laki-laki'
+                  : undefined
+              }
             />
           </div>
         )}
 
         {/* Tab 2: Orang Tua & Kakek Nenek */}
         {activeSubTab === 'ortu' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <CheckboxField label="Ayah Kandung (Masih Hidup)" field="ayah" />
-            <CheckboxField label="Ibu Kandung (Masih Hidup)" field="ibu" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+            <CheckboxField
+              label="Ayah Kandung (Masih Hidup)"
+              checked={(ahliWaris.ayah ?? 0) === 1}
+              onToggle={(v) => onChange('ayah', v)}
+            />
+            <CheckboxField
+              label="Ibu Kandung (Masih Hidup)"
+              checked={(ahliWaris.ibu ?? 0) === 1}
+              onToggle={(v) => onChange('ibu', v)}
+            />
 
             <CheckboxField
               label="Kakek (Ayah dari Ayah)"
-              field="kakekDariAyah"
+              checked={(ahliWaris.kakekDariAyah ?? 0) === 1}
+              onToggle={(v) => onChange('kakekDariAyah', v)}
               disabled={kakekBlocked}
               warning="Terhalang oleh Ayah Kandung"
             />
             <CheckboxField
               label="Nenek dari Ibu"
-              field="nenekDariIbu"
+              checked={(ahliWaris.nenekDariIbu ?? 0) === 1}
+              onToggle={(v) => onChange('nenekDariIbu', v)}
               disabled={nenekIbuBlocked}
               warning="Terhalang oleh Ibu Kandung"
             />
             <CheckboxField
               label="Nenek dari Ayah"
-              field="nenekDariAyah"
+              checked={(ahliWaris.nenekDariAyah ?? 0) === 1}
+              onToggle={(v) => onChange('nenekDariAyah', v)}
               disabled={nenekAyahBlocked}
               warning="Terhalang oleh Ayah/Ibu Kandung"
             />
           </div>
         )}
 
-        {/* Tab 3: Saudara & Kerabat */}
+        {/* Tab 3: Saudara */}
         {activeSubTab === 'saudara' && (
-          <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <CounterField
-                label="Saudara Laki-laki Kandung"
-                field="saudaraLakiKandung"
-                disabled={saudaraKandungBlocked}
-                warning="Terhalang oleh Keturunan Laki atau Ayah"
-              />
-              <CounterField
-                label="Saudara Perempuan Kandung"
-                field="saudaraPerempuanKandung"
-                disabled={saudaraKandungBlocked}
-                warning="Terhalang oleh Keturunan Laki atau Ayah"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+            <CounterField
+              label="Saudara Laki-laki Kandung"
+              value={ahliWaris.saudaraLakiKandung ?? 0}
+              onChangeValue={(v) => onChange('saudaraLakiKandung', v)}
+              disabled={saudaraKandungBlocked}
+              warning="Terhalang oleh Keturunan Laki atau Ayah"
+            />
+            <CounterField
+              label="Saudara Perempuan Kandung"
+              value={ahliWaris.saudaraPerempuanKandung ?? 0}
+              onChangeValue={(v) => onChange('saudaraPerempuanKandung', v)}
+              disabled={saudaraKandungBlocked}
+              warning="Terhalang oleh Keturunan Laki atau Ayah"
+            />
 
-              <CounterField
-                label="Saudara Laki-laki Se-Ayah"
-                field="saudaraLakiSeAyah"
-                disabled={saudaraSeayahBlocked}
-                warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
-              />
-              <CounterField
-                label="Saudara Perempuan Se-Ayah"
-                field="saudaraPerempuanSeAyah"
-                disabled={saudaraSeayahBlocked}
-                warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
-              />
+            <CounterField
+              label="Saudara Laki-laki Se-Ayah"
+              value={ahliWaris.saudaraLakiSeAyah ?? 0}
+              onChangeValue={(v) => onChange('saudaraLakiSeAyah', v)}
+              disabled={saudaraSeayahBlocked}
+              warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
+            />
+            <CounterField
+              label="Saudara Perempuan Se-Ayah"
+              value={ahliWaris.saudaraPerempuanSeAyah ?? 0}
+              onChangeValue={(v) => onChange('saudaraPerempuanSeAyah', v)}
+              disabled={saudaraSeayahBlocked}
+              warning="Terhalang oleh Keturunan Laki, Ayah, atau Saudara Laki Kandung"
+            />
 
-              <CounterField
-                label="Saudara Laki-laki Se-Ibu"
-                field="saudaraLakiSeIbu"
-                disabled={saudaraSeibuBlocked}
-                warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
-              />
-              <CounterField
-                label="Saudara Perempuan Se-Ibu"
-                field="saudaraPerempuanSeIbu"
-                disabled={saudaraSeibuBlocked}
-                warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
-              />
-            </div>
+            <CounterField
+              label="Saudara Laki-laki Se-Ibu"
+              value={ahliWaris.saudaraLakiSeIbu ?? 0}
+              onChangeValue={(v) => onChange('saudaraLakiSeIbu', v)}
+              disabled={saudaraSeibuBlocked}
+              warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
+            />
+            <CounterField
+              label="Saudara Perempuan Se-Ibu"
+              value={ahliWaris.saudaraPerempuanSeIbu ?? 0}
+              onChangeValue={(v) => onChange('saudaraPerempuanSeIbu', v)}
+              disabled={saudaraSeibuBlocked}
+              warning="Terhalang oleh Keturunan, Ayah, atau Kakek"
+            />
+          </div>
+        )}
 
-            <div className="border-t border-zinc-100 pt-4 flex flex-col gap-4">
-              <div>
-                <p className="text-xs font-bold text-[#1E4632] mb-3 uppercase tracking-wider">Keponakan (Anak Laki-laki dari Saudara Laki-laki)</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <CounterField
-                    label="Keponakan Laki-laki Kandung"
-                    field="anakLakiSaudaraKandung"
-                    disabled={keponakanKandungBlocked}
-                    warning={keponakanKandungBlocked ? "Terhalang oleh Keturunan Laki, Ayah, Kakek, atau Saudara Laki-laki" : undefined}
-                  />
-                  <CounterField
-                    label="Keponakan Laki-laki Se-Ayah"
-                    field="anakLakiSaudaraSeAyah"
-                    disabled={keponakanSeayahBlocked}
-                    warning={keponakanSeayahBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
-                  />
-                </div>
-              </div>
-
-              <div className="border-t border-zinc-100 pt-4">
-                <p className="text-xs font-bold text-[#1E4632] mb-3 uppercase tracking-wider">Paman (Saudara Laki-laki Ayah)</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <CounterField
-                    label="Paman Kandung Ayah"
-                    field="pamanKandungAyah"
-                    disabled={pamanKandungBlocked}
-                    warning={pamanKandungBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
-                  />
-                  <CounterField
-                    label="Paman Se-Ayah"
-                    field="pamanSeAyah"
-                    disabled={pamanSeayahBlocked}
-                    warning={pamanSeayahBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
-                  />
-                </div>
-              </div>
-
-              <div className="border-t border-zinc-100 pt-4">
-                <p className="text-xs font-bold text-[#1E4632] mb-3 uppercase tracking-wider">Sepupu (Anak Laki-laki Paman)</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <CounterField
-                    label="Sepupu Laki-laki Kandung"
-                    field="anakLakiPamanKandung"
-                    disabled={sepupuKandungBlocked}
-                    warning={sepupuKandungBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
-                  />
-                  <CounterField
-                    label="Sepupu Laki-laki Se-Ayah"
-                    field="anakLakiPamanSeAyah"
-                    disabled={sepupuSeayahBlocked}
-                    warning={sepupuSeayahBlocked ? "Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat" : undefined}
-                  />
-                </div>
-              </div>
-            </div>
+        {/* Tab 4: Kerabat Jauh */}
+        {activeSubTab === 'kerabat' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+            <CounterField
+              label="Keponakan Laki-laki Kandung"
+              value={ahliWaris.anakLakiSaudaraKandung ?? 0}
+              onChangeValue={(v) => onChange('anakLakiSaudaraKandung', v)}
+              disabled={keponakanKandungBlocked}
+              warning={
+                keponakanKandungBlocked
+                  ? 'Terhalang oleh Keturunan Laki, Ayah, Kakek, atau Saudara Laki-laki'
+                  : undefined
+              }
+            />
+            <CounterField
+              label="Keponakan Laki-laki Se-Ayah"
+              value={ahliWaris.anakLakiSaudaraSeAyah ?? 0}
+              onChangeValue={(v) => onChange('anakLakiSaudaraSeAyah', v)}
+              disabled={keponakanSeayahBlocked}
+              warning={
+                keponakanSeayahBlocked
+                  ? 'Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat'
+                  : undefined
+              }
+            />
+            <CounterField
+              label="Paman Kandung Ayah"
+              value={ahliWaris.pamanKandungAyah ?? 0}
+              onChangeValue={(v) => onChange('pamanKandungAyah', v)}
+              disabled={pamanKandungBlocked}
+              warning={
+                pamanKandungBlocked
+                  ? 'Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat'
+                  : undefined
+              }
+            />
+            <CounterField
+              label="Paman Se-Ayah"
+              value={ahliWaris.pamanSeAyah ?? 0}
+              onChangeValue={(v) => onChange('pamanSeAyah', v)}
+              disabled={pamanSeayahBlocked}
+              warning={
+                pamanSeayahBlocked
+                  ? 'Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat'
+                  : undefined
+              }
+            />
+            <CounterField
+              label="Sepupu Laki-laki Kandung"
+              value={ahliWaris.anakLakiPamanKandung ?? 0}
+              onChangeValue={(v) => onChange('anakLakiPamanKandung', v)}
+              disabled={sepupuKandungBlocked}
+              warning={
+                sepupuKandungBlocked
+                  ? 'Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat'
+                  : undefined
+              }
+            />
+            <CounterField
+              label="Sepupu Laki-laki Se-Ayah"
+              value={ahliWaris.anakLakiPamanSeAyah ?? 0}
+              onChangeValue={(v) => onChange('anakLakiPamanSeAyah', v)}
+              disabled={sepupuSeayahBlocked}
+              warning={
+                sepupuSeayahBlocked
+                  ? 'Terhalang oleh Ahli Waris Laki-laki yang Lebih Dekat'
+                  : undefined
+              }
+            />
           </div>
         )}
       </div>
 
-      {errors.istri && <span className="text-sm font-semibold text-red-600 text-center">{errors.istri}</span>}
-      {errors.suami && <span className="text-sm font-semibold text-red-600 text-center">{errors.suami}</span>}
+      {errors.istri && <span className="text-xs font-semibold text-red-600 text-center">{errors.istri}</span>}
+      {errors.suami && <span className="text-xs font-semibold text-red-600 text-center">{errors.suami}</span>}
 
       {/* Navigation Buttons */}
-      <div className="flex gap-4 mt-4">
-        <Button variant="outline" className="flex-1" size="lg" onClick={onBack}>
+      <div className="pt-4 border-t border-[#1E4632]/10 flex items-center justify-between gap-3">
+        <Button variant="outline" size="md" className="min-w-[120px]" onClick={onBack}>
           Kembali
         </Button>
-        <Button variant="primary" className="flex-[2]" size="lg" onClick={onNext}>
+        <Button variant="primary" size="md" className="flex-1 sm:flex-none sm:min-w-[240px]" onClick={onNext}>
           Lanjutkan ke Ringkasan
         </Button>
       </div>

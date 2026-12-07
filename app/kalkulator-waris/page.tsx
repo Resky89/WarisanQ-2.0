@@ -62,27 +62,22 @@ export default function KalkulatorWarisPage() {
   }
 
   return (
-    <div className="flex-1 w-full bg-[#F7F6F0] pt-28 pb-12 px-6">
-      <div className="max-w-3xl mx-auto flex flex-col gap-6">
-        
-        {/* Typographic Bismillah Header */}
-        <div className="text-center select-none flex flex-col gap-1 mb-2">
-          <span className="font-serif text-xl md:text-2xl text-[#1E4632]/65 italic">
+    <div className="flex-1 w-full bg-[#F7F6F0] pt-24 pb-10 px-4 sm:px-6 lg:min-h-[100dvh] lg:pt-20 lg:pb-6 lg:flex lg:flex-col lg:justify-center">
+      <div className="max-w-5xl mx-auto w-full flex flex-col gap-4">
+        <h1 className="sr-only">Kalkulator Waris (Faraidh)</h1>
+
+        {/* Centered Bismillah & Centered Stepper */}
+        <div className="flex flex-col items-center gap-2.5">
+          <span className="text-lg sm:text-xl text-[#1E4632]/70 select-none leading-none">
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </span>
-          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">
-            Dengan Menyebut Nama Allah Yang Maha Pengasih Lagi Maha Penyayang
-          </span>
+          <div className="w-full max-w-xl">
+            <Stepper currentStep={state.currentStep} />
+          </div>
         </div>
 
-        {/* Form Container Card */}
-        <div className="bg-white border border-[#1E4632]/10 rounded-3xl p-6 md:p-10 shadow-sm flex flex-col gap-6">
-          <h1 className="sr-only">Kalkulator Waris (Faraidh)</h1>
-          {/* Progress Indicator */}
-          <Stepper currentStep={state.currentStep} />
-          
-          <div className="h-px bg-zinc-100 w-full"></div>
-
+        {/* Single Architectural Form Surface (No nested cards inside) */}
+        <div className="bg-white border border-[#1E4632]/12 rounded-2xl px-5 py-5 sm:px-8 sm:py-6 shadow-[0_12px_36px_-20px_rgba(30,70,50,0.14)]">
           {/* Conditional Step Rendering */}
           {state.currentStep === 1 && (
             <StepInformasiUmum
