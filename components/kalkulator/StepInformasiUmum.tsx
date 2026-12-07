@@ -28,113 +28,136 @@ export const StepInformasiUmum: React.FC<StepInformasiUmumProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-8 w-full max-w-2xl mx-auto py-4">
-      <div className="text-center flex flex-col gap-2">
-        <h2 className="text-2xl font-bold text-[#1E4632]">Informasi Umum Pewaris</h2>
-        <p className="text-zinc-500 text-sm font-medium">
-          Silakan lengkapi informasi dasar almarhum/almarhumah pewaris
+    <div className="flex flex-col gap-5 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-4 border-b border-[#1E4632]/10">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#1E4632]">
+          Informasi Umum Pewaris
+        </h2>
+        <p className="text-[#1B2921]/55 text-xs sm:text-sm">
+          Lengkapi informasi dasar almarhum/almarhumah pewaris
         </p>
       </div>
 
-      {/* Gender Selection */}
-      <div className="flex flex-col gap-3">
-        <label className="text-base font-bold text-[#1E4632]">
-          Jenis Kelamin Pewaris
-        </label>
-        <div className="grid grid-cols-2 gap-4">
-          <button
-            type="button"
-            onClick={() => handleSelectGender('laki-laki')}
-            className={`flex flex-col items-center justify-center p-6 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
-              gender === 'laki-laki'
-                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
-                : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
-            }`}
-          >
-            <div className="relative w-16 h-16 mb-2 flex items-center justify-center overflow-hidden">
-              <img
-                src="/api/assets/male.png"
-                alt="Laki-laki"
-                className="w-full h-full object-contain pointer-events-none select-none"
-                onContextMenu={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
-              />
-              <div className="absolute inset-0 z-10 bg-transparent" />
-            </div>
-            <span className="font-semibold text-lg text-[#1E4632]">Laki-laki</span>
-            <span className="text-xs text-zinc-500 font-medium mt-1">Almarhum</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectGender('perempuan')}
-            className={`flex flex-col items-center justify-center p-6 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
-              gender === 'perempuan'
-                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
-                : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
-            }`}
-          >
-            <div className="relative w-16 h-16 mb-2 flex items-center justify-center overflow-hidden">
-              <img
-                src="/api/assets/female.png"
-                alt="Perempuan"
-                className="w-full h-full object-contain pointer-events-none select-none"
-                onContextMenu={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
-              />
-              <div className="absolute inset-0 z-10 bg-transparent" />
-            </div>
-            <span className="font-semibold text-lg text-[#1E4632]">Perempuan</span>
-            <span className="text-xs text-zinc-500 font-medium mt-1">Almarhumah</span>
-          </button>
+      {/* Architectural 2-column split separated by hairline */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-[#1E4632]/10 gap-6 lg:gap-0 items-start">
+        {/* Gender Selection */}
+        <div className="flex flex-col gap-3 lg:pr-7">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#1E4632]/70">
+            Jenis Kelamin Pewaris
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => handleSelectGender('laki-laki')}
+              className={`flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-150 focus:outline-none cursor-pointer active:scale-[0.98] min-h-[148px] ${
+                gender === 'laki-laki'
+                  ? 'border-[#1E4632] bg-[#1E4632]/[0.04] ring-1 ring-[#1E4632]'
+                  : 'border-[#1E4632]/15 hover:border-[#1E4632]/40 hover:bg-[#F7F6F0]/60'
+              }`}
+            >
+              <div className="relative w-12 h-12 mb-2.5 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/api/assets/male.png"
+                  alt="Laki-laki"
+                  className="w-full h-full object-contain pointer-events-none select-none"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
+                />
+                <div className="absolute inset-0 z-10 bg-transparent" />
+              </div>
+              <span className="font-semibold text-sm sm:text-base text-[#1E4632]">Laki-laki</span>
+              <span className="text-xs text-[#1B2921]/50 mt-0.5">Almarhum</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectGender('perempuan')}
+              className={`flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-150 focus:outline-none cursor-pointer active:scale-[0.98] min-h-[148px] ${
+                gender === 'perempuan'
+                  ? 'border-[#1E4632] bg-[#1E4632]/[0.04] ring-1 ring-[#1E4632]'
+                  : 'border-[#1E4632]/15 hover:border-[#1E4632]/40 hover:bg-[#F7F6F0]/60'
+              }`}
+            >
+              <div className="relative w-12 h-12 mb-2.5 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/api/assets/female.png"
+                  alt="Perempuan"
+                  className="w-full h-full object-contain pointer-events-none select-none"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
+                />
+                <div className="absolute inset-0 z-10 bg-transparent" />
+              </div>
+              <span className="font-semibold text-sm sm:text-base text-[#1E4632]">Perempuan</span>
+              <span className="text-xs text-[#1B2921]/50 mt-0.5">Almarhumah</span>
+            </button>
+          </div>
+          {errors.jenisKelaminPewaris && (
+            <span className="text-xs font-semibold text-red-500">{errors.jenisKelaminPewaris}</span>
+          )}
         </div>
-        {errors.jenisKelaminPewaris && (
-          <span className="text-sm font-semibold text-red-500">{errors.jenisKelaminPewaris}</span>
-        )}
-      </div>
 
-      {/* Marital Status Selection */}
-      <div className="flex flex-col gap-3">
-        <label className="text-base font-bold text-[#1E4632]">
-          Apakah Pewaris Sudah Menikah?
-        </label>
-        <div className="grid grid-cols-2 gap-4">
-          <button
-            type="button"
-            onClick={() => handleSelectMarried(true)}
-            className={`flex flex-col items-center justify-center p-5 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
-              married === true
-                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
-                : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
-            }`}
-          >
-            <span className="font-bold text-lg text-[#1E4632]">Ya, Sudah Menikah</span>
-            <span className="text-xs text-zinc-500 font-medium mt-1">
-              Memiliki suami atau istri saat wafat
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSelectMarried(false)}
-            className={`flex flex-col items-center justify-center p-5 rounded-2xl border-2 transition-all duration-200 focus:outline-none cursor-pointer ${
-              married === false
-                ? 'border-[#8B6914] bg-[#8B6914]/5 shadow-sm'
-                : 'border-zinc-200 hover:border-[#1E4632]/15 hover:bg-zinc-50'
-            }`}
-          >
-            <span className="font-bold text-lg text-[#1E4632]">Tidak / Belum Menikah</span>
-            <span className="text-xs text-zinc-500 font-medium mt-1">
-              Lajang, cerai mati, atau cerai hidup
-            </span>
-          </button>
+        {/* Marital Status Selection */}
+        <div className="flex flex-col gap-3 lg:pl-7">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#1E4632]/70">
+            Apakah Pewaris Sudah Menikah?
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            <button
+              type="button"
+              onClick={() => handleSelectMarried(true)}
+              className={`flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border text-left transition-all duration-150 focus:outline-none cursor-pointer active:scale-[0.98] min-h-[68px] ${
+                married === true
+                  ? 'border-[#1E4632] bg-[#1E4632]/[0.04] ring-1 ring-[#1E4632]'
+                  : 'border-[#1E4632]/15 hover:border-[#1E4632]/40 hover:bg-[#F7F6F0]/60'
+              }`}
+            >
+              <div className="flex flex-col">
+                <span className="font-semibold text-sm sm:text-base text-[#1E4632]">Ya, Sudah Menikah</span>
+                <span className="text-xs text-[#1B2921]/55 mt-0.5">
+                  Memiliki suami atau istri saat wafat
+                </span>
+              </div>
+              <span
+                className={`h-4 w-4 rounded-full border shrink-0 flex items-center justify-center ${
+                  married === true ? 'border-[#1E4632]' : 'border-[#1E4632]/25'
+                }`}
+              >
+                {married === true && <span className="h-2 w-2 rounded-full bg-[#1E4632]" />}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectMarried(false)}
+              className={`flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border text-left transition-all duration-150 focus:outline-none cursor-pointer active:scale-[0.98] min-h-[68px] ${
+                married === false
+                  ? 'border-[#1E4632] bg-[#1E4632]/[0.04] ring-1 ring-[#1E4632]'
+                  : 'border-[#1E4632]/15 hover:border-[#1E4632]/40 hover:bg-[#F7F6F0]/60'
+              }`}
+            >
+              <div className="flex flex-col">
+                <span className="font-semibold text-sm sm:text-base text-[#1E4632]">Tidak / Belum Menikah</span>
+                <span className="text-xs text-[#1B2921]/55 mt-0.5">
+                  Lajang, cerai mati, atau cerai hidup
+                </span>
+              </div>
+              <span
+                className={`h-4 w-4 rounded-full border shrink-0 flex items-center justify-center ${
+                  married === false ? 'border-[#1E4632]' : 'border-[#1E4632]/25'
+                }`}
+              >
+                {married === false && <span className="h-2 w-2 rounded-full bg-[#1E4632]" />}
+              </span>
+            </button>
+          </div>
+          {errors.statusPernikahan && (
+            <span className="text-xs font-semibold text-red-500">{errors.statusPernikahan}</span>
+          )}
         </div>
-        {errors.statusPernikahan && (
-          <span className="text-sm font-semibold text-red-500">{errors.statusPernikahan}</span>
-        )}
       </div>
 
       {/* Navigation button */}
-      <div className="mt-4">
-        <Button variant="primary" fullWidth size="lg" onClick={onNext}>
+      <div className="pt-4 border-t border-[#1E4632]/10 flex justify-end">
+        <Button variant="primary" size="md" className="w-full sm:w-auto sm:min-w-[240px]" onClick={onNext}>
           Lanjutkan ke Informasi Harta
         </Button>
       </div>

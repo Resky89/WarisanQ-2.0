@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button } from '../ui/Button';
-import { User, Wallet, Users, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import type { HartaData, AhliWarisData } from '@/app/lib/faraidh/types';
 import type { Gender } from '@/hooks/useKalkulatorWaris';
 
@@ -116,96 +116,94 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto py-4">
-      <div className="text-center flex flex-col gap-2">
-        <h2 className="text-2xl font-bold text-[#1E4632]">Ringkasan Data Waris</h2>
-        <p className="text-zinc-500 text-sm font-medium">
+    <div className="flex flex-col gap-5 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-4 border-b border-[#1E4632]/10">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#1E4632]">
+          Ringkasan Data Waris
+        </h2>
+        <p className="text-[#1B2921]/55 text-xs sm:text-sm">
           Tinjau kembali seluruh informasi sebelum melakukan perhitungan
         </p>
       </div>
 
-      <div className="flex flex-col gap-5">
-        {/* Section 1: Info Umum */}
-        <div className="border border-zinc-100 rounded-2xl p-5 bg-white">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#1E4632] mb-3 uppercase tracking-wider">
-            <User className="h-4 w-4 text-[#8B6914]" />
-            <span>Informasi Pewaris</span>
+      {/* Architectural 2-column summary without nested cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-[#1E4632]/10 gap-6 lg:gap-0 items-stretch">
+        {/* Left: Pewaris + Harta Breakdown */}
+        <div className="lg:col-span-6 lg:pr-7 flex flex-col gap-4">
+          <div className="flex items-center justify-between text-sm pb-3 border-b border-[#1E4632]/10">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E4632]/60">
+              Pewaris
+            </span>
+            <span className="font-semibold text-[#1E4632] capitalize">
+              {gender} · {married ? 'Menikah' : 'Belum Menikah'}
+            </span>
           </div>
-          <div className="grid grid-cols-2 gap-4 text-sm mt-1">
-            <div className="flex flex-col gap-1">
-              <span className="text-zinc-400 font-medium">Jenis Kelamin</span>
-              <span className="font-semibold text-[#1E4632] capitalize">{gender}</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-zinc-400 font-medium">Status Pernikahan</span>
-              <span className="font-semibold text-[#1E4632]">
-                {married ? 'Menikah' : 'Belum Menikah'}
-              </span>
-            </div>
-          </div>
-        </div>
 
-        {/* Section 2: Info Harta */}
-        <div className="border border-zinc-100 rounded-2xl p-5 bg-white">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#1E4632] mb-4 uppercase tracking-wider">
-            <Wallet className="h-4 w-4 text-[#8B6914]" />
-            <span>Harta & Potongan</span>
-          </div>
-          <div className="flex flex-col gap-2.5 text-sm">
-            <div className="flex justify-between">
-              <span className="text-zinc-500 font-medium">Total Harta Kotor</span>
-              <span className="font-semibold text-[#1E4632]">
-                Rp {harta.totalHarta.toLocaleString('id-ID')}
-              </span>
+          <div className="flex flex-col gap-2 text-sm">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E4632]/60 mb-0.5">
+              Harta &amp; Potongan
+            </span>
+            <div className="divide-y divide-[#1E4632]/8">
+              <div className="py-1.5 flex justify-between">
+                <span className="text-[#1B2921]/65">Total Harta Kotor</span>
+                <span className="font-mono font-semibold text-[#1E4632] tabular-nums">
+                  Rp {harta.totalHarta.toLocaleString('id-ID')}
+                </span>
+              </div>
+              <div className="py-1.5 flex justify-between">
+                <span className="text-[#1B2921]/65">Hutang</span>
+                <span className="font-mono font-medium text-red-600 tabular-nums">
+                  - Rp {harta.hutang.toLocaleString('id-ID')}
+                </span>
+              </div>
+              <div className="py-1.5 flex justify-between">
+                <span className="text-[#1B2921]/65">Pengurusan Jenazah</span>
+                <span className="font-mono font-medium text-red-600 tabular-nums">
+                  - Rp {harta.biayaPemakaman.toLocaleString('id-ID')}
+                </span>
+              </div>
+              <div className="py-1.5 flex justify-between">
+                <span className="text-[#1B2921]/65">Wasiat</span>
+                <span className="font-mono font-medium text-red-600 tabular-nums">
+                  - Rp {harta.wasiat.toLocaleString('id-ID')}
+                </span>
+              </div>
             </div>
-            <div className="flex justify-between">
-              <span className="text-zinc-500 font-medium">Hutang</span>
-              <span className="font-semibold text-red-500">
-                - Rp {harta.hutang.toLocaleString('id-ID')}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-zinc-500 font-medium">Pengurusan Jenazah</span>
-              <span className="font-semibold text-red-500">
-                - Rp {harta.biayaPemakaman.toLocaleString('id-ID')}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-zinc-500 font-medium">Wasiat</span>
-              <span className="font-semibold text-red-500">
-                - Rp {harta.wasiat.toLocaleString('id-ID')}
-              </span>
-            </div>
-            <div className="h-px bg-zinc-100 my-1"></div>
-            <div className="flex justify-between text-base">
+            <div className="pt-2.5 mt-1 border-t border-[#1E4632]/15 flex justify-between items-baseline">
               <span className="font-bold text-[#1E4632]">Harta Bersih (Al-Irst)</span>
-              <span className="font-bold text-[#8B6914]">
+              <span className="font-mono text-lg font-bold text-[#8B6914] tabular-nums">
                 Rp {hartaBersih.toLocaleString('id-ID')}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Section 3: Ahli Waris Terdaftar */}
-        <div className="border border-zinc-100 rounded-2xl p-5 bg-white">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#1E4632] mb-3 uppercase tracking-wider">
-            <Users className="h-4 w-4 text-[#8B6914]" />
-            <span>Daftar Ahli Waris</span>
+        {/* Right: Daftar Ahli Waris (Clean Ruled List) */}
+        <div className="lg:col-span-6 lg:pl-7 flex flex-col">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#1E4632]/10">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E4632]/60">
+              Daftar Ahli Waris
+            </span>
+            <span className="font-mono text-xs text-[#1E4632]/55">
+              {registeredHeirs.length} kategori
+            </span>
           </div>
           {registeredHeirs.length === 0 ? (
-            <p className="text-zinc-400 text-sm font-medium mt-1">
+            <p className="text-[#1B2921]/55 text-sm leading-relaxed py-6">
               Tidak ada ahli waris keluarga sedarah yang terdaftar. Harta akan dialokasikan ke Baitul Mal (jika tidak ada kerabat jauh).
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2 mt-1.5">
+            <div className="divide-y divide-[#1E4632]/8 lg:max-h-[215px] lg:overflow-y-auto pr-1">
               {registeredHeirs.map((heir, idx) => (
-                <span
+                <div
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-100 text-xs font-semibold text-[#1E4632]"
+                  className="py-2 flex items-center justify-between text-sm"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B6914]"></span>
-                  {heir.label} ({heir.count} orang)
-                </span>
+                  <span className="font-medium text-[#1B2921]">{heir.label}</span>
+                  <span className="font-mono text-xs font-semibold text-[#8B6914] tabular-nums">
+                    {heir.count} orang
+                  </span>
+                </div>
               ))}
             </div>
           )}
@@ -213,21 +211,21 @@ export const StepRingkasan: React.FC<StepRingkasanProps> = ({
       </div>
 
       {submitError && (
-        <div className="flex items-center gap-2 p-4 rounded-xl bg-red-50 border border-red-100 text-sm text-red-600 font-semibold mt-1">
-          <AlertCircle className="h-5 w-5 shrink-0" />
+        <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-red-50 border border-red-200 text-xs sm:text-sm text-red-600 font-semibold">
+          <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{submitError}</span>
         </div>
       )}
 
       {/* Navigation Buttons */}
-      <div className="flex gap-4 mt-4">
-        <Button variant="outline" className="flex-1" size="lg" onClick={onBack} disabled={loading}>
+      <div className="pt-4 border-t border-[#1E4632]/10 flex items-center justify-between gap-3">
+        <Button variant="outline" size="md" className="min-w-[120px]" onClick={onBack} disabled={loading}>
           Kembali
         </Button>
         <Button
           variant="primary"
-          className="flex-[2]"
-          size="lg"
+          size="md"
+          className="flex-1 sm:flex-none sm:min-w-[240px]"
           onClick={handleCalculate}
           disabled={loading}
         >
